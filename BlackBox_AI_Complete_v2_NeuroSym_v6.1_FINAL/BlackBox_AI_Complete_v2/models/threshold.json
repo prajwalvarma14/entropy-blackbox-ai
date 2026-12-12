@@ -1,0 +1,44 @@
+{
+  "features": [
+    "temperature_c",
+    "vibration_g",
+    "accel_mag_g",
+    "voltage_v",
+    "current_a"
+  ],
+  "num_features": 5,
+  "architecture": "5->24->8->24->5",
+  "threshold_mse": 0.00949625,
+  "threshold_raw_pct": 0.007913545705378056,
+  "threshold_safety_mult": 1.2,
+  "calibration_method": "99.5th_percentile_normal_validation_mse",
+  "val_mse_mean": 0.0006524956552311778,
+  "val_mse_std": 0.0012829393381252885,
+  "val_mse_p50": 0.0002356445911573246,
+  "val_mse_p95": 0.002791306236758828,
+  "val_mse_p99": 0.006487688980996609,
+  "val_mse_p99_5": 0.007913545705378056,
+  "val_mse_max": 0.018913235515356064,
+  "epochs_trained": 120,
+  "final_train_loss": 0.0033736911136657,
+  "final_val_loss": 0.0014734159922227263,
+  "best_val_loss": 0.0014734159922227263,
+  "keras_model_path": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\BlackBox_AI_Complete_v2\\models\\autoencoder.keras",
+  "best_model_path": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\BlackBox_AI_Complete_v2\\models\\autoencoder_best.keras",
+  "scaler_path": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\BlackBox_AI_Complete_v2\\models\\scaler.json",
+  "scaler_cpp_header_path": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\BlackBox_AI_Complete_v2\\models\\scaler_v2.h",
+  "scaler_data_min": [
+    67.07306671142578,
+    0.0,
+    0.926493763923645,
+    13.553528785705566,
+    1.3037396669387817
+  ],
+  "scaler_data_range": [
+    27.062110900878906,
+    0.5439553260803223,
+    0.14635157585144043,
+    0.7805614471435547,
+    15.803621292114258
+  ]
+}

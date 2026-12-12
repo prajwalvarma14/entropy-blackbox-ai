@@ -1,0 +1,57 @@
+{
+  "warning": "ALL DATA IS SYNTHETIC / SIMULATED, NOT REAL VEHICLE MEASUREMENTS.",
+  "data_source": "SIMULATED_SYNTHETIC_NOT_REAL_MEASUREMENTS",
+  "random_seed": 42,
+  "features": [
+    "temperature_c",
+    "vibration_g",
+    "accel_mag_g",
+    "voltage_v",
+    "current_a"
+  ],
+  "num_features": 5,
+  "anomaly_scenarios": [
+    "engine_overheat",
+    "wheel_vibration",
+    "battery_low",
+    "electrical_overcurrent",
+    "suspension_shock",
+    "multiple_simultaneous",
+    "gradual_thermal_drift"
+  ],
+  "train_normal_rows": 10000,
+  "val_normal_rows": 2000,
+  "test_total_rows": 3100,
+  "test_scenario_counts": {
+    "normal": 1000,
+    "engine_overheat": 300,
+    "wheel_vibration": 300,
+    "battery_low": 300,
+    "electrical_overcurrent": 300,
+    "suspension_shock": 300,
+    "multiple_simultaneous": 300,
+    "gradual_thermal_drift": 300
+  },
+  "normal_operating_ranges": {
+    "temperature_c": {
+      "min": 0,
+      "unit": "temperature_c"
+    },
+    "vibration_g": {
+      "min": 1,
+      "unit": "vibration_g"
+    },
+    "accel_mag_g": {
+      "min": 2,
+      "unit": "accel_mag_g"
+    },
+    "voltage_v": {
+      "min": 3,
+      "unit": "voltage_v"
+    },
+    "current_a": {
+      "min": 4,
+      "unit": "current_a"
+    }
+  }
+}

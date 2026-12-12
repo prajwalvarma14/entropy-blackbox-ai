@@ -1,0 +1,620 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BlackBox AI — Flutter App Prompt</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,"Segoe UI",system-ui,sans-serif;
+    font-size:13.5px;line-height:1.75;color:#1f2328;
+    background:#fff;max-width:760px;margin:0 auto;padding:28px 22px 60px;
+  }
+  h1{font-size:20px;font-weight:700;margin-bottom:3px}
+  .sub{color:#57606a;font-size:12.5px;margin-bottom:26px}
+  h2{font-size:13.5px;font-weight:700;margin:26px 0 8px;
+     border-bottom:2px solid #3b82d4;padding-bottom:4px;color:#1f2328}
+  h3{font-size:12.5px;font-weight:700;margin:14px 0 4px;color:#3b82d4}
+  p{margin-bottom:7px}
+
+  .block{
+    background:#f7f8fa;border:1px solid #e5e7eb;
+    border-left:4px solid #3b82d4;
+    border-radius:0 6px 6px 0;
+    padding:14px 16px;margin:8px 0 18px;
+    font-size:13px;line-height:1.85;
+    white-space:pre-wrap;word-break:break-word;
+  }
+  .block.red  {border-left-color:#dc2626;background:#fff5f5}
+  .block.green{border-left-color:#16a34a;background:#f0fdf4}
+  .block.amber{border-left-color:#d97706;background:#fffbeb}
+  .block.purple{border-left-color:#7c3aed;background:#faf5ff}
+
+  code{
+    font-family:"Consolas","SF Mono",monospace;font-size:12px;
+    background:#f1f5f9;border:1px solid #e5e7eb;
+    padding:1px 5px;border-radius:3px;color:#c7254e;
+  }
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0 14px}
+  th{background:#f7f8fa;text-align:left;padding:6px 10px;
+     font-weight:600;border:1px solid #e5e7eb}
+  td{padding:6px 10px;border:1px solid #e5e7eb;vertical-align:top}
+  tr:nth-child(even) td{background:#fafafa}
+
+  .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:22px;height:22px;border-radius:50%;
+    background:#3b82d4;color:#fff;font-size:11px;font-weight:700;
+    margin-right:6px;flex-shrink:0;
+  }
+  .row{display:flex;align-items:flex-start;gap:0;margin-bottom:4px}
+  footer{margin-top:48px;padding-top:14px;border-top:1px solid #e5e7eb;
+         text-align:center;color:#57606a;font-size:12px}
+</style>
+</head>
+<body>
+
+<h1>BlackBox AI — Flutter App: Complete Function Prompt</h1>
+<p class="sub">Paste any section below directly into your AI tool (Cursor, ChatGPT, Claude, Gemini) to implement that feature in your existing Flutter app.</p>
+
+
+<h2>1. BLE CONNECTION — What it must do</h2>
+
+<div class="block">
+The app must scan for a Bluetooth Low Energy device named exactly <code>BLACKBOX_ESP32</code>.
+
+SCAN:
+- Show a scan button. When tapped, start BLE scan for 10 seconds.
+- List all found devices. Highlight BLACKBOX_ESP32 at the top with a chip label "BlackBox Device".
+- Show RSSI signal strength as bars (&gt; -60 strong, -60 to -80 medium, &lt; -80 weak).
+- Tap any device to connect.
+
+CONNECT:
+- On connect, immediately subscribe to the TX characteristic (NOTIFY):
+    UUID: 6E400003-B5A3-F393-E0A9-E50E24DCCA9E
+- Keep a reference to the RX characteristic (WRITE) for sending commands:
+    UUID: 6E400002-B5A3-F393-E0A9-E50E24DCCA9E
+- Both are inside service UUID: 6E400001-B5A3-F393-E0A9-E50E24DCCA9E
+- Negotiate MTU to 247 bytes after connecting.
+
+STATUS DISPLAY:
+- Show a status chip at top of every screen:
+    Green  "● CONNECTED"     when connected and subscribed
+    Blue   "◌ SCANNING"      when scanning
+    Amber  "⟳ RECONNECTING"  when attempting reconnect
+    Grey   "○ OFFLINE"       when disconnected and not scanning
+
+REASSEMBLE PACKETS:
+- BLE sends data in chunks of up to 20–244 bytes.
+- Accumulate all received bytes into a buffer.
+- When a newline character \n is found, extract the complete string before it as one packet.
+- Pass that complete string to the JSON parser.
+- Reset the buffer after each complete packet.
+
+AUTO-RECONNECT:
+- If disconnected unexpectedly, wait 2 seconds then auto-scan and reconnect to last known device.
+- Show "⟳ Reconnecting..." status while attempting.
+- Stop trying after 3 failed attempts; show "Tap to reconnect" button.
+
+REMEMBER LAST DEVICE:
+- Save the last successfully connected device ID using SharedPreferences.
+- On app launch, if a saved device exists, attempt auto-connect immediately.
+</div>
+
+
+<h2>2. JSON PACKET PARSER — What it must do</h2>
+
+<div class="block">
+Every complete string received from BLE must be parsed as JSON.
+Check the "type" field to determine which model to create.
+
+TYPE "status" → LiveStatusPacket:
+  Fields: temperature (double?), vibration (double?), accel_mag (double?),
+          voltage (double?), current (double?), power (double?),
+          mse (double?), mse_ratio (double?), confidence (double?),
+          score (double?), grade (String), trend (String),
+          status (String), flags (int)
+  Trigger: update all dashboard tiles and AI panel.
+
+TYPE "alert" → AnomalyAlertPacket:
+  Fields: mse (double), threshold (double), mse_ratio (double),
+          grade (String), score (double), primary (String),
+          status (String), uptime_ms (int)
+  Trigger: show alert overlay, add to fault history list.
+
+TYPE "response" → QAResponsePacket:
+  Fields: id (int), answer (String), valid (bool)
+  Trigger: match by id to pending question, show in chat bubble.
+
+NO "type" field → SensorBLEPacket (simple firmware format):
+  Fields: ts (int), temp_c (double?), voltage_v (double?),
+          mpu (bool), ax, ay, az, gx, gy, gz (all double)
+  Map to dashboard: temp_c→temperature, voltage_v→voltage,
+  az value→accel_mag, sqrt(ax²+ay²+az²) - 1.0 → vibration approximation.
+  Trigger: same as status packet.
+
+HANDLE ERRORS:
+  If JSON is malformed, silently ignore and log to debug console.
+  If a numeric field is null, show "—" in the UI for that tile.
+  Never crash on bad data.
+</div>
+
+
+<h2>3. LIVE DASHBOARD — What it must do</h2>
+
+<div class="block green">
+The dashboard is the HOME screen. It updates every time a status packet arrives (≈1 per second).
+
+TOP STATUS BANNER (full width):
+  "● NORMAL"          → solid green background, white text
+  "⚠ ANOMALY PENDING" → solid amber background, white text, slow pulse animation
+  "🚨 ANOMALY"        → solid red background, white text, fast pulse animation
+  "SENSOR FAULT"      → solid grey background
+  "AI FAULT"          → solid dark-red background
+  Show grade and score inline: e.g. "🚨 ANOMALY  |  CRITICAL  9.4/10"
+
+6 SENSOR TILES (2 columns × 3 rows):
+  Each tile contains: icon, label, large value + unit, colour background, small sparkline (last 10 values).
+
+  Tile 1 — ENGINE TEMP (🌡️)
+    Value: temperature °C  |  Show to 1 decimal  |  Show rate: "+0.1°C/s"
+    Colour:  &lt; 40°C  = blue  "COLD"
+             40–95°C = green "NORMAL"
+             95–105°C= orange "HOT"
+             &gt;105°C  = red   "OVERHEAT"
+             null    = grey  "NO SENSOR"
+
+  Tile 2 — BATTERY (🔋)
+    Value: voltage V  |  Show to 2 decimals
+    Colour:  &lt; 11.5V = red    "CRITICAL"
+             11.5–12V= orange "LOW"
+             12–14.8V= green  "NORMAL"
+             &gt;14.9V  = orange "OVER"
+             null    = grey   "NO SENSOR"
+    Battery icon fill level proportional to voltage (empty=11V, full=14.8V)
+
+  Tile 3 — VIBRATION (📳)
+    Value: vibration g  |  Show to 3 decimals
+    Colour:  &lt; 0.15g  = green  "SMOOTH"
+             0.15–0.35g= blue  "NORMAL"
+             0.35–0.6g = orange "HIGH"
+             &gt; 0.6g  = red    "SEVERE"
+             null    = grey   "NO SENSOR"
+
+  Tile 4 — CURRENT (⚡)
+    Value: current A  |  Show to 2 decimals
+    Colour:  &lt; 18A   = green  "NORMAL"
+             18–22A  = orange "HIGH"
+             &gt; 22A   = red    "OVERCURRENT"
+             null    = grey   "NO SENSOR"
+
+  Tile 5 — POWER (💡)
+    Value: power W  |  Show to 1 decimal
+    Colour:  &lt; 150W  = green
+             150–200W= amber
+             &gt; 200W  = red
+             null    = grey
+
+  Tile 6 — ACCEL MAG (🏎️)
+    Value: accel_mag g  |  Show to 3 decimals
+    Colour:  0.9–1.1g = green  "NORMAL (1g)"
+             &gt; 1.25g  = orange "SHOCK"
+             &gt; 2.0g   = red    "IMPACT"
+             null     = grey   "NO SENSOR"
+
+AI PANEL (below tiles):
+  Row 1 — Grade pill + Trend icon:
+    Grade pill colours:
+      NORMAL   = green  #16a34a
+      LOW      = blue   #2563eb
+      MEDIUM   = amber  #d97706
+      HIGH     = orange #ea580c
+      CRITICAL = red    #dc2626
+    Trend icons:
+      STABLE   = ↔  grey
+      RISING   = ↑  red (getting worse)
+      FALLING  = ↓  green (recovering)
+      UNSTABLE = ⚡ amber (intermittent)
+
+  Row 2 — MSE Bar:
+    Horizontal progress bar.
+    Fill = mse_ratio value (1.0 = threshold, capped display at 3.0).
+    Draw a vertical red line at position 1.0 labelled "threshold".
+    Bar colour: green if &lt; 1.0, amber if 1.0–3.0, red if &gt; 3.0.
+    Label: "MSE Ratio: 0.37×" or "MSE Ratio: 6.1× ⚠"
+
+  Row 3 — Confidence arc + Severity:
+    Left: circular arc gauge 0–100%, label "Confidence: 63%"
+    Right: bold number "Severity  9.4 / 10", colour by grade
+
+  Row 4 — Sensor validity dots:
+    5 small dots labelled T  V  Vib  I  Acc
+    Green dot = sensor valid, grey dot = missing/null
+    Derived from "flags" bitmask (bit 0=temp, 1=vib, 2=volt, 3=curr, 4=accel)
+
+ANIMATIONS:
+  All value changes animate with 300ms tween.
+  ANOMALY status banner pulses (opacity 0.7→1.0 loop).
+  CRITICAL banner shakes (translateX ±4px, 3 times).
+</div>
+
+
+<h2>4. REAL-TIME CHARTS — What it must do</h2>
+
+<div class="block">
+TEMPERATURE CHART (main chart, top half of screen):
+  Type: line chart, real-time rolling window.
+  X-axis: time — show last 60 seconds (60 data points at 1 Hz), scroll left as new data arrives.
+  Y-axis: auto-scale to data min/max with 5°C padding. Never go below 20°C.
+  Line: smooth curve, 2px, colour = tile colour for current temperature.
+  Anomaly markers: red filled circle on any data point where grade ≠ NORMAL.
+  Reference line: dashed orange horizontal at 95°C labelled "Warning".
+  Reference line: dashed red horizontal at 105°C labelled "Overheat".
+  Show current value as a floating label on the rightmost point.
+  Show min / max / avg as small labels below the chart.
+
+MSE TREND CHART (second chart):
+  Type: line chart, same rolling window.
+  Draw dashed red horizontal line at threshold value (from status packet).
+  Fill area below threshold green, above threshold red.
+  Label: "Anomaly Threshold" on the line.
+
+4 SPARKLINE CARDS (bottom row, horizontal scroll):
+  Voltage V  |  Vibration g  |  Current A  |  Accel Mag g
+  Each: tiny line chart, last 30 values, current value large, unit small.
+
+TIME WINDOW TOGGLE:
+  Chips: "1 min"  "5 min"  "Full session"
+  Switch displayed data range without clearing history.
+
+EXPORT BUTTON:
+  Top right corner. On tap, save CSV to device Downloads folder.
+  Filename: blackbox_YYYYMMDD_HHMMSS.csv
+  Columns: device_timestamp, phone_time, temp_c, voltage_v, vibration_g,
+           accel_mag_g, current_a, power_w, mse, mse_ratio, grade
+  Show snackbar: "Saved to Downloads/blackbox_20261211_143022.csv"
+</div>
+
+
+<h2>5. CAR ASSISTANT CHAT — What it must do</h2>
+
+<div class="block purple">
+LAYOUT:
+  Chat bubbles list (scrollable, newest at bottom).
+  User messages: right side, blue bubble.
+  Device responses: left side, grey bubble with BlackBox icon.
+  If valid=false in response: amber bubble with "⚠" prefix.
+  Timestamp under each bubble (HH:MM:SS).
+
+QUICK-TAP CHIPS (horizontal scroll row above input):
+  Tapping a chip fills the input and sends immediately.
+  Chips (in order):
+    "🚗 Is it safe to drive?"
+    "❓ What is wrong?"
+    "🔧 How to fix this?"
+    "🌡️ Engine temperature?"
+    "🔋 Battery status?"
+    "📋 Full car report"
+    "📈 Trend?"
+    "🔍 Sensor fusion?"
+    "🤖 Watchdog status?"
+    "🩺 Run diagnostics"
+    "⚡ Electrical problem?"
+    "📊 Confidence?"
+    "🗂️ Fault history"
+
+SEND FUNCTION:
+  On tap Send or press Enter:
+  1. Show user bubble immediately with the question text.
+  2. Send this JSON over BLE RX characteristic, terminated with \n:
+       {"type":"question","id":[auto-increment integer],"message":"[question text]"}
+  3. Show typing indicator (3 animated dots) in a left bubble.
+  4. Wait for a response packet where "id" matches.
+  5. Replace typing indicator with the answer text in grey bubble.
+  6. If no response in 10 seconds: show amber bubble "⏱ No response — device may be busy."
+
+HISTORY:
+  Keep last 20 Q&amp;A pairs in memory for the session.
+  Show "Chat cleared" if more than 20 — do not persist across app restarts.
+
+SPECIAL RESPONSE RENDERING:
+  If answer contains "STOP IMMEDIATELY" or "CRITICAL" → show bubble in red.
+  If answer contains "CAUTION" or "WARNING" → show bubble in amber.
+  If answer contains "NORMAL" or "safe to drive" → show bubble in green.
+  Otherwise → standard grey.
+</div>
+
+
+<h2>6. ALERT SYSTEM — What it must do</h2>
+
+<div class="block red">
+TRIGGERED BY: receiving a packet with "type":"alert" over BLE.
+Also triggered by sensor value thresholds from status packets.
+
+GRADE = CRITICAL:
+  Show full-screen red overlay modal (cannot be swiped away).
+  Contents:
+    Large ⛔ icon (80px)
+    "STOP IMMEDIATELY" bold white 28px
+    "Grade: CRITICAL — Score: [score]/10" white 18px
+    Primary fault translated:
+      "temperature" → "🌡️ ENGINE OVERHEAT"
+      "voltage"     → "🔋 BATTERY FAILURE"
+      "vibration"   → "📳 SEVERE VIBRATION"
+      "current"     → "⚡ ELECTRICAL SHORT CIRCUIT"
+      "accel_mag"   → "💥 SUSPENSION IMPACT / TYRE BLOWOUT"
+    "Pull over safely. Do not continue driving." white 14px
+    Red "DISMISS" button at bottom — tap required to close.
+  Play system alarm sound.
+  Trigger phone vibration: long-short-short-long pattern.
+  Add to fault history automatically.
+
+GRADE = HIGH:
+  Persistent red banner at top of screen (stays until dismissed or grade drops).
+  "🚨 HIGH ALERT — [primary fault] | Score: [score]/10"
+  Vibrate phone once.
+  Push notification if app is in background.
+
+GRADE = MEDIUM:
+  Amber banner, auto-dismiss after 8 seconds.
+  "⚠ MEDIUM — [primary fault] | Score: [score]/10"
+
+GRADE = LOW:
+  Brief toast bottom of screen, 3 seconds.
+  "ℹ LOW anomaly detected — [primary fault]"
+
+SENSOR VALUE ALERTS (from status packet, independent of grade):
+  temperature &gt; 100°C → orange banner "High engine temp — [value]°C"
+  temperature &gt; 110°C → red banner    "OVERHEAT — [value]°C — Reduce engine load"
+  voltage &lt; 12.0V     → amber banner  "Low battery — [value]V"
+  voltage &gt; 15.0V     → amber banner  "Overvoltage — alternator fault — [value]V"
+  current &gt; 22A       → red banner    "OVERCURRENT — possible short — [value]A"
+  trend = "RISING" for 3 consecutive packets → amber "⚠ Fault is worsening"
+  BLE disconnected    → grey banner   "Device offline — reconnecting..."
+
+NOTIFICATION SETTINGS (in settings screen):
+  Toggle: Alert sounds ON/OFF
+  Toggle: Vibration ON/OFF
+  Toggle: Background notifications ON/OFF
+</div>
+
+
+<h2>7. FAULT HISTORY — What it must do</h2>
+
+<div class="block">
+Accumulate all received alert packets and add entries for HIGH/CRITICAL sensor events.
+
+LIST VIEW:
+  Each event card shows:
+    Left edge colour bar = grade colour
+    Line 1: [timestamp]  [grade chip]  [score]/10
+    Line 2: Primary fault in car English (temperature→"Engine Temp", etc.)
+    Line 3: Sensor values at time of event: T=[°C]  V=[V]  Vib=[g]  I=[A]
+    MSE ratio: "MSE [value]× threshold"
+
+FILTER BAR (top):
+  Chips: ALL | LOW | MEDIUM | HIGH | CRITICAL
+  Tap to filter list.
+
+TAP EVENT → DETAIL SHEET:
+  Full bottom sheet with all details:
+    All 5 sensor values, MSE, MSE ratio, confidence, severity score
+    Grade, trend, uptime, boot count if available
+    AI answer for "What is wrong?" for that event (if answered via chat)
+
+TOP STATS BAR:
+  "X anomalies  |  Y sensor faults  |  Boot #N  |  Session: HH:MM"
+
+EXPORT:
+  Share button → exports list as:
+    blackbox_faults_YYYYMMDD.csv
+    Columns: time, grade, score, primary_fault, temp, voltage, vibration, current, mse_ratio
+
+EMPTY STATE:
+  "✅ No faults recorded this session. Car is running normally."
+</div>
+
+
+<h2>8. AI SELF-TEST FUNCTION — What it must do</h2>
+
+<div class="block amber">
+Located in Settings screen. Tests whether the ESP32 AI model is working correctly.
+
+BUTTON: "🧠 Run AI Self-Test"
+  On tap:
+  1. Send plain text over BLE RX (no JSON wrapper): ai selftest\n
+  2. Show spinner "Running AI self-test on device..."
+  3. Listen for next incoming BLE message containing "SELFTEST"
+  4. Parse the response:
+
+     If response contains "PASS" and "MSE=":
+       Extract MSE value (e.g. MSE=0.000342)
+       Show GREEN card:
+         ✓  AI SELF-TEST PASSED
+         MSE = 0.000342  (well below ceiling)
+         Model is functioning correctly.
+
+     If response contains "WARNING" and "above ceiling":
+       Show AMBER card:
+         ⚠  AI SELF-TEST WARNING
+         MSE is above expected ceiling.
+         Model may be miscalibrated — run calibration.
+
+     If response contains "FAIL" or "failed":
+       Show RED card:
+         ✗  AI SELF-TEST FAILED
+         Inference pipeline error.
+         Try power-cycling the device.
+
+  5. Timeout after 15 seconds → show "⏱ No response. Device may not be running AI firmware."
+
+SHOW LAST RESULT:
+  After running, persist result in session state and show it every time
+  user opens Settings ("Last self-test: PASSED at 14:22:05").
+</div>
+
+
+<h2>9. SENSOR FUSION FUNCTION — What it must do</h2>
+
+<div class="block">
+Located in Settings or accessible from Dashboard via "Fusion" button.
+Checks if multiple sensors are faulting together (compound faults).
+
+BUTTON: "🔍 Check Compound Faults"
+  On tap:
+  1. Send plain text: fusion\n
+  2. Show spinner "Checking sensor coupling..."
+  3. Listen for response containing "FUSION"
+  4. Parse for these keywords in the response text:
+
+     "THERMAL+VIBRATION"   → show RED chip   "🌡️📳 Engine Overheat + Vibration"
+     "BATTERY+HIGH_LOAD"   → show RED chip   "🔋⚡ Battery Failure + High Current"
+     "THERMAL+ELECTRICAL"  → show RED chip   "🌡️⚡ Overheat + Electrical Load"
+     "SUSPENSION_SHOCK"    → show ORANGE chip"💥 Suspension Impact Detected"
+     "POWER_ANOMALY"       → show ORANGE chip"💡 Power Consumption Anomaly"
+     "Active=NO"           → show GREEN chip "✅ No compound faults"
+
+  5. Below chips, show explanation text:
+     If any red chip: "Compound faults are more dangerous than single-sensor faults.
+                       Multiple systems are failing simultaneously. Stop driving."
+     If only orange:  "Minor compound activity detected. Monitor closely."
+     If green:        "All sensors are operating independently within normal ranges."
+
+TIMEOUT: 10 seconds → "⏱ No fusion data received."
+</div>
+
+
+<h2>10. CALIBRATION FUNCTION — What it must do</h2>
+
+<div class="block green">
+Located in Settings screen. Calibrates the AI anomaly threshold to your specific car.
+Only run this when the car is confirmed running NORMALLY (no faults).
+
+DISPLAY (always visible):
+  "Current threshold: 0.008533"
+  "Source: Default (not yet calibrated)" OR "Source: ✓ Calibrated (saved to device)"
+
+BUTTON: "▶ Start Calibration"
+  On tap:
+  1. Show warning: "Only calibrate when car is running normally.
+                    This takes ~30 seconds. Do not drive during calibration."
+  2. Confirm dialog: "Start Calibration?" [Cancel] [Start]
+  3. Send: calibrate start\n
+  4. Show progress bar 0–100%
+  5. Send "calibrate status\n" every 3 seconds and parse response:
+     Look for "X/60 samples" pattern → update bar to X/60 × 100%
+     Look for "Threshold updated" → calibration complete
+  6. On completion:
+     Show GREEN card: "✓ Calibration Complete
+                       New threshold: [value]
+                       Saved to device flash (NVS)
+                       AI will use this threshold from now on."
+
+BUTTON: "■ Abort Calibration" (shown only during active calibration)
+  On tap: send calibrate abort\n
+  Show: "Calibration aborted. Previous threshold unchanged."
+
+BUTTON: "? Check Status"
+  Sends question: "calibration status"
+  Displays raw answer in an info card.
+</div>
+
+
+<h2>11. WATCHDOG STATUS FUNCTION — What it must do</h2>
+
+<div class="block">
+Located in Settings screen. Shows health of the AI inference engine on the ESP32.
+
+BUTTON: "🤖 Watchdog Status"
+  On tap:
+  1. Send question: watchdog status
+  2. Parse response for these patterns:
+
+     "Healthy=YES" → show GREEN indicator "AI Engine Healthy"
+     "Healthy=NO"  → show RED indicator  "AI Engine Fault"
+
+     "Fault=OK"              → "No fault"
+     "Fault=STUCK"           → "⚠ AI is stuck — no inference for 5+ seconds"
+     "Fault=FROZEN_MSE"      → "⚠ MSE output is frozen — model may be locked"
+     "Fault=INSANE_MSE"      → "⚠ MSE value is physically impossible"
+     "Fault=CONSECUTIVE_ERR" → "⚠ Too many consecutive errors"
+     "Fault=NEVER_INIT"      → "✗ AI model failed to initialize"
+
+     "ReInitCount=[N]" → "Device has recovered [N] times this session"
+     "ConsecErrors=[N]" → show if &gt; 0: "Current error streak: [N]"
+
+  3. Show all parsed info in a clean card.
+  4. If fault detected: show orange banner "AI health issue detected — consider rebooting device"
+  5. Timeout: 10 seconds → "⏱ No watchdog data received."
+</div>
+
+
+<h2>12. DEMO MODE — What it must do (no hardware needed)</h2>
+
+<div class="block amber">
+When no BLE device is connected, show a "Demo Mode" button on the Connect screen.
+
+On tap: simulate a live session using your real sensor data.
+
+PHASE 1 — Cold start (0 to 8 minutes):
+  Replay temperature rising from 30.5°C → 45.5°C (use real CSV data pattern).
+  Voltage: 13.9V ± 0.3V random walk.
+  Vibration: 0.08g ± 0.02g.
+  Current: 6.5A ± 1.2A.
+  MSE: ~0.002–0.004 (NORMAL grade).
+  Send one status packet per second to the dashboard stream.
+
+PHASE 2 — Anomaly injection (at 8 minutes):
+  Temperature jumps to 102°C over 20 seconds.
+  MSE rises to 0.028 (3.3× threshold).
+  Grade becomes HIGH, score 7.8/10.
+  Fusion: THERMAL+VIBRATION fires.
+  Send alert packet: grade=HIGH, primary=temperature.
+  Show HIGH alert banner.
+
+PHASE 3 — Recovery (at 9 minutes):
+  Temperature drops back to 85°C.
+  MSE falls below threshold.
+  Grade returns to NORMAL.
+  Show "✅ System recovered" toast.
+
+DEMO INDICATOR:
+  Show a persistent amber banner: "📱 DEMO MODE — No real device connected"
+  All charts, tiles, and alerts work as if real.
+  Chat replies with pre-written answers for the quick-tap chips.
+</div>
+
+
+<h2>COMPLETE COMMAND REFERENCE</h2>
+
+<table>
+  <tr><th>What to send</th><th>Format</th><th>What to expect back</th></tr>
+  <tr><td>Any question</td><td><code>{"type":"question","id":N,"message":"..."}\n</code></td><td><code>{"type":"response","id":N,"answer":"...","valid":true}</code></td></tr>
+  <tr><td>AI self-test</td><td><code>ai selftest\n</code></td><td>Serial text containing SELFTEST PASS/FAIL + MSE value</td></tr>
+  <tr><td>Fusion check</td><td><code>fusion\n</code></td><td>Text with FUSION flags and Active=YES/NO</td></tr>
+  <tr><td>Start calibration</td><td><code>calibrate start\n</code></td><td>Text: "Calibration started. Collecting 60 samples..."</td></tr>
+  <tr><td>Abort calibration</td><td><code>calibrate abort\n</code></td><td>Text: "Calibration aborted."</td></tr>
+  <tr><td>Calibration status</td><td><code>calibrate status\n</code></td><td>Text: "Active: X/60 samples" or "Idle. Threshold=..."</td></tr>
+</table>
+
+<table>
+  <tr><th>Quick-tap question</th><th>Message text to send</th></tr>
+  <tr><td>🚗 Is it safe to drive?</td><td><code>Is it safe to drive?</code></td></tr>
+  <tr><td>❓ What is wrong?</td><td><code>What is wrong?</code></td></tr>
+  <tr><td>🔧 How to fix this?</td><td><code>How to fix this?</code></td></tr>
+  <tr><td>🌡️ Engine temperature?</td><td><code>Engine temperature</code></td></tr>
+  <tr><td>🔋 Battery status?</td><td><code>Battery status</code></td></tr>
+  <tr><td>📋 Full car report</td><td><code>Give me a full car report</code></td></tr>
+  <tr><td>📈 Trend?</td><td><code>What is the trend?</code></td></tr>
+  <tr><td>🔍 Sensor fusion?</td><td><code>Sensor fusion</code></td></tr>
+  <tr><td>🤖 Watchdog status?</td><td><code>Watchdog status</code></td></tr>
+  <tr><td>🩺 Run diagnostics</td><td><code>Run diagnostics</code></td></tr>
+  <tr><td>⚡ Electrical problem?</td><td><code>Electrical problem</code></td></tr>
+  <tr><td>📊 Confidence?</td><td><code>How confident are you?</code></td></tr>
+  <tr><td>🗂️ Fault history</td><td><code>Show fault history</code></td></tr>
+</table>
+
+<footer>Made with IBM Bob</footer>
+</body>
+</html>

@@ -1,0 +1,116 @@
+{
+  "features": [
+    "temperature_c",
+    "vibration_g",
+    "accel_mag_g",
+    "voltage_v",
+    "current_a"
+  ],
+  "architecture": "Dual-Model Bare-Metal INT8: AE(5->24->8->24->5) + Clf(10->32->20->8) + Latent Mahalanobis(8D)",
+  "threshold_mse": 0.00949625,
+  "bare_metal_weights": {
+    "ae_weight_bytes": 1112,
+    "clf_weight_bytes": 1600,
+    "total_weight_bytes": 2712,
+    "latent_threshold": 4.230823516845703
+  },
+  "bare_metal_max_int8_diff": {
+    "autoencoder": 0,
+    "classifier": 0
+  },
+  "artifacts": {
+    "fp32_path": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\BlackBox_AI_Complete_v2\\models\\autoencoder_fp32.tflite",
+    "int8_path": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\BlackBox_AI_Complete_v2\\models\\autoencoder_int8.tflite",
+    "clf_int8_path": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\BlackBox_AI_Complete_v2\\models\\classifier_int8.tflite",
+    "model_h_path": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\BlackBox_AI_Complete_v2\\models\\model_data_v2.h"
+  },
+  "int8_quantized_test_metrics": {
+    "accuracy": 0.9919,
+    "precision": 0.999,
+    "recall": 0.989,
+    "f1_score": 0.994,
+    "false_positive_rate": 0.002,
+    "tp": 2077,
+    "tn": 998,
+    "fp": 2,
+    "fn": 23,
+    "quantization_params": {
+      "input_scale": 0.01558705698698759,
+      "input_zero_point": -33,
+      "output_scale": 0.004253374878317118,
+      "output_zero_point": -105
+    }
+  },
+  "int8_classifier_test_metrics": {
+    "int8_classifier_accuracy": 0.9916,
+    "int8_per_class_recall": {
+      "normal": 1.0,
+      "engine_overheat": 0.9833,
+      "wheel_vibration": 0.9833,
+      "battery_low": 1.0,
+      "electrical_overcurrent": 0.9967,
+      "suspension_shock": 0.99,
+      "multiple_simultaneous": 1.0,
+      "gradual_thermal_drift": 0.96
+    },
+    "binary_detection_from_clf": {
+      "accuracy": 0.9977,
+      "precision": 1.0,
+      "recall": 0.9967,
+      "f1_score": 0.9983,
+      "false_positive_rate": 0.0,
+      "tp": 2093,
+      "tn": 1000,
+      "fp": 0,
+      "fn": 7
+    }
+  },
+  "fp32_esp32_check": {
+    "model_file": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\BlackBox_AI_Complete_v2\\models\\autoencoder_fp32.tflite",
+    "operators_detected": [
+      "FULLY_CONNECTED"
+    ],
+    "unsupported_tflm_ops": [],
+    "unexpected_ops_for_autoencoder": [],
+    "tflm_ops_statically_compatible": true,
+    "esp32_hardware_verified": false,
+    "memory_estimates": {
+      "model_flash_bytes": 5412,
+      "model_flash_kb": 5.285,
+      "esp32_flash_limit_kb": 4096.0,
+      "total_tensor_buffer_bytes": 3004,
+      "estimated_tensor_arena_bytes": 6008,
+      "tflm_runtime_overhead_bytes": 28672,
+      "estimated_total_sram_bytes": 34680,
+      "estimated_total_sram_kb": 33.87,
+      "esp32_usable_dram_kb": 320.0,
+      "esp32_total_sram_kb": 520.0,
+      "fits_usable_dram": true,
+      "fits_flash": true
+    }
+  },
+  "int8_esp32_check": {
+    "model_file": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\BlackBox_AI_Complete_v2\\models\\autoencoder_int8.tflite",
+    "operators_detected": [
+      "FULLY_CONNECTED"
+    ],
+    "unsupported_tflm_ops": [],
+    "unexpected_ops_for_autoencoder": [],
+    "tflm_ops_statically_compatible": true,
+    "esp32_hardware_verified": false,
+    "memory_estimates": {
+      "model_flash_bytes": 5368,
+      "model_flash_kb": 5.242,
+      "esp32_flash_limit_kb": 4096.0,
+      "total_tensor_buffer_bytes": 934,
+      "estimated_tensor_arena_bytes": 2048,
+      "tflm_runtime_overhead_bytes": 28672,
+      "estimated_total_sram_bytes": 30720,
+      "estimated_total_sram_kb": 30.0,
+      "esp32_usable_dram_kb": 320.0,
+      "esp32_total_sram_kb": 520.0,
+      "fits_usable_dram": true,
+      "fits_flash": true
+    }
+  }
+}

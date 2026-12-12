@@ -1,0 +1,150 @@
+{
+  "experiment": "Experiment 5D \u2014 ESP32 Deployment Preparation (v2)",
+  "data_notice": "All evaluation data is SYNTHETIC / SIMULATED. Synthetic results do NOT constitute real-world validation.",
+  "esp32_hardware_verified": false,
+  "verification_note": "Static op-list and memory budget check ONLY. On-device ESP32-WROOM-32 compilation and execution with esp-tflite-micro are still required before claiming verified ESP32 compatibility.",
+  "model": {
+    "name": "v2_wider_12_2_12",
+    "architecture": "3 -> 12 -> 2 -> 12 -> 3  (Dense + ReLU/Linear)",
+    "parameter_count": 149,
+    "keras_path": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\models\\v2\\v2_wider_12_2_12.keras",
+    "int8_tflite_path": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\models\\v2\\v2_wider_12_2_12_int8.tflite",
+    "fp32_tflite_path": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\models\\v2\\v2_wider_12_2_12_fp32.tflite",
+    "int8_file_bytes": 3832,
+    "int8_file_kb": 3.742,
+    "tflite_magic_ok": true,
+    "flatbuffer_id": "TFL3"
+  },
+  "scaler": {
+    "source_file": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\models\\v2\\scaler_v2.json",
+    "features": [
+      "temperature_c",
+      "vibration_g",
+      "voltage_v"
+    ],
+    "data_min": [
+      28.27444839477539,
+      0.039657291024923325,
+      14.595072746276855
+    ],
+    "data_range": [
+      30.848339080810547,
+      0.7008897066116333,
+      2.026431083679199
+    ],
+    "formula": "x_scaled[i] = (x_raw[i] - data_min[i]) / data_range[i]",
+    "clipping": "none \u2014 out-of-range inputs intentionally drive higher MSE"
+  },
+  "threshold": {
+    "threshold_mse": 0.008533,
+    "calibration": "99th-percentile of normal validation MSE (N=1500)",
+    "source": "experiment3.py v2_wider_12_2_12 calibration run"
+  },
+  "tflm_compatibility": {
+    "operators_detected": [
+      "FULLY_CONNECTED"
+    ],
+    "unsupported_tflm_ops": [],
+    "tflm_ops_statically_compatible": true,
+    "micromutableopresolver_registrations": [
+      "resolver.AddFullyConnected();"
+    ]
+  },
+  "memory_estimates": {
+    "model_flash_bytes": 3832,
+    "model_flash_kb": 3.742,
+    "total_tensor_buffer_bytes": 268,
+    "estimated_tensor_arena_bytes": 2048,
+    "tflm_runtime_overhead_bytes": 28672,
+    "estimated_total_sram_bytes": 30720,
+    "estimated_total_sram_kb": 30.0,
+    "esp32_total_sram_kb": 520.0,
+    "esp32_usable_dram_kb": 320.0,
+    "esp32_flash_limit_kb": 4096.0,
+    "fits_usable_dram_estimate": true,
+    "fits_flash_estimate": true
+  },
+  "int8_verification": {
+    "dataset": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\outputs\\experiment4\\simulated_exp4_test.csv",
+    "n_samples": 2250,
+    "quantization_params": {
+      "input_scale": 0.0037033127155154943,
+      "input_zero_point": -128,
+      "output_scale": 0.003479763399809599,
+      "output_zero_point": -128
+    },
+    "fp32_metrics": {
+      "accuracy": 0.9618,
+      "precision": 0.9776,
+      "recall": 0.9731,
+      "f1_score": 0.9753,
+      "false_positive_rate": 0.078,
+      "tp": 1703,
+      "tn": 461,
+      "fp": 39,
+      "fn": 47
+    },
+    "int8_metrics": {
+      "accuracy": 0.9609,
+      "precision": 0.9743,
+      "recall": 0.9754,
+      "f1_score": 0.9748,
+      "false_positive_rate": 0.09,
+      "tp": 1707,
+      "tn": 455,
+      "fp": 45,
+      "fn": 43
+    },
+    "delta_int8_minus_fp32": {
+      "accuracy": -0.0009,
+      "precision": -0.0033,
+      "recall": 0.0023,
+      "f1_score": -0.0005,
+      "false_positive_rate": 0.012
+    },
+    "prediction_agreement": {
+      "n_agree": 2240,
+      "n_disagree": 10,
+      "agreement_pct": 99.5556,
+      "int8_flipped_normal_to_anomaly": 10,
+      "int8_flipped_anomaly_to_normal": 0
+    },
+    "mse_comparison": {
+      "pearson_r": 0.938109,
+      "max_abs_diff": 2.10888767,
+      "mean_abs_diff": 0.09424289
+    }
+  },
+  "generated_artifacts": {
+    "model_c_header": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\models\\v2\\model_data_v2.h",
+    "scaler_c_header": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\models\\v2\\scaler_v2.h",
+    "threshold_json": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\models\\v2\\threshold_v2.json"
+  },
+  "remaining_hardware_risks": [
+    {
+      "risk": "On-device verification not performed",
+      "severity": "HIGH",
+      "detail": "Static Python op-check and memory estimates do not replace on-device ESP32-WROOM-32 compilation and runtime execution with esp-tflite-micro. The report flag esp32_hardware_verified=false."
+    },
+    {
+      "risk": "TFLite schema vs esp-tflite-micro version mismatch",
+      "severity": "MEDIUM",
+      "detail": "model_data_v2.h was generated from a TFLite flatbuffer with identifier 'TFL3'. The esp-tflite-micro library must be built from a TensorFlow version that understands this schema. A schema mismatch will silently corrupt inference."
+    },
+    {
+      "risk": "Scaler constants must match firmware exactly",
+      "severity": "MEDIUM",
+      "detail": "scaler_v2.h encodes 6 float32 constants. Any rounding or copy-paste error in firmware will produce wrong scaled inputs and invalidate the MSE anomaly score."
+    },
+    {
+      "risk": "All training and evaluation data is synthetic",
+      "severity": "MEDIUM",
+      "detail": "No real drone/EV sensor data was used. Performance on physical hardware sensor streams is unknown until hardware-in-the-loop testing is completed."
+    },
+    {
+      "risk": "Private TFLite interpreter API used for op detection",
+      "severity": "LOW",
+      "detail": "_get_ops_details() is a private (underscore) method. It may be removed in future TensorFlow releases. Operator list was independently verified to contain only FULLY_CONNECTED."
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BlackBox AI — App Specification</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 14px; line-height: 1.65; color: #1f2328;
+    background: #ffffff; max-width: 760px; margin: 0 auto; padding: 32px 24px 48px;
+  }
+  h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  h2 { font-size: 15px; font-weight: 700; margin: 28px 0 10px; color: #1f2328;
+       border-bottom: 1px solid #e5e7eb; padding-bottom: 5px; }
+  h3 { font-size: 13px; font-weight: 700; margin: 16px 0 6px; color: #3b82d4; }
+  p  { margin-bottom: 8px; }
+  .subtitle { color: #57606a; font-size: 13px; margin-bottom: 24px; }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 4px;
+    font-size: 11px; font-weight: 600; margin-right: 4px; margin-bottom: 4px;
+  }
+  .badge-blue   { background: #dbeafe; color: #1d4ed8; }
+  .badge-green  { background: #dcfce7; color: #15803d; }
+  .badge-orange { background: #fff7ed; color: #c2410c; }
+  .badge-red    { background: #fee2e2; color: #b91c1c; }
+  .badge-purple { background: #f3e8ff; color: #7c3aed; }
+  .badge-gray   { background: #f1f5f9; color: #475569; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0 16px; }
+  th { background: #f7f8fa; text-align: left; padding: 7px 10px;
+       font-weight: 600; border: 1px solid #e5e7eb; }
+  td { padding: 6px 10px; border: 1px solid #e5e7eb; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafafa; }
+  code {
+    font-family: "Consolas", "SF Mono", monospace; font-size: 12px;
+    background: #f7f8fa; border: 1px solid #e5e7eb;
+    padding: 1px 5px; border-radius: 3px;
+  }
+  pre {
+    background: #f7f8fa; border: 1px solid #e5e7eb; border-radius: 5px;
+    padding: 12px 14px; font-size: 12px; overflow-x: auto;
+    font-family: "Consolas", "SF Mono", monospace; margin: 8px 0 14px;
+  }
+  .screen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0 16px; }
+  .screen-card {
+    border: 1px solid #e5e7eb; border-radius: 6px; padding: 12px 14px;
+    background: #fafafa;
+  }
+  .screen-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #1f2328; }
+  .screen-card ul { padding-left: 16px; font-size: 12.5px; }
+  .screen-card li { margin-bottom: 3px; }
+  .priority-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+  .insight-box {
+    background: #f0f9ff; border-left: 3px solid #3b82d4;
+    padding: 10px 14px; border-radius: 0 5px 5px 0; margin: 10px 0;
+    font-size: 13px;
+  }
+  .warn-box {
+    background: #fffbeb; border-left: 3px solid #f59e0b;
+    padding: 10px 14px; border-radius: 0 5px 5px 0; margin: 10px 0;
+    font-size: 13px;
+  }
+  ul.checklist { list-style: none; padding-left: 0; }
+  ul.checklist li::before { content: "✓ "; color: #15803d; font-weight: 700; }
+  ul.checklist li { margin-bottom: 4px; font-size: 13px; }
+  .section-num { color: #57606a; font-size: 12px; margin-right: 6px; }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #e5e7eb;
+           text-align: center; color: #57606a; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<h1>BlackBox AI — Companion App Specification</h1>
+<p class="subtitle">
+  Design brief for the ESP32-WROOM-32 car ECU black-box phone companion.<br />
+  Grounded in real sensor data (695 real temperature readings) + BLE firmware v2.1 architecture.
+</p>
+
+
+<h2><span class="section-num">0.</span> Real Data Analysis (from your CSV)</h2>
+
+<div class="insight-box">
+  <strong>695 real MAX6675 readings — 2026-12-10, 14:11:35 → 14:23:09 (~11.5 min)</strong><br />
+  Start: <strong>30.5°C</strong> (cold) → Plateau: <strong>45–46.5°C</strong> (warm stable)<br />
+  Pattern: smooth thermal warm-up curve → oscillation ±0.25°C (MAX6675 resolution noise)<br />
+  <strong>No anomaly in this session</strong> — pure normal warm-up behavior. Good baseline calibration data.
+</div>
+
+<table>
+  <tr><th>Metric</th><th>Value</th><th>Implication for App</th></tr>
+  <tr><td>Min temperature</td><td>30.5 °C</td><td>Cold-start baseline — show "COLD ENGINE" state</td></tr>
+  <tr><td>Max temperature</td><td>46.5 °C</td><td>Well below danger — no alert needed in this session</td></tr>
+  <tr><td>Plateau temperature</td><td>45–46 °C</td><td>Stable operating point to show as "normal band"</td></tr>
+  <tr><td>Sample rate</td><td>1 Hz (1 reading/s)</td><td>Chart can show 60-s rolling window smoothly</td></tr>
+  <tr><td>Resolution</td><td>0.25 °C steps</td><td>Display to 1 decimal place (0.25 step visible)</td></tr>
+  <tr><td>Missing channels</td><td>voltage, vibration, current, accel</td><td>Show as "sensor not wired" until BLE sends them</td></tr>
+</table>
+
+
+<h2><span class="section-num">1.</span> BLE Input — What the App Receives</h2>
+<p>The app connects to <code>BLACKBOX_ESP32</code> over BLE Nordic UART Service (NUS) and receives <strong>three distinct JSON packet types</strong>, each newline-terminated (<code>\n</code>).</p>
+
+<h3>Packet Type 1 — Live Sensor Status (every 1 second)</h3>
+<pre>{"type":"status","temperature":45.5,"vibration":0.08,"accel_mag":1.00,
+ "voltage":13.9,"current":6.5,"power":90.4,
+ "mse":0.0032,"mse_ratio":0.37,"confidence":0.63,"score":0.7,
+ "grade":"NORMAL","trend":"STABLE","status":"NORMAL","flags":31}</pre>
+
+<h3>Packet Type 2 — Anomaly Alert (on confirmed fault detection)</h3>
+<pre>{"type":"alert","mse":0.0412,"threshold":0.0085,
+ "mse_ratio":4.85,"grade":"HIGH","score":7.2,
+ "primary":"temperature","status":"ANOMALY","uptime_ms":34210}</pre>
+
+<h3>Packet Type 3 — Q&amp;A Response (reply to user question)</h3>
+<pre>{"type":"response","id":3,"answer":"Engine temp NORMAL — 45.5C. Rate: +0.1C/s.","valid":true}</pre>
+
+<h3>Packet Type 4 — Raw Sensor Stream (from SensorBLE.ino — simpler firmware)</h3>
+<pre>{"ts":4321,"temp_c":45.5,"voltage_v":13.82,"mpu":true,
+ "ax":0.01,"ay":0.00,"az":1.00,"gx":0.1,"gy":-0.2,"gz":0.0}</pre>
+
+<div class="warn-box">
+  <strong>Both firmware types use the same BLE device name and NUS UUIDs.</strong>
+  The app should auto-detect which format is active by checking for the <code>"type"</code> key.
+  If absent → SensorBLE simple format. If present → BlackBox AI format.
+</div>
+
+
+<h2><span class="section-num">2.</span> App Screens (6 screens)</h2>
+
+<div class="screen-grid">
+  <div class="screen-card">
+    <h4>📱 Screen 1 — Connect</h4>
+    <ul>
+      <li>BLE scan button</li>
+      <li>Device list (show BLACKBOX_ESP32 prominently)</li>
+      <li>Signal strength (RSSI bar)</li>
+      <li>Connect / Disconnect toggle</li>
+      <li>Connection status chip (Connected / Advertising / Offline)</li>
+      <li>Remember last device (auto-reconnect)</li>
+    </ul>
+  </div>
+  <div class="screen-card">
+    <h4>🌡️ Screen 2 — Live Dashboard</h4>
+    <ul>
+      <li>Large status badge: NORMAL / ANOMALY / PENDING</li>
+      <li>6 sensor tiles (temp, vib, accel, voltage, current, power)</li>
+      <li>AI grade pill (NORMAL / LOW / MEDIUM / HIGH / CRITICAL)</li>
+      <li>MSE gauge bar (0 → threshold shown)</li>
+      <li>Confidence % and severity score 0–10</li>
+      <li>Trend direction arrow (STABLE / RISING / FALLING)</li>
+    </ul>
+  </div>
+  <div class="screen-card">
+    <h4>📈 Screen 3 — Charts</h4>
+    <ul>
+      <li>Real-time temperature line chart (60-s rolling)</li>
+      <li>MSE trend chart with threshold line</li>
+      <li>Vibration + accel bar charts</li>
+      <li>Voltage / current / power sparklines</li>
+      <li>Anomaly markers on temperature chart (red dots)</li>
+      <li>Export chart data as CSV</li>
+    </ul>
+  </div>
+  <div class="screen-card">
+    <h4>🚗 Screen 4 — Car Assistant</h4>
+    <ul>
+      <li>Chat-style text input</li>
+      <li>Suggested questions as chips</li>
+      <li>Send JSON question over BLE</li>
+      <li>Display formatted response</li>
+      <li>Conversation history (last 20 Q&amp;As)</li>
+      <li>Quick-tap: "Is it safe?", "What's wrong?", "How to fix?"</li>
+    </ul>
+  </div>
+  <div class="screen-card">
+    <h4>📋 Screen 5 — Fault History</h4>
+    <ul>
+      <li>Scrollable list of anomaly events</li>
+      <li>Each event: timestamp, grade, MSE, primary sensor, severity</li>
+      <li>Filter by severity (LOW / MEDIUM / HIGH / CRITICAL)</li>
+      <li>Tap event → full detail view with sensor values</li>
+      <li>Total counts: anomalies, sensor faults, boot count</li>
+      <li>Export history as CSV / share</li>
+    </ul>
+  </div>
+  <div class="screen-card">
+    <h4>⚙️ Screen 6 — Settings / Calibration</h4>
+    <ul>
+      <li>Send "calibrate start" / "calibrate abort" commands</li>
+      <li>Calibration progress bar (sample count / 60)</li>
+      <li>Threshold display (NVS vs default)</li>
+      <li>AI watchdog status panel</li>
+      <li>Sensor fusion state panel</li>
+      <li>AI self-test trigger button</li>
+      <li>Notification toggles (alert sounds, vibration)</li>
+    </ul>
+  </div>
+</div>
+
+
+<h2><span class="section-num">3.</span> Sensor Tiles — What Each Shows</h2>
+
+<table>
+  <tr><th>Tile</th><th>JSON Key</th><th>Unit</th><th>Normal Range</th><th>Alert Color</th><th>Special</th></tr>
+  <tr><td><strong>Engine Temp</strong></td><td><code>temperature</code></td><td>°C</td><td>80–95 °C warm</td><td>Red &gt;100°C</td><td>Rate of change arrow (+/- °C/s)</td></tr>
+  <tr><td><strong>Vibration</strong></td><td><code>vibration</code></td><td>g RMS</td><td>&lt;0.15 g</td><td>Orange &gt;0.35g, Red &gt;0.6g</td><td>Mini bar chart</td></tr>
+  <tr><td><strong>Accel Mag</strong></td><td><code>accel_mag</code></td><td>g</td><td>0.95–1.10 g</td><td>Orange &gt;1.25g</td><td>Shock indicator</td></tr>
+  <tr><td><strong>Battery</strong></td><td><code>voltage</code></td><td>V</td><td>12.0–14.8 V</td><td>Red &lt;12V or &gt;15V</td><td>Battery icon fill level</td></tr>
+  <tr><td><strong>Current</strong></td><td><code>current</code></td><td>A</td><td>0.5–18 A</td><td>Red &gt;22A</td><td>Ampere gauge</td></tr>
+  <tr><td><strong>Power</strong></td><td><code>power</code></td><td>W</td><td>&lt;200 W</td><td>Orange &gt;200W</td><td>Computed V × I</td></tr>
+</table>
+
+
+<h2><span class="section-num">4.</span> AI Status Display</h2>
+
+<table>
+  <tr><th>Field</th><th>JSON Key</th><th>Display</th></tr>
+  <tr><td>Anomaly Grade</td><td><code>grade</code></td><td>Color chip: <span class="badge badge-green">NORMAL</span><span class="badge badge-blue">LOW</span><span class="badge badge-orange">MEDIUM</span><span class="badge badge-red">HIGH</span><span class="badge badge-red">CRITICAL</span></td></tr>
+  <tr><td>MSE Ratio</td><td><code>mse_ratio</code></td><td>Horizontal progress bar — threshold line at 1.0×</td></tr>
+  <tr><td>Confidence</td><td><code>confidence</code></td><td>Circular arc gauge 0–100%</td></tr>
+  <tr><td>Severity Score</td><td><code>score</code></td><td>Bold number X.X/10, color-coded</td></tr>
+  <tr><td>Trend</td><td><code>trend</code></td><td>Arrow icon: ↔ STABLE · ↑ RISING · ↓ FALLING · ⚡ UNSTABLE</td></tr>
+  <tr><td>System Status</td><td><code>status</code></td><td>Top banner: green/amber/red full-width strip</td></tr>
+  <tr><td>Valid Flags</td><td><code>flags</code></td><td>5 small dots showing which sensors are active (bit 0–4)</td></tr>
+</table>
+
+
+<h2><span class="section-num">5.</span> Alerts &amp; Notifications</h2>
+
+<table>
+  <tr><th>Trigger</th><th>Alert Type</th><th>Grade Threshold</th></tr>
+  <tr><td><code>type=alert</code> received over BLE</td><td>Push notification + in-app banner</td><td>All grades</td></tr>
+  <tr><td>Grade = HIGH</td><td>Persistent banner + vibration</td><td>score ≥ 7.0</td></tr>
+  <tr><td>Grade = CRITICAL</td><td>Full-screen red overlay + alarm sound</td><td>score ≥ 9.0</td></tr>
+  <tr><td>Trend = RISING (3 consecutive)</td><td>Amber banner "Fault is worsening"</td><td>Any anomaly</td></tr>
+  <tr><td>Temperature &gt; 100°C</td><td>Orange banner "High engine temp"</td><td>Sensor value</td></tr>
+  <tr><td>Voltage &lt; 12.0 V</td><td>Amber banner "Low battery"</td><td>Sensor value</td></tr>
+  <tr><td>Current &gt; 22 A</td><td>Red banner "Overcurrent / possible short"</td><td>Sensor value</td></tr>
+  <tr><td>BLE disconnected</td><td>Grey banner "Device offline"</td><td>Connection</td></tr>
+</table>
+
+
+<h2><span class="section-num">6.</span> Quick-Tap Questions (Car Assistant Screen)</h2>
+<p>These send the exact text string to the ESP32 over BLE RX as a JSON question packet:</p>
+
+<div class="priority-row">
+  <span class="badge badge-red">🚗 Is it safe to drive?</span>
+  <span class="badge badge-red">❓ What is wrong?</span>
+  <span class="badge badge-orange">🔧 How to fix this?</span>
+  <span class="badge badge-orange">⚡ Electrical problem?</span>
+  <span class="badge badge-blue">🌡️ Engine temperature?</span>
+  <span class="badge badge-blue">🔋 Battery status?</span>
+  <span class="badge badge-blue">📉 Trend?</span>
+  <span class="badge badge-blue">📊 Confidence?</span>
+  <span class="badge badge-purple">📋 Full car report</span>
+  <span class="badge badge-purple">🔍 Sensor fusion?</span>
+  <span class="badge badge-purple">🤖 Watchdog status?</span>
+  <span class="badge badge-gray">🗂️ Show fault history</span>
+  <span class="badge badge-gray">⏱️ Uptime?</span>
+  <span class="badge badge-gray">🩺 Run diagnostics</span>
+</div>
+
+<p>BLE send format:</p>
+<pre>{"type":"question","id":5,"message":"Is it safe to drive?"}\n</pre>
+
+
+<h2><span class="section-num">7.</span> On-Device Data Logging</h2>
+
+<table>
+  <tr><th>Log Type</th><th>What to Store</th><th>Format</th></tr>
+  <tr><td>Sensor log</td><td>All status packets with device timestamp</td><td>CSV: <code>device_time, temp, vib, volt, curr, mse, grade</code></td></tr>
+  <tr><td>Anomaly log</td><td>All alert packets</td><td>CSV with grade, score, primary sensor</td></tr>
+  <tr><td>Session log</td><td>Connect time, disconnect time, packet count</td><td>JSON per session</td></tr>
+  <tr><td>Chat log</td><td>All Q&amp;A pairs</td><td>Text (question + answer + timestamp)</td></tr>
+</table>
+
+<p>Your existing <code>real_temperature_data.csv</code> shows the exact format: <code>timestamp,temperature_c</code>. The app should extend this to all 6 channels automatically when they become available over BLE.</p>
+
+
+<h2><span class="section-num">8.</span> Technical Specification</h2>
+
+<table>
+  <tr><th>Item</th><th>Specification</th></tr>
+  <tr><td>BLE Service</td><td>Nordic UART Service (NUS) — <code>6E400001-B5A3-F393-E0A9-E50E24DCCA9E</code></td></tr>
+  <tr><td>TX Characteristic (notify)</td><td><code>6E400003-B5A3-F393-E0A9-E50E24DCCA9E</code> — subscribe for data</td></tr>
+  <tr><td>RX Characteristic (write)</td><td><code>6E400002-B5A3-F393-E0A9-E50E24DCCA9E</code> — send commands</td></tr>
+  <tr><td>MTU</td><td>247 bytes preferred (auto-negotiate)</td></tr>
+  <tr><td>Packet delimiter</td><td>Newline <code>\n</code> — assemble across multiple BLE chunks</td></tr>
+  <tr><td>Status rate</td><td>1 packet / second (1 Hz)</td></tr>
+  <tr><td>Alert packets</td><td>On-demand, 2 s cooldown between duplicates</td></tr>
+  <tr><td>Max response length</td><td>420 bytes (may arrive in multiple BLE chunks at 20-byte MTU)</td></tr>
+  <tr><td>Device name</td><td><code>BLACKBOX_ESP32</code></td></tr>
+  <tr><td>Reconnect</td><td>Device re-advertises automatically after disconnect</td></tr>
+</table>
+
+
+<h2><span class="section-num">9.</span> Must-Have vs Nice-to-Have</h2>
+
+<table>
+  <tr><th>Feature</th><th>Priority</th><th>Reason</th></tr>
+  <tr><td>BLE scan + connect to BLACKBOX_ESP32</td><td><span class="badge badge-red">MUST</span></td><td>Core function</td></tr>
+  <tr><td>Parse all 3 JSON packet types</td><td><span class="badge badge-red">MUST</span></td><td>Status + alert + response</td></tr>
+  <tr><td>Live temperature tile with real-time value</td><td><span class="badge badge-red">MUST</span></td><td>You have real data for this</td></tr>
+  <tr><td>AI grade + status banner</td><td><span class="badge badge-red">MUST</span></td><td>Core safety indicator</td></tr>
+  <tr><td>CRITICAL alert full-screen overlay</td><td><span class="badge badge-red">MUST</span></td><td>Safety-critical notification</td></tr>
+  <tr><td>Rolling temperature chart (60 s)</td><td><span class="badge badge-red">MUST</span></td><td>Proven by real CSV pattern</td></tr>
+  <tr><td>Chat input → BLE Q&amp;A</td><td><span class="badge badge-red">MUST</span></td><td>Core assistant feature</td></tr>
+  <tr><td>Quick-tap question chips</td><td><span class="badge badge-orange">HIGH</span></td><td>Faster than typing on phone</td></tr>
+  <tr><td>Fault history list</td><td><span class="badge badge-orange">HIGH</span></td><td>Black-box core value</td></tr>
+  <tr><td>CSV export of sensor log</td><td><span class="badge badge-orange">HIGH</span></td><td>You already have this workflow</td></tr>
+  <tr><td>Calibration control UI</td><td><span class="badge badge-orange">HIGH</span></td><td>Needed after hardware wiring</td></tr>
+  <tr><td>Sensor fusion panel</td><td><span class="badge badge-blue">MEDIUM</span></td><td>Compound fault visibility</td></tr>
+  <tr><td>MSE trend sparkline</td><td><span class="badge badge-blue">MEDIUM</span></td><td>Trend direction context</td></tr>
+  <tr><td>Watchdog status panel</td><td><span class="badge badge-blue">MEDIUM</span></td><td>AI health monitoring</td></tr>
+  <tr><td>Auto-reconnect on BLE drop</td><td><span class="badge badge-blue">MEDIUM</span></td><td>Car in-vehicle use</td></tr>
+  <tr><td>Multi-chart (all 5 sensors)</td><td><span class="badge badge-gray">NICE</span></td><td>When all sensors are wired</td></tr>
+  <tr><td>Dark mode</td><td><span class="badge badge-gray">NICE</span></td><td>Car interior usage at night</td></tr>
+  <tr><td>OBD-II DTC lookup</td><td><span class="badge badge-gray">NICE</span></td><td>Future extension</td></tr>
+</table>
+
+
+<h2><span class="section-num">10.</span> Using Your Real CSV Data</h2>
+
+<ul class="checklist">
+  <li>Use the 695 real readings to populate a demo/offline mode in the app — no BLE needed to test the chart</li>
+  <li>Show the warm-up curve (30.5°C → 45°C over 8 minutes) as a "normal session" example</li>
+  <li>The plateau at 45–46°C validates that the AI threshold is correctly set — no false anomaly triggered</li>
+  <li>Use ±0.25°C resolution to set chart Y-axis minimum granularity</li>
+  <li>Timestamp format is ISO 8601 (<code>2026-12-10T14:11:35</code>) — parse directly in app as local time</li>
+  <li>60-second rolling window fits ~60 data points at 1 Hz — smooth line chart without overload</li>
+</ul>
+
+<div class="insight-box">
+  <strong>Recommendation:</strong> When only temperature is wired (your current hardware state), show the other 5 tiles as "—" with a grey <code>sensor not connected</code> label. The app should still be fully functional and show the AI MSE, grade, and confidence from just the temperature channel in degraded mode.
+</div>
+
+<footer>Made with IBM Bob</footer>
+</body>
+</html>

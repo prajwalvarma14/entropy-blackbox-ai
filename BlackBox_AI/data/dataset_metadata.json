@@ -1,0 +1,20 @@
+{
+  "warning": "ALL DATA IS SYNTHETIC / SIMULATED, NOT REAL MEASUREMENTS.",
+  "data_source": "SIMULATED_SYNTHETIC_NOT_REAL_MEASUREMENTS",
+  "random_seed": 42,
+  "features": [
+    "temperature_c",
+    "vibration_g",
+    "voltage_v"
+  ],
+  "train_normal_rows": 5000,
+  "val_normal_rows": 1000,
+  "test_total_rows": 1500,
+  "test_scenario_counts": {
+    "normal": 500,
+    "sudden_temp_increase": 250,
+    "abnormal_vibration": 250,
+    "sudden_voltage_drop": 250,
+    "multiple_simultaneous": 250
+  }
+}

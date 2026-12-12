@@ -1,0 +1,201 @@
+{
+  "data_notice": "Evaluation on SIMULATED car ECU synthetic data.",
+  "features": [
+    "temperature_c",
+    "vibration_g",
+    "accel_mag_g",
+    "voltage_v",
+    "current_a"
+  ],
+  "threshold_mse": 0.00949625,
+  "overall_metrics": {
+    "accuracy": 0.9919,
+    "precision": 0.9995,
+    "recall": 0.9886,
+    "f1_score": 0.994,
+    "false_positive_rate": 0.001,
+    "tp": 2076,
+    "tn": 999,
+    "fp": 1,
+    "fn": 24,
+    "auc_roc": 0.9988
+  },
+  "per_scenario_breakdown": {
+    "battery_low": {
+      "samples": 300,
+      "mean_mse": 3.936946,
+      "max_mse": 7.82792,
+      "detection_rate_recall": 1.0,
+      "f1_score": 1.0,
+      "auc_roc": NaN,
+      "tp": 300,
+      "fn": 0,
+      "primary_error_feature_counts": {
+        "primary_temperature_c": 0,
+        "primary_vibration_g": 0,
+        "primary_accel_mag_g": 0,
+        "primary_voltage_v": 300,
+        "primary_current_a": 0
+      },
+      "mean_per_feature_sq_err": {
+        "temperature_c": 0.002083,
+        "vibration_g": 0.006091,
+        "accel_mag_g": 0.029503,
+        "voltage_v": 19.607031,
+        "current_a": 0.04002
+      }
+    },
+    "electrical_overcurrent": {
+      "samples": 300,
+      "mean_mse": 1.73767,
+      "max_mse": 4.365884,
+      "detection_rate_recall": 1.0,
+      "f1_score": 1.0,
+      "auc_roc": NaN,
+      "tp": 300,
+      "fn": 0,
+      "primary_error_feature_counts": {
+        "primary_temperature_c": 0,
+        "primary_vibration_g": 0,
+        "primary_accel_mag_g": 0,
+        "primary_voltage_v": 200,
+        "primary_current_a": 100
+      },
+      "mean_per_feature_sq_err": {
+        "temperature_c": 0.001397,
+        "vibration_g": 0.010626,
+        "accel_mag_g": 0.001088,
+        "voltage_v": 5.711597,
+        "current_a": 2.963643
+      }
+    },
+    "engine_overheat": {
+      "samples": 300,
+      "mean_mse": 0.412402,
+      "max_mse": 0.870883,
+      "detection_rate_recall": 1.0,
+      "f1_score": 1.0,
+      "auc_roc": NaN,
+      "tp": 300,
+      "fn": 0,
+      "primary_error_feature_counts": {
+        "primary_temperature_c": 300,
+        "primary_vibration_g": 0,
+        "primary_accel_mag_g": 0,
+        "primary_voltage_v": 0,
+        "primary_current_a": 0
+      },
+      "mean_per_feature_sq_err": {
+        "temperature_c": 2.034196,
+        "vibration_g": 0.004211,
+        "accel_mag_g": 0.000972,
+        "voltage_v": 0.004726,
+        "current_a": 0.017908
+      }
+    },
+    "gradual_thermal_drift": {
+      "samples": 300,
+      "mean_mse": 0.145409,
+      "max_mse": 0.49435,
+      "detection_rate_recall": 0.92,
+      "f1_score": 0.9583,
+      "auc_roc": NaN,
+      "tp": 276,
+      "fn": 24,
+      "primary_error_feature_counts": {
+        "primary_temperature_c": 298,
+        "primary_vibration_g": 0,
+        "primary_accel_mag_g": 2,
+        "primary_voltage_v": 0,
+        "primary_current_a": 0
+      },
+      "mean_per_feature_sq_err": {
+        "temperature_c": 0.702292,
+        "vibration_g": 0.001979,
+        "accel_mag_g": 0.001923,
+        "voltage_v": 0.011226,
+        "current_a": 0.009623
+      }
+    },
+    "multiple_simultaneous": {
+      "samples": 300,
+      "mean_mse": 5.092593,
+      "max_mse": 12.164124,
+      "detection_rate_recall": 1.0,
+      "f1_score": 1.0,
+      "auc_roc": NaN,
+      "tp": 300,
+      "fn": 0,
+      "primary_error_feature_counts": {
+        "primary_temperature_c": 8,
+        "primary_vibration_g": 2,
+        "primary_accel_mag_g": 149,
+        "primary_voltage_v": 141,
+        "primary_current_a": 0
+      },
+      "mean_per_feature_sq_err": {
+        "temperature_c": 2.978573,
+        "vibration_g": 0.374738,
+        "accel_mag_g": 11.818873,
+        "voltage_v": 10.16558,
+        "current_a": 0.125197
+      }
+    },
+    "normal": {
+      "samples": 1000,
+      "mean_mse": 0.000647,
+      "max_mse": 0.010266,
+      "false_positive_rate": 0.001,
+      "tn": 999,
+      "fp": 1
+    },
+    "suspension_shock": {
+      "samples": 300,
+      "mean_mse": 8.718577,
+      "max_mse": 21.506073,
+      "detection_rate_recall": 1.0,
+      "f1_score": 1.0,
+      "auc_roc": NaN,
+      "tp": 300,
+      "fn": 0,
+      "primary_error_feature_counts": {
+        "primary_temperature_c": 0,
+        "primary_vibration_g": 0,
+        "primary_accel_mag_g": 300,
+        "primary_voltage_v": 0,
+        "primary_current_a": 0
+      },
+      "mean_per_feature_sq_err": {
+        "temperature_c": 0.005032,
+        "vibration_g": 0.144712,
+        "accel_mag_g": 43.403156,
+        "voltage_v": 0.021657,
+        "current_a": 0.018327
+      }
+    },
+    "wheel_vibration": {
+      "samples": 300,
+      "mean_mse": 2.388255,
+      "max_mse": 5.37876,
+      "detection_rate_recall": 1.0,
+      "f1_score": 1.0,
+      "auc_roc": NaN,
+      "tp": 300,
+      "fn": 0,
+      "primary_error_feature_counts": {
+        "primary_temperature_c": 0,
+        "primary_vibration_g": 130,
+        "primary_accel_mag_g": 170,
+        "primary_voltage_v": 0,
+        "primary_current_a": 0
+      },
+      "mean_per_feature_sq_err": {
+        "temperature_c": 0.000713,
+        "vibration_g": 5.221485,
+        "accel_mag_g": 6.698514,
+        "voltage_v": 0.005594,
+        "current_a": 0.014968
+      }
+    }
+  }
+}

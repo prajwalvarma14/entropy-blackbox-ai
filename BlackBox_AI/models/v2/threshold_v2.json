@@ -1,0 +1,9 @@
+{
+  "threshold_mse": 0.008533,
+  "calibration_method": "99.0th_percentile_normal_validation_mse",
+  "source_experiment": "experiment3.py \u2014 v2_wider_12_2_12",
+  "frozen_since": "experiment4.py",
+  "model_path": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\models\\v2\\v2_wider_12_2_12.keras",
+  "scaler_path": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\models\\v2\\scaler_v2.json",
+  "note": "Threshold calibrated strictly on a held-out normal validation dataset (data/simulated_v2_val_normal.csv, 1500 samples). Do NOT retune without full revalidation."
+}

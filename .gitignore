@@ -1,0 +1,57 @@
+# ==============================================================================
+# Entropy / BlackBox AI — Root .gitignore
+# ==============================================================================
+
+# --- Node / Vite Web Console (Entropy/web) ---
+**/node_modules/
+**/dist/
+**/.vite/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# --- Python / TinyML Training ---
+**/__pycache__/
+*.py[cod]
+*$py.class
+.Python
+**/.venv/
+**/venv/
+*.egg-info/
+.pytest_cache/
+
+# --- Android / Gradle / Kotlin (Entropy/) ---
+**/.gradle/
+**/build/
+**/.kotlin/
+**/local.properties
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+*.iml
+
+# --- JetBrains / Android Studio ---
+**/.idea/caches/
+**/.idea/libraries/
+**/.idea/modules.xml
+**/.idea/workspace.xml
+**/.idea/navEditor.xml
+**/.idea/assetWizardSettings.xml
+
+# --- JVM Crash Logs ---
+hs_err_pid*.log
+replay_pid*.log
+
+# --- Archive Backups & Superseded Duplicate Snapshots ---
+*.zip
+BlackBox_AI/BlackBox_AI_Complete_v2/
+
+# --- OS / Editor Noise ---
+.DS_Store
+desktop.ini
+Thumbs.db
+*.swp
+*.swo
+*~

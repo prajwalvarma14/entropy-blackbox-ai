@@ -1,0 +1,75 @@
+{
+  "experiment": "Experiment 5A - Real Temperature Data Analysis",
+  "data_quality": {
+    "source_file": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\real_temperature_data.csv",
+    "sensor_hardware": "Arduino UNO + MAX6675 K-type thermocouple",
+    "data_type": "REAL_AMBIENT_TEMPERATURE_DATA",
+    "total_rows": 325,
+    "missing_values": {
+      "timestamp": 0,
+      "temperature_c": 0
+    },
+    "invalid_timestamps": 0,
+    "invalid_temperatures": {
+      "non_numeric": 0,
+      "non_positive_le_0": 0,
+      "extreme_gt_1000": 0
+    },
+    "duplicate_timestamps": {
+      "rows_with_duplicate_timestamp": 11,
+      "extra_duplicate_entries": 10,
+      "duplicate_timestamp_counts": {
+        "2026-12-08T20:36:43": 11
+      }
+    },
+    "sampling_intervals_seconds": {
+      "min": 0.0,
+      "median": 1.0,
+      "mean": 0.972,
+      "max": 2.0,
+      "zero_second_intervals_count": 10,
+      "gaps_gt_2s_count": 0,
+      "negative_intervals_count": 0
+    },
+    "sudden_jumps": {
+      "abs_delta_ge_1C_count": 0,
+      "abs_delta_ge_2C_count": 0,
+      "max_abs_step_change_C": 0.75
+    },
+    "recording_duration": {
+      "start_timestamp": "2026-12-08T20:36:43",
+      "end_timestamp": "2026-12-08T20:41:58",
+      "total_seconds": 315.0,
+      "total_minutes": 5.25
+    }
+  },
+  "statistics": {
+    "valid_sample_count": 325,
+    "mean_c": 28.86,
+    "median_c": 29.0,
+    "min_c": 28.25,
+    "max_c": 29.5,
+    "std_c": 0.2299,
+    "variance_c2": 0.0529,
+    "range_c": 1.25,
+    "unique_values_c": [
+      28.25,
+      28.5,
+      28.75,
+      29.0,
+      29.25,
+      29.5
+    ]
+  },
+  "baseline_suitability_assessment": {
+    "suitable_for_ambient_baseline": true,
+    "caveats": [
+      "Initial startup burst produced 11 rows sharing the same 1-second timestamp (2026-12-08T20:36:43), caused by buffered serial lines and second-level timestamp granularity.",
+      "MAX6675 has 0.25 \u00b0C quantization steps, so ambient readings toggle between discrete 0.25 \u00b0C levels.",
+      "Recording covers 5.25 minutes of stationary ambient room temperature (28.25 \u00b0C to 29.5 \u00b0C); longer multi-hour/multi-condition runs are needed for full thermal drift baselines."
+    ],
+    "validates_drone_motor_fault_detection": false,
+    "scope_disclaimer": "This dataset measures stationary ambient temperature only and does NOT validate drone motor fault detection or dynamic flight anomaly detection."
+  },
+  "plot_png": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\outputs\\real_temperature_analysis.png"
+}

@@ -1,0 +1,31 @@
+{
+  "parameter_count": {
+    "total": 101,
+    "trainable": 101,
+    "non_trainable": 0
+  },
+  "keras_model": {
+    "file_size_bytes": 31765,
+    "file_size_kb": 31.021
+  },
+  "tflite_float32": {
+    "file_size_bytes": 3088,
+    "file_size_kb": 3.016,
+    "avg_inference_time_ms": 0.0039,
+    "timed_runs": 50000,
+    "process_rss_mb": 451.2,
+    "rss_delta_kb": 16.0,
+    "python_peak_traced_ram_kb": 0.09,
+    "cpu_utilization_pct_single_core": 104.08
+  },
+  "tflite_int8": {
+    "file_size_bytes": 3720,
+    "file_size_kb": 3.633,
+    "avg_inference_time_ms": 0.00385,
+    "timed_runs": 50000,
+    "process_rss_mb": 451.2,
+    "rss_delta_kb": 0.0,
+    "python_peak_traced_ram_kb": 0.09,
+    "cpu_utilization_pct_single_core": 97.43
+  }
+}

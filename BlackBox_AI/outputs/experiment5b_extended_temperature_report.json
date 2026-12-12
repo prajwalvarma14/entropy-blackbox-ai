@@ -1,0 +1,161 @@
+{
+  "experiment": "Experiment 5B - Extended Real Temperature Baseline Evaluation",
+  "data_type": "REAL_AMBIENT_TEMPERATURE_DATA",
+  "source_csv": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\data\\real_temperature_data_20261208_204737.csv",
+  "timestamp_and_intervals": {
+    "invalid_timestamps": 0,
+    "duplicate_timestamps": 0,
+    "sampling_interval_s": {
+      "min": 1.0,
+      "median": 1.001,
+      "mean": 1.012,
+      "max": 10.992
+    },
+    "gaps_gt_2s": [
+      {
+        "after_timestamp": "2026-12-08T20:48:40.600",
+        "resumed_timestamp": "2026-12-08T20:48:51.592",
+        "gap_seconds": 10.992
+      }
+    ],
+    "recording_duration": {
+      "start": "2026-12-08 20:47:40.552000",
+      "end": "2026-12-08 21:04:11.121000",
+      "total_seconds": 990.57,
+      "total_minutes": 16.51
+    }
+  },
+  "data_quality": {
+    "missing_values": {
+      "timestamp": 0,
+      "temperature_c": 0,
+      "quality_flag": 0,
+      "parsed_time": 0
+    },
+    "non_numeric_temperatures": 0,
+    "quality_flag_counts": {
+      "OK": 978,
+      "SUSPICIOUS_JUMP_DELTA_-4.50C": 1,
+      "SUSPICIOUS_JUMP_DELTA_+4.75C": 1
+    },
+    "invalid_readings_log": {
+      "file": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\data\\real_temperature_invalid_20261208_204737.csv",
+      "total_invalid_logged": 10,
+      "reason_counts": {
+        "unparseable_serial_line": 9,
+        "out_of_valid_range": 1
+      },
+      "first_timestamp": "2026-12-08T20:48:41.607",
+      "last_timestamp": "2026-12-08T20:48:50.598"
+    }
+  },
+  "statistics": {
+    "valid_sample_count": 980,
+    "mean_c": 29.8158,
+    "median_c": 29.0,
+    "min_c": 24.0,
+    "max_c": 34.75,
+    "std_c": 1.5764,
+    "variance_c2": 2.4852,
+    "range_c": 10.75
+  },
+  "stability_over_time": {
+    "early_third_mean_c": 31.362,
+    "early_third_std_c": 1.8088,
+    "middle_third_mean_c": 29.375,
+    "middle_third_std_c": 0.585,
+    "late_third_mean_c": 28.7172,
+    "late_third_std_c": 0.2471
+  },
+  "rolling_10_summary": {
+    "window_size": 10,
+    "rolling_mean_min_c": 28.225,
+    "rolling_mean_max_c": 34.4,
+    "rolling_mean_std_c": 1.5518
+  },
+  "drift_and_suspicious_changes": {
+    "linear_drift_c_per_min": -0.21302,
+    "estimated_total_drift_c": -3.5169,
+    "abs_delta_ge_1C_count": 10,
+    "abs_delta_ge_2C_count": 2,
+    "max_abs_step_change_c": 4.75,
+    "jumps_ge_1C_samples": [
+      {
+        "timestamp": "2026-12-08T20:48:11.570",
+        "temperature_c": 24.0,
+        "quality_flag": "SUSPICIOUS_JUMP_DELTA_-4.50C"
+      },
+      {
+        "timestamp": "2026-12-08T20:48:12.571",
+        "temperature_c": 28.75,
+        "quality_flag": "SUSPICIOUS_JUMP_DELTA_+4.75C"
+      },
+      {
+        "timestamp": "2026-12-08T20:48:52.593",
+        "temperature_c": 29.75,
+        "quality_flag": "OK"
+      },
+      {
+        "timestamp": "2026-12-08T20:50:43.660",
+        "temperature_c": 33.0,
+        "quality_flag": "OK"
+      },
+      {
+        "timestamp": "2026-12-08T20:53:03.744",
+        "temperature_c": 29.5,
+        "quality_flag": "OK"
+      },
+      {
+        "timestamp": "2026-12-08T20:58:20.935",
+        "temperature_c": 29.25,
+        "quality_flag": "OK"
+      },
+      {
+        "timestamp": "2026-12-08T20:58:24.938",
+        "temperature_c": 29.25,
+        "quality_flag": "OK"
+      },
+      {
+        "timestamp": "2026-12-08T21:00:04.998",
+        "temperature_c": 28.0,
+        "quality_flag": "OK"
+      },
+      {
+        "timestamp": "2026-12-08T21:02:27.415",
+        "temperature_c": 28.0,
+        "quality_flag": "OK"
+      },
+      {
+        "timestamp": "2026-12-08T21:03:03.662",
+        "temperature_c": 28.25,
+        "quality_flag": "OK"
+      }
+    ]
+  },
+  "comparison_with_exp5a": {
+    "exp5a_original": {
+      "samples": 325,
+      "duration_minutes": 5.25,
+      "duplicate_timestamp_entries": 10,
+      "mean_c": 28.86,
+      "std_c": 0.2299,
+      "min_c": 28.25,
+      "max_c": 29.5
+    },
+    "exp5b_extended": {
+      "samples": 980,
+      "duration_minutes": 16.51,
+      "duplicate_timestamp_entries": 0,
+      "mean_c": 29.8158,
+      "std_c": 1.5764,
+      "min_c": 24.0,
+      "max_c": 34.75
+    }
+  },
+  "conclusion": {
+    "suitable_as_initial_real_ambient_baseline": true,
+    "summary": "Conditionally suitable as an initial real ambient-temperature baseline: timestamping (0 duplicates, median 1.001 s) and invalid-reading logging worked cleanly, and the final third settled to steady ambient (28.72 \u00b0C, std 0.25 \u00b0C). However, the early third includes a brief 24.0 \u00b0C glitch, a 10.99 s thermocouple disconnect, and an elevated 34.75 \u00b0C transient that should be filtered/trimmed before computing a stationary baseline.",
+    "validates_drone_motor_fault_detection": false
+  },
+  "plot_png": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\outputs\\experiment5b_extended_temperature_analysis.png"
+}

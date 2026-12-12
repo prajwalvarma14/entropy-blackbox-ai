@@ -1,0 +1,4947 @@
+{
+  "_meta": {
+    "description": "Deterministic test vectors for BlackBox AI ESP32 validation",
+    "threshold_mse": 0.008533,
+    "model": "v2_wider_12_2_12  (3->12->2->12->3 INT8)",
+    "features": [
+      "temperature_c",
+      "vibration_g",
+      "voltage_v"
+    ],
+    "seed": 42,
+    "normal_count": 100,
+    "anomaly_count": 80,
+    "cross_check_count": 100,
+    "tests_covered": [
+      "T03",
+      "T04",
+      "T05"
+    ]
+  },
+  "normal_vectors": [
+    {
+      "features": {
+        "temperature_c": 49.465728759765625,
+        "vibration_g": 0.48029381036758423,
+        "voltage_v": 15.09886646270752
+      },
+      "scaled": [
+        0.6869504451751709,
+        0.6286816596984863,
+        0.24861133098602295
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0008965115994215012,
+      "int8_mse": 0.0008558808476664126,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 41.8010139465332,
+        "vibration_g": 0.345747709274292,
+        "voltage_v": 15.67611312866211
+      },
+      "scaled": [
+        0.4384860098361969,
+        0.4367169439792633,
+        0.533470094203949
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.00010205324360867962,
+      "int8_mse": 0.00010108977585332468,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 50.07268524169922,
+        "vibration_g": 0.524875283241272,
+        "voltage_v": 15.273905754089355
+      },
+      "scaled": [
+        0.7066259384155273,
+        0.6922886371612549,
+        0.33498942852020264
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.001090218429453671,
+      "int8_mse": 0.0012114710407331586,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 49.15117263793945,
+        "vibration_g": 0.5002485513687134,
+        "voltage_v": 15.210515022277832
+      },
+      "scaled": [
+        0.676753580570221,
+        0.6571522355079651,
+        0.303707480430603
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 6.756575749022886e-05,
+      "int8_mse": 8.302542846649885e-05,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 36.1865119934082,
+        "vibration_g": 0.22192874550819397,
+        "voltage_v": 16.141239166259766
+      },
+      "scaled": [
+        0.25648263096809387,
+        0.2600572407245636,
+        0.7629997730255127
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0002681263431441039,
+      "int8_mse": 0.0002932931820396334,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 53.541343688964844,
+        "vibration_g": 0.5806524753570557,
+        "voltage_v": 14.966080665588379
+      },
+      "scaled": [
+        0.8190682530403137,
+        0.7718691825866699,
+        0.1830843985080719
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 5.698522363672964e-05,
+      "int8_mse": 0.00011920286488020793,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 47.63240051269531,
+        "vibration_g": 0.40378275513648987,
+        "voltage_v": 15.250198364257812
+      },
+      "scaled": [
+        0.6275200843811035,
+        0.5195189118385315,
+        0.3232903480529785
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0021398288663476706,
+      "int8_mse": 0.0019498203182592988,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 48.95984649658203,
+        "vibration_g": 0.48342961072921753,
+        "voltage_v": 15.140338897705078
+      },
+      "scaled": [
+        0.6705514192581177,
+        0.6331557035446167,
+        0.2690770626068115
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0005050120525993407,
+      "int8_mse": 0.0004060394421685487,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 36.09164047241211,
+        "vibration_g": 0.2023106962442398,
+        "voltage_v": 16.00380516052246
+      },
+      "scaled": [
+        0.25340723991394043,
+        0.2320670485496521,
+        0.6951790452003479
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0005821543163619936,
+      "int8_mse": 0.0006628509145230055,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 42.690185546875,
+        "vibration_g": 0.3132401406764984,
+        "voltage_v": 15.73978042602539
+      },
+      "scaled": [
+        0.46730998158454895,
+        0.3903365135192871,
+        0.5648885369300842
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0005192511598579586,
+      "int8_mse": 0.00043667471618391573,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 42.65689468383789,
+        "vibration_g": 0.29452189803123474,
+        "voltage_v": 15.779885292053223
+      },
+      "scaled": [
+        0.4662308096885681,
+        0.36363011598587036,
+        0.5846794247627258
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0011508787283673882,
+      "int8_mse": 0.001073941239155829,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 49.694339752197266,
+        "vibration_g": 0.527610182762146,
+        "voltage_v": 15.190797805786133
+      },
+      "scaled": [
+        0.6943612694740295,
+        0.6961907148361206,
+        0.2939774692058563
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.00041040152427740395,
+      "int8_mse": 0.00048227724619209766,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 47.139652252197266,
+        "vibration_g": 0.4624446630477905,
+        "voltage_v": 15.492958068847656
+      },
+      "scaled": [
+        0.6115468144416809,
+        0.6032152771949768,
+        0.44308701157569885
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0014493592316284776,
+      "int8_mse": 0.001621008850634098,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 50.1595458984375,
+        "vibration_g": 0.4528394639492035,
+        "voltage_v": 15.214743614196777
+      },
+      "scaled": [
+        0.7094416618347168,
+        0.589510977268219,
+        0.30579420924186707
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0011409729486331344,
+      "int8_mse": 0.0008782622753642499,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 42.25716018676758,
+        "vibration_g": 0.3542865812778473,
+        "voltage_v": 15.783832550048828
+      },
+      "scaled": [
+        0.4532727599143982,
+        0.44889986515045166,
+        0.5866273045539856
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0008010228048078716,
+      "int8_mse": 0.0008206039783544838,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 37.30047607421875,
+        "vibration_g": 0.25304096937179565,
+        "voltage_v": 15.944252014160156
+      },
+      "scaled": [
+        0.2925936281681061,
+        0.30444687604904175,
+        0.665790855884552
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.00023053096083458513,
+      "int8_mse": 0.00025422978796996176,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 45.07999801635742,
+        "vibration_g": 0.38454657793045044,
+        "voltage_v": 15.574372291564941
+      },
+      "scaled": [
+        0.5447797179222107,
+        0.49207353591918945,
+        0.48326319456100464
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.00023723689082544297,
+      "int8_mse": 0.00026476310449652374,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 35.426082611083984,
+        "vibration_g": 0.2421661615371704,
+        "voltage_v": 16.08559799194336
+      },
+      "scaled": [
+        0.23183207213878632,
+        0.2889311611652374,
+        0.7355420589447021
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0008106215391308069,
+      "int8_mse": 0.0008466961444355547,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 50.24209976196289,
+        "vibration_g": 0.519972026348114,
+        "voltage_v": 15.178975105285645
+      },
+      "scaled": [
+        0.7121177911758423,
+        0.6852928996086121,
+        0.28814321756362915
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.00011947230814257637,
+      "int8_mse": 0.00015732210886199027,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 46.422515869140625,
+        "vibration_g": 0.4724997282028198,
+        "voltage_v": 15.357916831970215
+      },
+      "scaled": [
+        0.5882996916770935,
+        0.617561399936676,
+        0.37644708156585693
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0007035510498099029,
+      "int8_mse": 0.0008822590461932123,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 50.61933135986328,
+        "vibration_g": 0.4689560830593109,
+        "voltage_v": 15.338008880615234
+      },
+      "scaled": [
+        0.724346399307251,
+        0.6125054955482483,
+        0.3666229546070099
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.001855327165685594,
+      "int8_mse": 0.0018101438181474805,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 41.065147399902344,
+        "vibration_g": 0.29463452100753784,
+        "voltage_v": 15.658941268920898
+      },
+      "scaled": [
+        0.4146316945552826,
+        0.3637908101081848,
+        0.5249961614608765
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0011271643452346325,
+      "int8_mse": 0.0008960596169345081,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 51.33850860595703,
+        "vibration_g": 0.5483836531639099,
+        "voltage_v": 15.060982704162598
+      },
+      "scaled": [
+        0.7476596832275391,
+        0.7258294224739075,
+        0.229916512966156
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 8.454692579107359e-05,
+      "int8_mse": 0.00015872712538111955,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 51.36993408203125,
+        "vibration_g": 0.5348390340805054,
+        "voltage_v": 15.078174591064453
+      },
+      "scaled": [
+        0.74867844581604,
+        0.7065045237541199,
+        0.23840034008026123
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 6.771108473913046e-07,
+      "int8_mse": 2.729327570705209e-05,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 49.33057403564453,
+        "vibration_g": 0.4883577227592468,
+        "voltage_v": 15.327679634094238
+      },
+      "scaled": [
+        0.6825692057609558,
+        0.6401869058609009,
+        0.36152568459510803
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0006314115598797798,
+      "int8_mse": 0.0006161795463413,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 40.073448181152344,
+        "vibration_g": 0.21948231756687164,
+        "voltage_v": 16.009136199951172
+      },
+      "scaled": [
+        0.38248410820961,
+        0.2565667927265167,
+        0.6978098154067993
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0022464219946414232,
+      "int8_mse": 0.002075533615425229,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 44.396453857421875,
+        "vibration_g": 0.3653547167778015,
+        "voltage_v": 15.761418342590332
+      },
+      "scaled": [
+        0.5226215124130249,
+        0.4646914005279541,
+        0.5755663514137268
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0019983043894171715,
+      "int8_mse": 0.0019121145596727729,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 36.12547302246094,
+        "vibration_g": 0.2073524445295334,
+        "voltage_v": 16.192302703857422
+      },
+      "scaled": [
+        0.2545039653778076,
+        0.23926039040088654,
+        0.7881985306739807
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.00045905253500677645,
+      "int8_mse": 0.0004558099608402699,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 39.46403121948242,
+        "vibration_g": 0.3300130367279053,
+        "voltage_v": 15.872732162475586
+      },
+      "scaled": [
+        0.36272886395454407,
+        0.4142673909664154,
+        0.6304973363876343
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0011456413194537163,
+      "int8_mse": 0.0013106176629662514,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 45.90497589111328,
+        "vibration_g": 0.5111634135246277,
+        "voltage_v": 15.34540843963623
+      },
+      "scaled": [
+        0.5715227723121643,
+        0.6727251410484314,
+        0.37027445435523987
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0032407527323812246,
+      "int8_mse": 0.003510337322950363,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 47.68696975708008,
+        "vibration_g": 0.43936991691589355,
+        "voltage_v": 15.181406021118164
+      },
+      "scaled": [
+        0.6292890310287476,
+        0.5702931880950928,
+        0.28934282064437866
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0015533474506810308,
+      "int8_mse": 0.0013399393064901233,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 51.396785736083984,
+        "vibration_g": 0.5449328422546387,
+        "voltage_v": 14.960838317871094
+      },
+      "scaled": [
+        0.7495488524436951,
+        0.7209059596061707,
+        0.180497407913208
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0005743262590840459,
+      "int8_mse": 0.0005721758934669197,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 40.36225128173828,
+        "vibration_g": 0.2567223012447357,
+        "voltage_v": 15.909262657165527
+      },
+      "scaled": [
+        0.3918461501598358,
+        0.30969923734664917,
+        0.6485243439674377
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0007354078697972,
+      "int8_mse": 0.0006766935694031417,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 39.9903450012207,
+        "vibration_g": 0.30445224046707153,
+        "voltage_v": 15.784689903259277
+      },
+      "scaled": [
+        0.37979018688201904,
+        0.37779831886291504,
+        0.5870503783226013
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.00011914526112377644,
+      "int8_mse": 0.0001710347569314763,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 44.20809555053711,
+        "vibration_g": 0.374325156211853,
+        "voltage_v": 15.556379318237305
+      },
+      "scaled": [
+        0.5165155529975891,
+        0.47749003767967224,
+        0.47438403964042664
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 2.599590334284585e-05,
+      "int8_mse": 1.9798606444965117e-05,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 38.08171081542969,
+        "vibration_g": 0.29765135049819946,
+        "voltage_v": 15.874300003051758
+      },
+      "scaled": [
+        0.31791865825653076,
+        0.3680950701236725,
+        0.6312710642814636
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0007983872201293707,
+      "int8_mse": 0.0008681100443936884,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 35.499603271484375,
+        "vibration_g": 0.20700185000896454,
+        "voltage_v": 16.030969619750977
+      },
+      "scaled": [
+        0.2342153638601303,
+        0.23876018822193146,
+        0.7085841298103333
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0004711147921625525,
+      "int8_mse": 0.0004712867084890604,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 42.339134216308594,
+        "vibration_g": 0.34275126457214355,
+        "voltage_v": 15.507436752319336
+      },
+      "scaled": [
+        0.45593008399009705,
+        0.43244174122810364,
+        0.4502319395542145
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0015577302547171712,
+      "int8_mse": 0.0014282596530392766,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 39.405967712402344,
+        "vibration_g": 0.19470497965812683,
+        "voltage_v": 15.855844497680664
+      },
+      "scaled": [
+        0.3608466386795044,
+        0.22121553122997284,
+        0.6221636533737183
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.003714674385264516,
+      "int8_mse": 0.0035164442379027605,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 48.09636688232422,
+        "vibration_g": 0.434685081243515,
+        "voltage_v": 15.391938209533691
+      },
+      "scaled": [
+        0.6425603032112122,
+        0.5636090636253357,
+        0.3932358920574188
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0004558037908282131,
+      "int8_mse": 0.000374885305063799,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 45.25224304199219,
+        "vibration_g": 0.3136189877986908,
+        "voltage_v": 15.744414329528809
+      },
+      "scaled": [
+        0.550363302230835,
+        0.39087703824043274,
+        0.5671752691268921
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0037740173283964396,
+      "int8_mse": 0.0035000918433070183,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 53.55137634277344,
+        "vibration_g": 0.48455071449279785,
+        "voltage_v": 15.216170310974121
+      },
+      "scaled": [
+        0.8193934559822083,
+        0.6347552537918091,
+        0.3064982295036316
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.004375703167170286,
+      "int8_mse": 0.004057331010699272,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 48.14211654663086,
+        "vibration_g": 0.42141193151474,
+        "voltage_v": 15.146371841430664
+      },
+      "scaled": [
+        0.6440433859825134,
+        0.5446714758872986,
+        0.27205419540405273
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.003049443708732724,
+      "int8_mse": 0.0028466004878282547,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 39.39762878417969,
+        "vibration_g": 0.2994619607925415,
+        "voltage_v": 15.82919979095459
+      },
+      "scaled": [
+        0.3605763018131256,
+        0.3706783950328827,
+        0.6090150475502014
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.00016314670210704207,
+      "int8_mse": 0.0002143715973943472,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 47.48867416381836,
+        "vibration_g": 0.44139954447746277,
+        "voltage_v": 15.173744201660156
+      },
+      "scaled": [
+        0.6228609681129456,
+        0.5731889605522156,
+        0.28556185960769653
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0017066990258172154,
+      "int8_mse": 0.0017033591866493225,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 49.86796569824219,
+        "vibration_g": 0.4409877061843872,
+        "voltage_v": 15.234774589538574
+      },
+      "scaled": [
+        0.6999896168708801,
+        0.5726013779640198,
+        0.31567904353141785
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0014028536388650537,
+      "int8_mse": 0.0013026843080297112,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 40.97657775878906,
+        "vibration_g": 0.4062028229236603,
+        "voltage_v": 15.842135429382324
+      },
+      "scaled": [
+        0.4117605686187744,
+        0.5229717493057251,
+        0.6153985261917114
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.005382450297474861,
+      "int8_mse": 0.005430490244179964,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 39.64914321899414,
+        "vibration_g": 0.248446524143219,
+        "voltage_v": 15.669239044189453
+      },
+      "scaled": [
+        0.3687295615673065,
+        0.2978917062282562,
+        0.5300778746604919
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.003606147365644574,
+      "int8_mse": 0.0033892786595970392,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 46.5869026184082,
+        "vibration_g": 0.40687328577041626,
+        "voltage_v": 15.304154396057129
+      },
+      "scaled": [
+        0.5936285257339478,
+        0.5239283442497253,
+        0.3499164879322052
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0011284390930086374,
+      "int8_mse": 0.0009759955573827028,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 37.2745475769043,
+        "vibration_g": 0.300596684217453,
+        "voltage_v": 16.063575744628906
+      },
+      "scaled": [
+        0.2917531132698059,
+        0.37229737639427185,
+        0.7246745228767395
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0026432026643306017,
+      "int8_mse": 0.0028668083250522614,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 39.8175048828125,
+        "vibration_g": 0.36114200949668884,
+        "voltage_v": 15.816084861755371
+      },
+      "scaled": [
+        0.37418729066848755,
+        0.4586808979511261,
+        0.6025431156158447
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0021990686655044556,
+      "int8_mse": 0.0023220828734338284,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 35.222450256347656,
+        "vibration_g": 0.14432963728904724,
+        "voltage_v": 16.29655647277832
+      },
+      "scaled": [
+        0.22523099184036255,
+        0.1493421047925949,
+        0.839645504951477
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0010624815477058291,
+      "int8_mse": 0.0010708755580708385,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 49.03166198730469,
+        "vibration_g": 0.47257718443870544,
+        "voltage_v": 15.252985954284668
+      },
+      "scaled": [
+        0.6728794574737549,
+        0.6176719069480896,
+        0.32466596364974976
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 4.8813122702995315e-05,
+      "int8_mse": 3.366250530234538e-05,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 45.75749969482422,
+        "vibration_g": 0.4504220187664032,
+        "voltage_v": 15.440784454345703
+      },
+      "scaled": [
+        0.5667420625686646,
+        0.5860618352890015,
+        0.417340487241745
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0005495522054843605,
+      "int8_mse": 0.0007321189623326063,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 45.72439193725586,
+        "vibration_g": 0.5144931077957153,
+        "voltage_v": 15.277997016906738
+      },
+      "scaled": [
+        0.5656688213348389,
+        0.6774758100509644,
+        0.33700838685035706
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0037123600486665964,
+      "int8_mse": 0.0039642807096242905,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 48.525699615478516,
+        "vibration_g": 0.44854068756103516,
+        "voltage_v": 15.296208381652832
+      },
+      "scaled": [
+        0.6564778685569763,
+        0.5833776593208313,
+        0.34599530696868896
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.00022797934070695192,
+      "int8_mse": 0.00017084031424019486,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 43.18772888183594,
+        "vibration_g": 0.3505978584289551,
+        "voltage_v": 15.710805892944336
+      },
+      "scaled": [
+        0.4834386706352234,
+        0.4436369240283966,
+        0.5505902171134949
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0003087756922468543,
+      "int8_mse": 0.00032337798620574176,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 47.37260437011719,
+        "vibration_g": 0.4286721646785736,
+        "voltage_v": 15.509422302246094
+      },
+      "scaled": [
+        0.6190983653068542,
+        0.555030107498169,
+        0.4512117803096771
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0010942431399598718,
+      "int8_mse": 0.0009774882346391678,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 37.60063552856445,
+        "vibration_g": 0.2515386641025543,
+        "voltage_v": 16.03499984741211
+      },
+      "scaled": [
+        0.3023237884044647,
+        0.3023034334182739,
+        0.7105729579925537
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.00018631527200341225,
+      "int8_mse": 0.00020517368102446198,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 38.163734436035156,
+        "vibration_g": 0.21342861652374268,
+        "voltage_v": 16.068828582763672
+      },
+      "scaled": [
+        0.32057759165763855,
+        0.2479296177625656,
+        0.7272666692733765
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0007124769617803395,
+      "int8_mse": 0.0006482386961579323,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 46.46577835083008,
+        "vibration_g": 0.4351513385772705,
+        "voltage_v": 15.299638748168945
+      },
+      "scaled": [
+        0.5897020697593689,
+        0.5642743110656738,
+        0.34768810868263245
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0005164858885109425,
+      "int8_mse": 0.0005189781077206135,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 42.05201721191406,
+        "vibration_g": 0.31575068831443787,
+        "voltage_v": 15.598605155944824
+      },
+      "scaled": [
+        0.44662269949913025,
+        0.3939184546470642,
+        0.4952215850353241
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0010454704752191901,
+      "int8_mse": 0.00099237821996212,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 44.02915573120117,
+        "vibration_g": 0.3917798101902008,
+        "voltage_v": 15.482884407043457
+      },
+      "scaled": [
+        0.5107149481773376,
+        0.5023936033248901,
+        0.4381158947944641
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.00029233808163553476,
+      "int8_mse": 0.00036272083525545895,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 47.95270919799805,
+        "vibration_g": 0.4677009880542755,
+        "voltage_v": 15.281047821044922
+      },
+      "scaled": [
+        0.6379033923149109,
+        0.6107147932052612,
+        0.33851388096809387
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 2.9363982321228832e-05,
+      "int8_mse": 5.010180757381022e-05,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 49.006038665771484,
+        "vibration_g": 0.4349924921989441,
+        "voltage_v": 15.48995590209961
+      },
+      "scaled": [
+        0.672048807144165,
+        0.564047634601593,
+        0.44160550832748413
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0025956081226468086,
+      "int8_mse": 0.0027747356798499823,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 43.98948287963867,
+        "vibration_g": 0.3761916160583496,
+        "voltage_v": 15.4246826171875
+      },
+      "scaled": [
+        0.509428858757019,
+        0.48015302419662476,
+        0.4093945622444153
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0011406518751755357,
+      "int8_mse": 0.0011129582999274135,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 46.08375549316406,
+        "vibration_g": 0.4142985939979553,
+        "voltage_v": 15.492470741271973
+      },
+      "scaled": [
+        0.5773181915283203,
+        0.5345224738121033,
+        0.44284653663635254
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0001530031586298719,
+      "int8_mse": 0.00018388738681096584,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 39.34838104248047,
+        "vibration_g": 0.33496585488319397,
+        "voltage_v": 15.933677673339844
+      },
+      "scaled": [
+        0.35897988080978394,
+        0.42133384943008423,
+        0.6605726480484009
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0021276522893458605,
+      "int8_mse": 0.002228708239272237,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 36.578773498535156,
+        "vibration_g": 0.19980488717556,
+        "voltage_v": 16.090261459350586
+      },
+      "scaled": [
+        0.2691984474658966,
+        0.2284918576478958,
+        0.7378433346748352
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.00014300942711997777,
+      "int8_mse": 0.00012152298586443067,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 43.31019592285156,
+        "vibration_g": 0.3629476726055145,
+        "voltage_v": 15.58674144744873
+      },
+      "scaled": [
+        0.48740866780281067,
+        0.46125712990760803,
+        0.4893670976161957
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 4.448125764611177e-05,
+      "int8_mse": 6.572786514880136e-05,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 38.61747741699219,
+        "vibration_g": 0.2669755220413208,
+        "voltage_v": 15.940817832946777
+      },
+      "scaled": [
+        0.335286408662796,
+        0.32432809472084045,
+        0.6640961766242981
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 2.2888021703693084e-05,
+      "int8_mse": 4.0214228647528216e-05,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 42.28630447387695,
+        "vibration_g": 0.33978646993637085,
+        "voltage_v": 15.754603385925293
+      },
+      "scaled": [
+        0.4542175233364105,
+        0.42821168899536133,
+        0.5722033381462097
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.00024699533241800964,
+      "int8_mse": 0.00028404893237166107,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 49.64619064331055,
+        "vibration_g": 0.4858056604862213,
+        "voltage_v": 15.14299488067627
+      },
+      "scaled": [
+        0.6928004026412964,
+        0.6365457773208618,
+        0.2703877389431
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.00028658180963248014,
+      "int8_mse": 0.00023175317619461566,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 39.69298553466797,
+        "vibration_g": 0.2836439907550812,
+        "voltage_v": 16.007240295410156
+      },
+      "scaled": [
+        0.3701508045196533,
+        0.3481099605560303,
+        0.69687420129776
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0011308175744488835,
+      "int8_mse": 0.001132390578277409,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 35.415130615234375,
+        "vibration_g": 0.20154152810573578,
+        "voltage_v": 16.184621810913086
+      },
+      "scaled": [
+        0.2314770370721817,
+        0.2309696227312088,
+        0.7844081521034241
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.00015745700511615723,
+      "int8_mse": 0.00012592588609550148,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 38.55046081542969,
+        "vibration_g": 0.36409369111061096,
+        "voltage_v": 15.910150527954102
+      },
+      "scaled": [
+        0.33311396837234497,
+        0.46289223432540894,
+        0.6489624977111816
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.004654835909605026,
+      "int8_mse": 0.0049736388027668,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 38.70988082885742,
+        "vibration_g": 0.3506010174751282,
+        "voltage_v": 15.872177124023438
+      },
+      "scaled": [
+        0.3382818102836609,
+        0.44364145398139954,
+        0.6302234530448914
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.002954200142994523,
+      "int8_mse": 0.0031453066039830446,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 47.153987884521484,
+        "vibration_g": 0.4508424997329712,
+        "voltage_v": 15.562864303588867
+      },
+      "scaled": [
+        0.6120115518569946,
+        0.5866617560386658,
+        0.47758424282073975
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.002381294732913375,
+      "int8_mse": 0.0022982631344348192,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 46.93289566040039,
+        "vibration_g": 0.3702503740787506,
+        "voltage_v": 15.488722801208496
+      },
+      "scaled": [
+        0.6048444509506226,
+        0.4716763198375702,
+        0.44099700450897217
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0017476072534918785,
+      "int8_mse": 0.0016286660684272647,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 49.35893630981445,
+        "vibration_g": 0.44536641240119934,
+        "voltage_v": 15.066943168640137
+      },
+      "scaled": [
+        0.6834886074066162,
+        0.5788487195968628,
+        0.2328578680753708
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.003135186852887273,
+      "int8_mse": 0.0031968497205525637,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 46.848140716552734,
+        "vibration_g": 0.4799507260322571,
+        "voltage_v": 15.502056121826172
+      },
+      "scaled": [
+        0.6020969748497009,
+        0.6281921863555908,
+        0.44757673144340515
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.00240696151740849,
+      "int8_mse": 0.002359049627557397,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 42.63923263549805,
+        "vibration_g": 0.3481551706790924,
+        "voltage_v": 15.653059959411621
+      },
+      "scaled": [
+        0.4656582772731781,
+        0.44015181064605713,
+        0.5220938324928284
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 3.923650638171239e-06,
+      "int8_mse": 1.0337052117392886e-05,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 51.282371520996094,
+        "vibration_g": 0.5127028822898865,
+        "voltage_v": 15.198955535888672
+      },
+      "scaled": [
+        0.7458399534225464,
+        0.6749215722084045,
+        0.29800310730934143
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0005214019329287112,
+      "int8_mse": 0.0005221598548814654,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 38.20216751098633,
+        "vibration_g": 0.18572406470775604,
+        "voltage_v": 16.087722778320312
+      },
+      "scaled": [
+        0.32182344794273376,
+        0.20840193331241608,
+        0.736590564250946
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0017424050020053983,
+      "int8_mse": 0.001690451055765152,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 34.820247650146484,
+        "vibration_g": 0.2237045019865036,
+        "voltage_v": 16.031496047973633
+      },
+      "scaled": [
+        0.21219292283058167,
+        0.26259082555770874,
+        0.7088438868522644
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0010472943540662527,
+      "int8_mse": 0.001082493457943201,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 37.866416931152344,
+        "vibration_g": 0.2330731451511383,
+        "voltage_v": 15.977059364318848
+      },
+      "scaled": [
+        0.3109395503997803,
+        0.2759576141834259,
+        0.681980550289154
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 9.643204975873232e-05,
+      "int8_mse": 0.00010593124898150563,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 48.56144714355469,
+        "vibration_g": 0.4217432737350464,
+        "voltage_v": 15.174507141113281
+      },
+      "scaled": [
+        0.6576366424560547,
+        0.5451442003250122,
+        0.2859383523464203
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.002480778144672513,
+      "int8_mse": 0.002116863615810871,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 45.14907455444336,
+        "vibration_g": 0.34381937980651855,
+        "voltage_v": 15.5581693649292
+      },
+      "scaled": [
+        0.5470189452171326,
+        0.43396568298339844,
+        0.4752673804759979
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0012329915771260858,
+      "int8_mse": 0.0010375959100201726,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 38.05502700805664,
+        "vibration_g": 0.2538197338581085,
+        "voltage_v": 16.02511215209961
+      },
+      "scaled": [
+        0.3170536458492279,
+        0.3055579662322998,
+        0.7056936025619507
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0002097112446790561,
+      "int8_mse": 0.0001993422192754224,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 42.549652099609375,
+        "vibration_g": 0.37723857164382935,
+        "voltage_v": 15.615654945373535
+      },
+      "scaled": [
+        0.46275436878204346,
+        0.4816467761993408,
+        0.5036352872848511
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.00034581570071168244,
+      "int8_mse": 0.00042078737169504166,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 36.03028869628906,
+        "vibration_g": 0.2309141606092453,
+        "voltage_v": 16.023019790649414
+      },
+      "scaled": [
+        0.25141841173171997,
+        0.2728772759437561,
+        0.7046610713005066
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0002970341010950506,
+      "int8_mse": 0.0002911084156949073,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 49.55414581298828,
+        "vibration_g": 0.44696125388145447,
+        "voltage_v": 15.22148609161377
+      },
+      "scaled": [
+        0.6898166537284851,
+        0.5811241865158081,
+        0.3091214597225189
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0009711860329844058,
+      "int8_mse": 0.0009002083097584546,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 45.088443756103516,
+        "vibration_g": 0.3454509675502777,
+        "voltage_v": 15.45615005493164
+      },
+      "scaled": [
+        0.5450534820556641,
+        0.4362935721874237,
+        0.4249230623245239
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0018716781632974744,
+      "int8_mse": 0.0015913612442091107,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 41.619163513183594,
+        "vibration_g": 0.33453285694122314,
+        "voltage_v": 15.72509765625
+      },
+      "scaled": [
+        0.432591050863266,
+        0.4207160770893097,
+        0.5576428771018982
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 2.5819756046985276e-05,
+      "int8_mse": 2.6328487365390174e-05,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 39.927696228027344,
+        "vibration_g": 0.3500843644142151,
+        "voltage_v": 15.78040599822998
+      },
+      "scaled": [
+        0.37775933742523193,
+        0.4429042935371399,
+        0.5849363803863525
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0013096067123115063,
+      "int8_mse": 0.0014001376694068313,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 48.1248779296875,
+        "vibration_g": 0.3353257477283478,
+        "voltage_v": 15.452155113220215
+      },
+      "scaled": [
+        0.6434845328330994,
+        0.4218473434448242,
+        0.4229516386985779
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0061332061886787415,
+      "int8_mse": 0.005896221846342087,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 40.15653610229492,
+        "vibration_g": 0.3135080933570862,
+        "voltage_v": 15.800436019897461
+      },
+      "scaled": [
+        0.3851775527000427,
+        0.39071881771087646,
+        0.5948207378387451
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.00011651413660729304,
+      "int8_mse": 0.0001525439729448408,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 35.42155456542969,
+        "vibration_g": 0.22242315113544464,
+        "voltage_v": 16.091188430786133
+      },
+      "scaled": [
+        0.23168528079986572,
+        0.26076266169548035,
+        0.7383008003234863
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.00027861580019816756,
+      "int8_mse": 0.0003206678375136107,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 37.819698333740234,
+        "vibration_g": 0.23829206824302673,
+        "voltage_v": 16.1037540435791
+      },
+      "scaled": [
+        0.30942508578300476,
+        0.28340375423431396,
+        0.7445016503334045
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 0.0006590680568479002,
+      "int8_mse": 0.0006497309659607708,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    },
+    {
+      "features": {
+        "temperature_c": 51.93301010131836,
+        "vibration_g": 0.5398135781288147,
+        "voltage_v": 15.027512550354004
+      },
+      "scaled": [
+        0.7669314742088318,
+        0.7136020064353943,
+        0.2133997082710266
+      ],
+      "expected_label": 0,
+      "expected_status": "NORMAL",
+      "fp32_mse": 4.0116672607837245e-05,
+      "int8_mse": 4.533040555543266e-05,
+      "fp32_flagged": false,
+      "int8_flagged": false
+    }
+  ],
+  "anomaly_vectors": [
+    {
+      "scenario": "sudden_temp_increase",
+      "features": {
+        "temperature_c": 64.76873016357422,
+        "vibration_g": 0.18291689455509186,
+        "voltage_v": 16.129077911376953
+      },
+      "scaled": [
+        1.1830226182937622,
+        0.2043967843055725,
+        0.7569984197616577
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.2001146525144577,
+      "int8_mse": 0.20679832994937897,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_temp_increase",
+      "features": {
+        "temperature_c": 66.553955078125,
+        "vibration_g": 0.24884533882141113,
+        "voltage_v": 15.877291679382324
+      },
+      "scaled": [
+        1.2408936023712158,
+        0.2984607219696045,
+        0.6327473521232605
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.17821764945983887,
+      "int8_mse": 0.1869698315858841,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_temp_increase",
+      "features": {
+        "temperature_c": 64.4845199584961,
+        "vibration_g": 0.20143422484397888,
+        "voltage_v": 15.923227310180664
+      },
+      "scaled": [
+        1.1738094091415405,
+        0.2308165282011032,
+        0.6554155945777893
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.17087452113628387,
+      "int8_mse": 0.17663206160068512,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_temp_increase",
+      "features": {
+        "temperature_c": 85.77873229980469,
+        "vibration_g": 0.4379991590976715,
+        "voltage_v": 15.282323837280273
+      },
+      "scaled": [
+        1.8640966415405273,
+        0.5683374404907227,
+        0.3391435742378235
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.33488407731056213,
+      "int8_mse": 0.4279855787754059,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_temp_increase",
+      "features": {
+        "temperature_c": 79.81341552734375,
+        "vibration_g": 0.22770072519779205,
+        "voltage_v": 15.98666000366211
+      },
+      "scaled": [
+        1.6707209348678589,
+        0.26829245686531067,
+        0.6867182850837708
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.4140677750110626,
+      "int8_mse": 0.47320425510406494,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_temp_increase",
+      "features": {
+        "temperature_c": 75.98967742919922,
+        "vibration_g": 0.5306218862533569,
+        "voltage_v": 14.952415466308594
+      },
+      "scaled": [
+        1.5467681884765625,
+        0.7004876732826233,
+        0.17634092271327972
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.12944471836090088,
+      "int8_mse": 0.16972686350345612,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_temp_increase",
+      "features": {
+        "temperature_c": 74.30372619628906,
+        "vibration_g": 0.44686391949653625,
+        "voltage_v": 15.439506530761719
+      },
+      "scaled": [
+        1.4921152591705322,
+        0.5809853076934814,
+        0.416709840297699
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.17711114883422852,
+      "int8_mse": 0.2113913893699646,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_temp_increase",
+      "features": {
+        "temperature_c": 59.487571716308594,
+        "vibration_g": 0.1982126086950302,
+        "voltage_v": 16.307415008544922
+      },
+      "scaled": [
+        1.0118250846862793,
+        0.2262200564146042,
+        0.8450039625167847
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.1485973298549652,
+      "int8_mse": 0.14904220402240753,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_temp_increase",
+      "features": {
+        "temperature_c": 65.21247863769531,
+        "vibration_g": 0.15779675543308258,
+        "voltage_v": 16.194604873657227
+      },
+      "scaled": [
+        1.1974073648452759,
+        0.16855642199516296,
+        0.7893345952033997
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.22130776941776276,
+      "int8_mse": 0.22653120756149292,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_temp_increase",
+      "features": {
+        "temperature_c": 70.17023468017578,
+        "vibration_g": 0.23389475047588348,
+        "voltage_v": 16.097232818603516
+      },
+      "scaled": [
+        1.3581212759017944,
+        0.2771298587322235,
+        0.7412835955619812
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.25881603360176086,
+      "int8_mse": 0.27674731612205505,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_temp_increase",
+      "features": {
+        "temperature_c": 69.201416015625,
+        "vibration_g": 0.44166064262390137,
+        "voltage_v": 15.433881759643555
+      },
+      "scaled": [
+        1.3267154693603516,
+        0.5735614895820618,
+        0.4139341413974762
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.11856959015130997,
+      "int8_mse": 0.13604024052619934,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_temp_increase",
+      "features": {
+        "temperature_c": 74.48925018310547,
+        "vibration_g": 0.4854828119277954,
+        "voltage_v": 15.254905700683594
+      },
+      "scaled": [
+        1.4981293678283691,
+        0.6360851526260376,
+        0.3256133198738098
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.1505468636751175,
+      "int8_mse": 0.1844119280576706,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_temp_increase",
+      "features": {
+        "temperature_c": 80.08724975585938,
+        "vibration_g": 0.2514907717704773,
+        "voltage_v": 15.756818771362305
+      },
+      "scaled": [
+        1.6795977354049683,
+        0.30223509669303894,
+        0.5732966065406799
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.37564292550086975,
+      "int8_mse": 0.43956616520881653,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_temp_increase",
+      "features": {
+        "temperature_c": 68.50305938720703,
+        "vibration_g": 0.5287173986434937,
+        "voltage_v": 15.160125732421875
+      },
+      "scaled": [
+        1.3040770292282104,
+        0.6977704167366028,
+        0.27884146571159363
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.07376481592655182,
+      "int8_mse": 0.08839911967515945,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_temp_increase",
+      "features": {
+        "temperature_c": 65.79878997802734,
+        "vibration_g": 0.21111337840557098,
+        "voltage_v": 16.086153030395508
+      },
+      "scaled": [
+        1.2164137363433838,
+        0.24462634325027466,
+        0.7358159422874451
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.2009938508272171,
+      "int8_mse": 0.208682119846344,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_temp_increase",
+      "features": {
+        "temperature_c": 85.85728454589844,
+        "vibration_g": 0.44018661975860596,
+        "voltage_v": 15.354145050048828
+      },
+      "scaled": [
+        1.866642951965332,
+        0.5714583992958069,
+        0.3745858073234558
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.34533920884132385,
+      "int8_mse": 0.44058871269226074,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_temp_increase",
+      "features": {
+        "temperature_c": 73.83660888671875,
+        "vibration_g": 0.537321925163269,
+        "voltage_v": 15.037016868591309
+      },
+      "scaled": [
+        1.4769729375839233,
+        0.7100470066070557,
+        0.21808987855911255
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.11178654432296753,
+      "int8_mse": 0.1426011621952057,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_temp_increase",
+      "features": {
+        "temperature_c": 67.745849609375,
+        "vibration_g": 0.4889329969882965,
+        "voltage_v": 15.37509822845459
+      },
+      "scaled": [
+        1.2795308828353882,
+        0.6410077214241028,
+        0.3849257528781891
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.09047093242406845,
+      "int8_mse": 0.10211964696645737,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_temp_increase",
+      "features": {
+        "temperature_c": 69.46748352050781,
+        "vibration_g": 0.41978719830513,
+        "voltage_v": 15.244002342224121
+      },
+      "scaled": [
+        1.3353404998779297,
+        0.5423533916473389,
+        0.3202327489852905
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.11164619773626328,
+      "int8_mse": 0.12907356023788452,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_temp_increase",
+      "features": {
+        "temperature_c": 89.83259582519531,
+        "vibration_g": 0.5117669105529785,
+        "voltage_v": 15.207955360412598
+      },
+      "scaled": [
+        1.9955092668533325,
+        0.6735861897468567,
+        0.30244433879852295
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.3679687976837158,
+      "int8_mse": 0.4918942451477051,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "abnormal_vibration",
+      "features": {
+        "temperature_c": 36.75341033935547,
+        "vibration_g": 0.8095401525497437,
+        "voltage_v": 16.16386604309082
+      },
+      "scaled": [
+        0.27485960721969604,
+        1.0984364748001099,
+        0.7741656303405762
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.17473119497299194,
+      "int8_mse": 0.17870406806468964,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "abnormal_vibration",
+      "features": {
+        "temperature_c": 36.37474822998047,
+        "vibration_g": 1.2111872434616089,
+        "voltage_v": 15.870793342590332
+      },
+      "scaled": [
+        0.2625846266746521,
+        1.6714898347854614,
+        0.6295405626296997
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.452805757522583,
+      "int8_mse": 0.5083841681480408,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "abnormal_vibration",
+      "features": {
+        "temperature_c": 36.77088165283203,
+        "vibration_g": 0.9665066003799438,
+        "voltage_v": 16.048660278320312
+      },
+      "scaled": [
+        0.2754259407520294,
+        1.3223897218704224,
+        0.7173140645027161
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.26487189531326294,
+      "int8_mse": 0.28531065583229065,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "abnormal_vibration",
+      "features": {
+        "temperature_c": 41.69348907470703,
+        "vibration_g": 1.1672561168670654,
+        "voltage_v": 15.666451454162598
+      },
+      "scaled": [
+        0.4350004196166992,
+        1.6088107824325562,
+        0.5287022590637207
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.33392229676246643,
+      "int8_mse": 0.3777749836444855,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "abnormal_vibration",
+      "features": {
+        "temperature_c": 46.66835021972656,
+        "vibration_g": 1.9693199396133423,
+        "voltage_v": 15.248741149902344
+      },
+      "scaled": [
+        0.5962687730789185,
+        2.753161668777466,
+        0.3225712478160858
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 1.1306642293930054,
+      "int8_mse": 1.4291648864746094,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "abnormal_vibration",
+      "features": {
+        "temperature_c": 48.00284957885742,
+        "vibration_g": 1.3169198036193848,
+        "voltage_v": 15.280378341674805
+      },
+      "scaled": [
+        0.6395288109779358,
+        1.8223445415496826,
+        0.33818352222442627
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.3527492582798004,
+      "int8_mse": 0.42584025859832764,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "abnormal_vibration",
+      "features": {
+        "temperature_c": 51.46480941772461,
+        "vibration_g": 1.888149619102478,
+        "voltage_v": 15.14345932006836
+      },
+      "scaled": [
+        0.7517539858818054,
+        2.6373512744903564,
+        0.27061694860458374
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.9158019423484802,
+      "int8_mse": 1.1726746559143066,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "abnormal_vibration",
+      "features": {
+        "temperature_c": 36.86149978637695,
+        "vibration_g": 1.6787384748458862,
+        "voltage_v": 15.925169944763184
+      },
+      "scaled": [
+        0.27836349606513977,
+        2.3385722637176514,
+        0.6563742756843567
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 1.0088297128677368,
+      "int8_mse": 1.196750283241272,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "abnormal_vibration",
+      "features": {
+        "temperature_c": 46.467098236083984,
+        "vibration_g": 2.2245421409606934,
+        "voltage_v": 15.260201454162598
+      },
+      "scaled": [
+        0.5897448658943176,
+        3.1173019409179688,
+        0.32822665572166443
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 1.5571004152297974,
+      "int8_mse": 1.9743551015853882,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "abnormal_vibration",
+      "features": {
+        "temperature_c": 34.855918884277344,
+        "vibration_g": 0.9382257461547852,
+        "voltage_v": 15.944497108459473
+      },
+      "scaled": [
+        0.21334926784038544,
+        1.282039761543274,
+        0.6659117937088013
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.25067681074142456,
+      "int8_mse": 0.26617398858070374,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "abnormal_vibration",
+      "features": {
+        "temperature_c": 39.17561340332031,
+        "vibration_g": 2.158696174621582,
+        "voltage_v": 15.719367980957031
+      },
+      "scaled": [
+        0.3533793091773987,
+        3.023355484008789,
+        0.554815411567688
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 1.7030185461044312,
+      "int8_mse": 2.0996711254119873,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "abnormal_vibration",
+      "features": {
+        "temperature_c": 50.724761962890625,
+        "vibration_g": 1.9004426002502441,
+        "voltage_v": 15.188613891601562
+      },
+      "scaled": [
+        0.7277640700340271,
+        2.654890298843384,
+        0.2928997576236725
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.9524564146995544,
+      "int8_mse": 1.2133184671401978,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "abnormal_vibration",
+      "features": {
+        "temperature_c": 53.26158905029297,
+        "vibration_g": 1.4002714157104492,
+        "voltage_v": 15.025314331054688
+      },
+      "scaled": [
+        0.8099995255470276,
+        1.9412671327590942,
+        0.2123149335384369
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.3425765037536621,
+      "int8_mse": 0.4347192049026489,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "abnormal_vibration",
+      "features": {
+        "temperature_c": 45.35860824584961,
+        "vibration_g": 2.119650363922119,
+        "voltage_v": 15.396541595458984
+      },
+      "scaled": [
+        0.5538113117218018,
+        2.967646598815918,
+        0.3955075740814209
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 1.4280037879943848,
+      "int8_mse": 1.7996746301651,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "abnormal_vibration",
+      "features": {
+        "temperature_c": 36.45000076293945,
+        "vibration_g": 2.0647852420806885,
+        "voltage_v": 15.915557861328125
+      },
+      "scaled": [
+        0.2650240659713745,
+        2.8893673419952393,
+        0.6516308784484863
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 1.6385859251022339,
+      "int8_mse": 1.9923659563064575,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "abnormal_vibration",
+      "features": {
+        "temperature_c": 44.24367141723633,
+        "vibration_g": 1.3702515363693237,
+        "voltage_v": 15.495308876037598
+      },
+      "scaled": [
+        0.5176687836647034,
+        1.8984360694885254,
+        0.4442470967769623
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.46716442704200745,
+      "int8_mse": 0.5541241765022278,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "abnormal_vibration",
+      "features": {
+        "temperature_c": 35.31399154663086,
+        "vibration_g": 2.0978927612304688,
+        "voltage_v": 16.15740966796875
+      },
+      "scaled": [
+        0.22819845378398895,
+        2.9366037845611572,
+        0.7709795236587524
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 1.7872347831726074,
+      "int8_mse": 2.156909465789795,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "abnormal_vibration",
+      "features": {
+        "temperature_c": 51.11082458496094,
+        "vibration_g": 1.8501590490341187,
+        "voltage_v": 15.047311782836914
+      },
+      "scaled": [
+        0.740278959274292,
+        2.5831480026245117,
+        0.223170205950737
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.8518381714820862,
+      "int8_mse": 1.0928713083267212,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "abnormal_vibration",
+      "features": {
+        "temperature_c": 47.711002349853516,
+        "vibration_g": 1.8624989986419678,
+        "voltage_v": 15.212920188903809
+      },
+      "scaled": [
+        0.6300680637359619,
+        2.6007540225982666,
+        0.3048943877220154
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.9517974257469177,
+      "int8_mse": 1.2033007144927979,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "abnormal_vibration",
+      "features": {
+        "temperature_c": 38.99989318847656,
+        "vibration_g": 2.18359375,
+        "voltage_v": 16.042282104492188
+      },
+      "scaled": [
+        0.34768304228782654,
+        3.0588784217834473,
+        0.7141665816307068
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 1.8410791158676147,
+      "int8_mse": 2.259877920150757,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_voltage_drop",
+      "features": {
+        "temperature_c": 36.98289489746094,
+        "vibration_g": 0.20298635959625244,
+        "voltage_v": 12.890789031982422
+      },
+      "scaled": [
+        0.2822987139225006,
+        0.23303104937076569,
+        -0.8410272002220154
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.5900042653083801,
+      "int8_mse": 0.6212195754051208,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_voltage_drop",
+      "features": {
+        "temperature_c": 39.04229736328125,
+        "vibration_g": 0.23493969440460205,
+        "voltage_v": 11.676433563232422
+      },
+      "scaled": [
+        0.3490576446056366,
+        0.27862071990966797,
+        -1.4402854442596436
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 1.0864953994750977,
+      "int8_mse": 1.2119642496109009,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_voltage_drop",
+      "features": {
+        "temperature_c": 51.91044616699219,
+        "vibration_g": 0.588251531124115,
+        "voltage_v": 11.929064750671387
+      },
+      "scaled": [
+        0.7662000060081482,
+        0.7827112078666687,
+        -1.3156174421310425
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.6188881993293762,
+      "int8_mse": 0.6920388340950012,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_voltage_drop",
+      "features": {
+        "temperature_c": 44.32318115234375,
+        "vibration_g": 0.36750394105911255,
+        "voltage_v": 11.21898078918457
+      },
+      "scaled": [
+        0.5202462673187256,
+        0.46775782108306885,
+        -1.6660284996032715
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 1.16049063205719,
+      "int8_mse": 1.3267412185668945,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_voltage_drop",
+      "features": {
+        "temperature_c": 51.124996185302734,
+        "vibration_g": 0.4222474992275238,
+        "voltage_v": 11.331591606140137
+      },
+      "scaled": [
+        0.7407383322715759,
+        0.5458636283874512,
+        -1.6104575395584106
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.9623002409934998,
+      "int8_mse": 1.114684820175171,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_voltage_drop",
+      "features": {
+        "temperature_c": 45.318450927734375,
+        "vibration_g": 0.4455565810203552,
+        "voltage_v": 12.66744613647461
+      },
+      "scaled": [
+        0.5525095462799072,
+        0.5791200399398804,
+        -0.9512421488761902
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.4708644151687622,
+      "int8_mse": 0.5079246163368225,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_voltage_drop",
+      "features": {
+        "temperature_c": 44.252685546875,
+        "vibration_g": 0.3826651871204376,
+        "voltage_v": 12.177027702331543
+      },
+      "scaled": [
+        0.5179610252380371,
+        0.4893892705440521,
+        -1.1932530403137207
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.7007947564125061,
+      "int8_mse": 0.7722852826118469,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_voltage_drop",
+      "features": {
+        "temperature_c": 39.144309997558594,
+        "vibration_g": 0.2829807996749878,
+        "voltage_v": 13.02047348022461
+      },
+      "scaled": [
+        0.35236456990242004,
+        0.34716376662254333,
+        -0.7770307660102844
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.48316502571105957,
+      "int8_mse": 0.5080732703208923,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_voltage_drop",
+      "features": {
+        "temperature_c": 51.888031005859375,
+        "vibration_g": 0.5247538685798645,
+        "voltage_v": 12.56821060180664
+      },
+      "scaled": [
+        0.7654733657836914,
+        0.6921154260635376,
+        -1.0002126693725586
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.4004429578781128,
+      "int8_mse": 0.4498688876628876,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_voltage_drop",
+      "features": {
+        "temperature_c": 42.06902313232422,
+        "vibration_g": 0.2762353718280792,
+        "voltage_v": 13.499984741210938
+      },
+      "scaled": [
+        0.44717398285865784,
+        0.3375396728515625,
+        -0.5404022932052612
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.2991699278354645,
+      "int8_mse": 0.3078821897506714,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_voltage_drop",
+      "features": {
+        "temperature_c": 44.88887023925781,
+        "vibration_g": 0.42397624254226685,
+        "voltage_v": 12.270960807800293
+      },
+      "scaled": [
+        0.5385839939117432,
+        0.5483301281929016,
+        -1.1468991041183472
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.6378838419914246,
+      "int8_mse": 0.697399914264679,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_voltage_drop",
+      "features": {
+        "temperature_c": 49.38197708129883,
+        "vibration_g": 0.4786161780357361,
+        "voltage_v": 13.140242576599121
+      },
+      "scaled": [
+        0.6842355132102966,
+        0.626288115978241,
+        -0.7179272770881653
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.2642161548137665,
+      "int8_mse": 0.2893470227718353,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_voltage_drop",
+      "features": {
+        "temperature_c": 46.87382507324219,
+        "vibration_g": 0.4481382369995117,
+        "voltage_v": 12.84869384765625
+      },
+      "scaled": [
+        0.6029295921325684,
+        0.5828034281730652,
+        -0.8618003129959106
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.388250470161438,
+      "int8_mse": 0.42049893736839294,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_voltage_drop",
+      "features": {
+        "temperature_c": 52.32869338989258,
+        "vibration_g": 0.4856329560279846,
+        "voltage_v": 10.768051147460938
+      },
+      "scaled": [
+        0.7797582149505615,
+        0.6362993717193604,
+        -1.8885525465011597
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 1.1962710618972778,
+      "int8_mse": 1.4098482131958008,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_voltage_drop",
+      "features": {
+        "temperature_c": 39.479251861572266,
+        "vibration_g": 0.2584802210330963,
+        "voltage_v": 11.78902530670166
+      },
+      "scaled": [
+        0.36322227120399475,
+        0.3122073709964752,
+        -1.3847239017486572
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 1.0092780590057373,
+      "int8_mse": 1.120189905166626,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_voltage_drop",
+      "features": {
+        "temperature_c": 43.7178955078125,
+        "vibration_g": 0.34201502799987793,
+        "voltage_v": 11.321868896484375
+      },
+      "scaled": [
+        0.5006248950958252,
+        0.43139132857322693,
+        -1.6152554750442505
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 1.130681037902832,
+      "int8_mse": 1.2853939533233643,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_voltage_drop",
+      "features": {
+        "temperature_c": 41.124080657958984,
+        "vibration_g": 0.34628790616989136,
+        "voltage_v": 12.584868431091309
+      },
+      "scaled": [
+        0.416542112827301,
+        0.4374876916408539,
+        -0.9919924139976501
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.5957117676734924,
+      "int8_mse": 0.6383700966835022,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_voltage_drop",
+      "features": {
+        "temperature_c": 42.99159240722656,
+        "vibration_g": 0.3152242600917816,
+        "voltage_v": 10.990753173828125
+      },
+      "scaled": [
+        0.4770805835723877,
+        0.3931673765182495,
+        -1.778653860092163
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 1.3413091897964478,
+      "int8_mse": 1.5394889116287231,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_voltage_drop",
+      "features": {
+        "temperature_c": 37.6125602722168,
+        "vibration_g": 0.2440200299024582,
+        "voltage_v": 11.998591423034668
+      },
+      "scaled": [
+        0.3027103543281555,
+        0.29157617688179016,
+        -1.2813074588775635
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.9452223777770996,
+      "int8_mse": 1.0431829690933228,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "sudden_voltage_drop",
+      "features": {
+        "temperature_c": 35.461612701416016,
+        "vibration_g": 0.20589546859264374,
+        "voltage_v": 13.404224395751953
+      },
+      "scaled": [
+        0.23298382759094238,
+        0.2371816486120224,
+        -0.5876579284667969
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.4222560226917267,
+      "int8_mse": 0.4351256787776947,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "multiple_simultaneous",
+      "features": {
+        "temperature_c": 58.600311279296875,
+        "vibration_g": 0.8137354254722595,
+        "voltage_v": 12.027020454406738
+      },
+      "scaled": [
+        0.9830630421638489,
+        1.1044222116470337,
+        -1.2672784328460693
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.41327932476997375,
+      "int8_mse": 0.6486662030220032,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "multiple_simultaneous",
+      "features": {
+        "temperature_c": 68.6610107421875,
+        "vibration_g": 1.5002944469451904,
+        "voltage_v": 12.959592819213867
+      },
+      "scaled": [
+        1.3091973066329956,
+        2.0839757919311523,
+        -0.8070740699768066
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.19339872896671295,
+      "int8_mse": 0.8547946810722351,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "multiple_simultaneous",
+      "features": {
+        "temperature_c": 62.52409362792969,
+        "vibration_g": 1.1485449075698853,
+        "voltage_v": 12.284547805786133
+      },
+      "scaled": [
+        1.110258936882019,
+        1.582114338874817,
+        -1.1401941776275635
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.26901090145111084,
+      "int8_mse": 0.7148637771606445,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "multiple_simultaneous",
+      "features": {
+        "temperature_c": 68.29271697998047,
+        "vibration_g": 1.8638238906860352,
+        "voltage_v": 13.237204551696777
+      },
+      "scaled": [
+        1.2972584962844849,
+        2.602644443511963,
+        -0.6700786352157593
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.4477924108505249,
+      "int8_mse": 1.2978273630142212,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "multiple_simultaneous",
+      "features": {
+        "temperature_c": 80.34185791015625,
+        "vibration_g": 1.2939711809158325,
+        "voltage_v": 11.478581428527832
+      },
+      "scaled": [
+        1.6878513097763062,
+        1.789602518081665,
+        -1.5379211902618408
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.25418877601623535,
+      "int8_mse": 1.4109501838684082,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "multiple_simultaneous",
+      "features": {
+        "temperature_c": 55.45134735107422,
+        "vibration_g": 1.5169329643249512,
+        "voltage_v": 13.579497337341309
+      },
+      "scaled": [
+        0.8809841871261597,
+        2.107714891433716,
+        -0.5011645555496216
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.34685301780700684,
+      "int8_mse": 0.6622224450111389,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "multiple_simultaneous",
+      "features": {
+        "temperature_c": 56.67997360229492,
+        "vibration_g": 1.4722230434417725,
+        "voltage_v": 13.428143501281738
+      },
+      "scaled": [
+        0.9208121299743652,
+        2.0439248085021973,
+        -0.5758544206619263
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.3028804361820221,
+      "int8_mse": 0.6413382291793823,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "multiple_simultaneous",
+      "features": {
+        "temperature_c": 74.01972961425781,
+        "vibration_g": 1.2416737079620361,
+        "voltage_v": 12.148677825927734
+      },
+      "scaled": [
+        1.482909083366394,
+        1.7149866819381714,
+        -1.2072430849075317
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.1656951606273651,
+      "int8_mse": 0.9457144737243652,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "multiple_simultaneous",
+      "features": {
+        "temperature_c": 72.08487701416016,
+        "vibration_g": 1.6488113403320312,
+        "voltage_v": 11.654586791992188
+      },
+      "scaled": [
+        1.4201875925064087,
+        2.2958734035491943,
+        -1.4510663747787476
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.4173406660556793,
+      "int8_mse": 1.6085630655288696,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "multiple_simultaneous",
+      "features": {
+        "temperature_c": 57.904293060302734,
+        "vibration_g": 1.6331086158752441,
+        "voltage_v": 13.616333961486816
+      },
+      "scaled": [
+        0.9605004787445068,
+        2.2734694480895996,
+        -0.4829864501953125
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.40212252736091614,
+      "int8_mse": 0.8070147633552551,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "multiple_simultaneous",
+      "features": {
+        "temperature_c": 68.31130981445312,
+        "vibration_g": 1.3229968547821045,
+        "voltage_v": 13.231688499450684
+      },
+      "scaled": [
+        1.2978612184524536,
+        1.8310151100158691,
+        -0.6728007197380066
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.10115078836679459,
+      "int8_mse": 0.5868307948112488,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "multiple_simultaneous",
+      "features": {
+        "temperature_c": 75.36654663085938,
+        "vibration_g": 1.6755200624465942,
+        "voltage_v": 12.188425064086914
+      },
+      "scaled": [
+        1.5265684127807617,
+        2.3339803218841553,
+        -1.1876286268234253
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.277602881193161,
+      "int8_mse": 1.438984751701355,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "multiple_simultaneous",
+      "features": {
+        "temperature_c": 68.04297637939453,
+        "vibration_g": 1.99532151222229,
+        "voltage_v": 11.918966293334961
+      },
+      "scaled": [
+        1.2891627550125122,
+        2.790259599685669,
+        -1.3206007480621338
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.6865682601928711,
+      "int8_mse": 2.002794027328491,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "multiple_simultaneous",
+      "features": {
+        "temperature_c": 67.28985595703125,
+        "vibration_g": 1.2231687307357788,
+        "voltage_v": 13.259510040283203
+      },
+      "scaled": [
+        1.2647490501403809,
+        1.6885844469070435,
+        -0.6590713858604431
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.07593584060668945,
+      "int8_mse": 0.4830169677734375,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "multiple_simultaneous",
+      "features": {
+        "temperature_c": 66.57767486572266,
+        "vibration_g": 1.4087612628936768,
+        "voltage_v": 12.600595474243164
+      },
+      "scaled": [
+        1.2416625022888184,
+        1.9533801078796387,
+        -0.9842314720153809
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.2195899933576584,
+      "int8_mse": 0.8512639999389648,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "multiple_simultaneous",
+      "features": {
+        "temperature_c": 61.66948699951172,
+        "vibration_g": 1.0197982788085938,
+        "voltage_v": 12.061561584472656
+      },
+      "scaled": [
+        1.0825555324554443,
+        1.3984240293502808,
+        -1.2502330541610718
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.332968145608902,
+      "int8_mse": 0.7251771092414856,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "multiple_simultaneous",
+      "features": {
+        "temperature_c": 75.23563385009766,
+        "vibration_g": 1.92782723903656,
+        "voltage_v": 11.975181579589844
+      },
+      "scaled": [
+        1.522324562072754,
+        2.6939616203308105,
+        -1.2928597927093506
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.4716015160083771,
+      "int8_mse": 1.9347585439682007,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "multiple_simultaneous",
+      "features": {
+        "temperature_c": 67.94346618652344,
+        "vibration_g": 1.5140173435211182,
+        "voltage_v": 11.788444519042969
+      },
+      "scaled": [
+        1.285936951637268,
+        2.103555202484131,
+        -1.3850104808807373
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.40276387333869934,
+      "int8_mse": 1.3247427940368652,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "multiple_simultaneous",
+      "features": {
+        "temperature_c": 77.4887924194336,
+        "vibration_g": 1.34425687789917,
+        "voltage_v": 12.33344841003418
+      },
+      "scaled": [
+        1.5953644514083862,
+        1.861348032951355,
+        -1.1160627603530884
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.11479780077934265,
+      "int8_mse": 1.0113741159439087,
+      "fp32_flagged": true,
+      "int8_flagged": true
+    },
+    {
+      "scenario": "multiple_simultaneous",
+      "features": {
+        "temperature_c": 72.27548217773438,
+        "vibration_g": 0.9421510696411133,
+        "voltage_v": 13.753129005432129
+      },
+      "scaled": [
+        1.4263663291931152,
+        1.2876402139663696,
+        -0.4154810607433319
+      ],
+      "expected_label": 1,
+      "expected_status": "ANOMALY",
+      "fp32_mse": 0.001951740588992834,
+      "int8_mse": 0.2538485825061798,
+      "fp32_flagged": false,
+      "int8_flagged": true
+    }
+  ],
+  "cross_check_vectors": [
+    {
+      "features": {
+        "temperature_c": 54.701236724853516,
+        "vibration_g": 0.682979166507721,
+        "voltage_v": 14.744504928588867
+      },
+      "scaled": [
+        0.8566681146621704,
+        0.9178646206855774,
+        0.07374155521392822
+      ],
+      "fp32_mse": 0.002225394593551755,
+      "int8_mse": 0.0029775637667626143,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 44.585941314697266,
+        "vibration_g": 0.3252425491809845,
+        "voltage_v": 15.794692039489746
+      },
+      "scaled": [
+        0.5287640690803528,
+        0.4074610471725464,
+        0.5919862389564514
+      ],
+      "fp32_mse": 0.0030033348593860865,
+      "int8_mse": 0.0027970231603831053,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 52.49893569946289,
+        "vibration_g": 0.606904923915863,
+        "voltage_v": 15.045196533203125
+      },
+      "scaled": [
+        0.7852768898010254,
+        0.809325098991394,
+        0.22212637960910797
+      ],
+      "fp32_mse": 0.0015459884889423847,
+      "int8_mse": 0.0016980357468128204,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 50.646827697753906,
+        "vibration_g": 0.7221146821975708,
+        "voltage_v": 15.061847686767578
+      },
+      "scaled": [
+        0.7252377271652222,
+        0.973701536655426,
+        0.23034335672855377
+      ],
+      "fp32_mse": 0.017853381112217903,
+      "int8_mse": 0.019000938162207603,
+      "fp32_decision": "ANOMALY",
+      "int8_decision": "ANOMALY"
+    },
+    {
+      "features": {
+        "temperature_c": 57.80391311645508,
+        "vibration_g": 0.5899312496185303,
+        "voltage_v": 14.814803123474121
+      },
+      "scaled": [
+        0.9572464823722839,
+        0.7851077914237976,
+        0.10843219608068466
+      ],
+      "fp32_mse": 0.002464844612404704,
+      "int8_mse": 0.002391788875684142,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 32.54435729980469,
+        "vibration_g": 0.1171157956123352,
+        "voltage_v": 16.409393310546875
+      },
+      "scaled": [
+        0.13841617107391357,
+        0.11051453649997711,
+        0.8953280448913574
+      ],
+      "fp32_mse": 0.00038231132202781737,
+      "int8_mse": 0.00040659852675162256,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 40.8286247253418,
+        "vibration_g": 0.249471053481102,
+        "voltage_v": 15.978311538696289
+      },
+      "scaled": [
+        0.40696442127227783,
+        0.2993534505367279,
+        0.6825984716415405
+      ],
+      "fp32_mse": 0.0019352436065673828,
+      "int8_mse": 0.001833282527513802,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 54.22222900390625,
+        "vibration_g": 0.6052504777908325,
+        "voltage_v": 14.913064002990723
+      },
+      "scaled": [
+        0.8411402702331543,
+        0.8069645762443542,
+        0.15692181885242462
+      ],
+      "fp32_mse": 0.00012684514513239264,
+      "int8_mse": 0.0001712749944999814,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 52.38545608520508,
+        "vibration_g": 0.4482078552246094,
+        "voltage_v": 15.318400382995605
+      },
+      "scaled": [
+        0.7815982699394226,
+        0.5829027891159058,
+        0.35694658756256104
+      ],
+      "fp32_mse": 0.005341654177755117,
+      "int8_mse": 0.0051461090333759785,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 38.823341369628906,
+        "vibration_g": 0.14599382877349854,
+        "voltage_v": 15.913823127746582
+      },
+      "scaled": [
+        0.3419598340988159,
+        0.15171650052070618,
+        0.6507748365402222
+      ],
+      "fp32_mse": 0.0070054479874670506,
+      "int8_mse": 0.006735497619956732,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 41.82699966430664,
+        "vibration_g": 0.3403369188308716,
+        "voltage_v": 15.804033279418945
+      },
+      "scaled": [
+        0.4393284022808075,
+        0.42899706959724426,
+        0.5965959429740906
+      ],
+      "fp32_mse": 0.0005812651943415403,
+      "int8_mse": 0.000540071923751384,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 33.344852447509766,
+        "vibration_g": 0.1947319507598877,
+        "voltage_v": 16.07925033569336
+      },
+      "scaled": [
+        0.16436554491519928,
+        0.22125400602817535,
+        0.7324095964431763
+      ],
+      "fp32_mse": 0.0016812183894217014,
+      "int8_mse": 0.0016083846567198634,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 33.446876525878906,
+        "vibration_g": 0.10253236442804337,
+        "voltage_v": 16.007490158081055
+      },
+      "scaled": [
+        0.16767282783985138,
+        0.08970751613378525,
+        0.6969975233078003
+      ],
+      "fp32_mse": 0.006988190114498138,
+      "int8_mse": 0.006982135120779276,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 37.08898162841797,
+        "vibration_g": 0.120469830930233,
+        "voltage_v": 16.08062744140625
+      },
+      "scaled": [
+        0.28573769330978394,
+        0.11529994010925293,
+        0.7330891489982605
+      ],
+      "fp32_mse": 0.005027082283049822,
+      "int8_mse": 0.005078744608908892,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 54.63356399536133,
+        "vibration_g": 0.5763779878616333,
+        "voltage_v": 14.597265243530273
+      },
+      "scaled": [
+        0.8544743657112122,
+        0.7657705545425415,
+        0.001081950031220913
+      ],
+      "fp32_mse": 0.005081423092633486,
+      "int8_mse": 0.004901865031570196,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 43.92613983154297,
+        "vibration_g": 0.26489460468292236,
+        "voltage_v": 15.632522583007812
+      },
+      "scaled": [
+        0.5073754787445068,
+        0.32135912775993347,
+        0.5119590759277344
+      ],
+      "fp32_mse": 0.005019741132855415,
+      "int8_mse": 0.004639351740479469,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 29.163171768188477,
+        "vibration_g": 0.11189313977956772,
+        "voltage_v": 16.415924072265625
+      },
+      "scaled": [
+        0.02880943939089775,
+        0.10306308418512344,
+        0.898550808429718
+      ],
+      "fp32_mse": 0.002474502194672823,
+      "int8_mse": 0.0024817660450935364,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 43.53786087036133,
+        "vibration_g": 0.42922142148017883,
+        "voltage_v": 15.617286682128906
+      },
+      "scaled": [
+        0.49478879570961,
+        0.555813729763031,
+        0.5044404864311218
+      ],
+      "fp32_mse": 0.001978379674255848,
+      "int8_mse": 0.002217695349827409,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 40.202476501464844,
+        "vibration_g": 0.27690619230270386,
+        "voltage_v": 15.863224983215332
+      },
+      "scaled": [
+        0.38666677474975586,
+        0.33849677443504333,
+        0.6258057355880737
+      ],
+      "fp32_mse": 0.00014690238458570093,
+      "int8_mse": 0.0001411255943821743,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 36.68012619018555,
+        "vibration_g": 0.1966138780117035,
+        "voltage_v": 16.07541275024414
+      },
+      "scaled": [
+        0.2724839746952057,
+        0.22393906116485596,
+        0.7305158376693726
+      ],
+      "fp32_mse": 0.000249311764491722,
+      "int8_mse": 0.00022069989063311368,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 35.61378860473633,
+        "vibration_g": 0.2898081839084625,
+        "voltage_v": 16.08316421508789
+      },
+      "scaled": [
+        0.23791687190532684,
+        0.3569047749042511,
+        0.734341025352478
+      ],
+      "fp32_mse": 0.0033729563001543283,
+      "int8_mse": 0.003365627722814679,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 47.817684173583984,
+        "vibration_g": 0.3888249397277832,
+        "voltage_v": 15.392753601074219
+      },
+      "scaled": [
+        0.6335263252258301,
+        0.49817773699760437,
+        0.3936382830142975
+      ],
+      "fp32_mse": 0.001782754436135292,
+      "int8_mse": 0.001579942530952394,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 49.931331634521484,
+        "vibration_g": 0.4011654555797577,
+        "voltage_v": 15.334650993347168
+      },
+      "scaled": [
+        0.7020437121391296,
+        0.5157846808433533,
+        0.36496591567993164
+      ],
+      "fp32_mse": 0.0037792448420077562,
+      "int8_mse": 0.0036548173520714045,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 55.03692626953125,
+        "vibration_g": 0.5461301207542419,
+        "voltage_v": 14.87651252746582
+      },
+      "scaled": [
+        0.8675500154495239,
+        0.7226141691207886,
+        0.13888445496559143
+      ],
+      "fp32_mse": 0.0017107079038396478,
+      "int8_mse": 0.0016157279023900628,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 36.98487091064453,
+        "vibration_g": 0.14916974306106567,
+        "voltage_v": 16.312068939208984
+      },
+      "scaled": [
+        0.28236275911331177,
+        0.15624776482582092,
+        0.8473005890846252
+      ],
+      "fp32_mse": 0.0035788461100310087,
+      "int8_mse": 0.0034215187188237906,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 45.88955307006836,
+        "vibration_g": 0.40118762850761414,
+        "voltage_v": 15.585455894470215
+      },
+      "scaled": [
+        0.5710228085517883,
+        0.5158162713050842,
+        0.4887326955795288
+      ],
+      "fp32_mse": 0.0008177848649211228,
+      "int8_mse": 0.0008170662331394851,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 37.429569244384766,
+        "vibration_g": 0.18304719030857086,
+        "voltage_v": 15.999759674072266
+      },
+      "scaled": [
+        0.2967784106731415,
+        0.20458267629146576,
+        0.6931827068328857
+      ],
+      "fp32_mse": 0.0014904332347214222,
+      "int8_mse": 0.0015199427725747228,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 44.16221237182617,
+        "vibration_g": 0.3295746147632599,
+        "voltage_v": 15.76093578338623
+      },
+      "scaled": [
+        0.515028178691864,
+        0.41364187002182007,
+        0.5753282308578491
+      ],
+      "fp32_mse": 0.0017870002193376422,
+      "int8_mse": 0.0016215922078117728,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 58.664642333984375,
+        "vibration_g": 0.731419026851654,
+        "voltage_v": 14.875486373901367
+      },
+      "scaled": [
+        0.9851484894752502,
+        0.9869765639305115,
+        0.1383780688047409
+      ],
+      "fp32_mse": 0.006899112369865179,
+      "int8_mse": 0.011788401752710342,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "ANOMALY"
+    },
+    {
+      "features": {
+        "temperature_c": 52.68722152709961,
+        "vibration_g": 0.5572959780693054,
+        "voltage_v": 14.9257173538208
+      },
+      "scaled": [
+        0.7913804650306702,
+        0.7385451197624207,
+        0.16316597163677216
+      ],
+      "fp32_mse": 0.00027973056421615183,
+      "int8_mse": 0.00025936993188224733,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 48.44440841674805,
+        "vibration_g": 0.5336154699325562,
+        "voltage_v": 15.05595588684082
+      },
+      "scaled": [
+        0.6538426876068115,
+        0.7047587633132935,
+        0.2274358868598938
+      ],
+      "fp32_mse": 0.002239827299490571,
+      "int8_mse": 0.002313316101208329,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 50.188690185546875,
+        "vibration_g": 0.5208694934844971,
+        "voltage_v": 15.245532989501953
+      },
+      "scaled": [
+        0.7103864550590515,
+        0.6865733861923218,
+        0.32098808884620667
+      ],
+      "fp32_mse": 0.0006375940865837038,
+      "int8_mse": 0.0007343593169935048,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 33.55765914916992,
+        "vibration_g": 0.2524949312210083,
+        "voltage_v": 15.966473579406738
+      },
+      "scaled": [
+        0.17126402258872986,
+        0.303667813539505,
+        0.676756739616394
+      ],
+      "fp32_mse": 0.004716726951301098,
+      "int8_mse": 0.004787622485309839,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 44.120906829833984,
+        "vibration_g": 0.3735432028770447,
+        "voltage_v": 15.574872016906738
+      },
+      "scaled": [
+        0.5136892199516296,
+        0.47637438774108887,
+        0.48350977897644043
+      ],
+      "fp32_mse": 1.527041786175687e-05,
+      "int8_mse": 5.237892310105963e-06,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 53.46498489379883,
+        "vibration_g": 0.5082560777664185,
+        "voltage_v": 14.804817199707031
+      },
+      "scaled": [
+        0.8165929317474365,
+        0.6685770750045776,
+        0.10350435972213745
+      ],
+      "fp32_mse": 0.0047225430607795715,
+      "int8_mse": 0.004535462241619825,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 51.062225341796875,
+        "vibration_g": 0.5304997563362122,
+        "voltage_v": 15.041533470153809
+      },
+      "scaled": [
+        0.7387035489082336,
+        0.7003133893013,
+        0.2203187346458435
+      ],
+      "fp32_mse": 0.00015268473362084478,
+      "int8_mse": 0.00018842062854673713,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 42.69456100463867,
+        "vibration_g": 0.4233989417552948,
+        "voltage_v": 15.463589668273926
+      },
+      "scaled": [
+        0.4674518406391144,
+        0.5475064516067505,
+        0.42859435081481934
+      ],
+      "fp32_mse": 0.002360074082389474,
+      "int8_mse": 0.002490469953045249,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 48.62940979003906,
+        "vibration_g": 0.6143761277198792,
+        "voltage_v": 14.871780395507812
+      },
+      "scaled": [
+        0.6598398089408875,
+        0.8199846744537354,
+        0.13654924929141998
+      ],
+      "fp32_mse": 0.008800751529633999,
+      "int8_mse": 0.009148064069449902,
+      "fp32_decision": "ANOMALY",
+      "int8_decision": "ANOMALY"
+    },
+    {
+      "features": {
+        "temperature_c": 53.58622741699219,
+        "vibration_g": 0.6901956796646118,
+        "voltage_v": 14.917892456054688
+      },
+      "scaled": [
+        0.8205232620239258,
+        0.9281608462333679,
+        0.15930455923080444
+      ],
+      "fp32_mse": 0.005450921598821878,
+      "int8_mse": 0.005889860913157463,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 42.049346923828125,
+        "vibration_g": 0.28836506605148315,
+        "voltage_v": 15.743820190429688
+      },
+      "scaled": [
+        0.4465361535549164,
+        0.35484579205513,
+        0.5668820738792419
+      ],
+      "fp32_mse": 0.0008506583981215954,
+      "int8_mse": 0.0007879967452026904,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 45.24106979370117,
+        "vibration_g": 0.43135204911231995,
+        "voltage_v": 15.800886154174805
+      },
+      "scaled": [
+        0.5500011444091797,
+        0.5588536262512207,
+        0.595042884349823
+      ],
+      "fp32_mse": 0.0068419394083321095,
+      "int8_mse": 0.007137427572160959,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 38.27516174316406,
+        "vibration_g": 0.348319947719574,
+        "voltage_v": 15.874957084655762
+      },
+      "scaled": [
+        0.324189692735672,
+        0.44038692116737366,
+        0.6315953135490417
+      ],
+      "fp32_mse": 0.003291361965239048,
+      "int8_mse": 0.003554609837010503,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 48.55228042602539,
+        "vibration_g": 0.5581322908401489,
+        "voltage_v": 14.934707641601562
+      },
+      "scaled": [
+        0.6573395133018494,
+        0.7397383451461792,
+        0.16760249435901642
+      ],
+      "fp32_mse": 0.004852042067795992,
+      "int8_mse": 0.004840821027755737,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 44.21879959106445,
+        "vibration_g": 0.3145422339439392,
+        "voltage_v": 15.624702453613281
+      },
+      "scaled": [
+        0.5168625712394714,
+        0.39219430088996887,
+        0.5081000328063965
+      ],
+      "fp32_mse": 0.0016887822421267629,
+      "int8_mse": 0.001516847056336701,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 43.84274673461914,
+        "vibration_g": 0.4183361828327179,
+        "voltage_v": 15.376058578491211
+      },
+      "scaled": [
+        0.5046721696853638,
+        0.5402831435203552,
+        0.38539963960647583
+      ],
+      "fp32_mse": 0.001736944541335106,
+      "int8_mse": 0.0019438053714111447,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 40.013084411621094,
+        "vibration_g": 0.2901638150215149,
+        "voltage_v": 15.713547706604004
+      },
+      "scaled": [
+        0.3805273175239563,
+        0.357412189245224,
+        0.5519432425498962
+      ],
+      "fp32_mse": 0.0008340299245901406,
+      "int8_mse": 0.0008610228542238474,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 39.927574157714844,
+        "vibration_g": 0.23119474947452545,
+        "voltage_v": 15.904489517211914
+      },
+      "scaled": [
+        0.37775537371635437,
+        0.27327761054039,
+        0.6461688876152039
+      ],
+      "fp32_mse": 0.0013151838211342692,
+      "int8_mse": 0.0012203253572806716,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 53.02354431152344,
+        "vibration_g": 0.5998091101646423,
+        "voltage_v": 14.753375053405762
+      },
+      "scaled": [
+        0.8022829294204712,
+        0.7992010712623596,
+        0.07811877131462097
+      ],
+      "fp32_mse": 0.001863249228335917,
+      "int8_mse": 0.001704185619018972,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 47.125267028808594,
+        "vibration_g": 0.44149667024612427,
+        "voltage_v": 15.404603004455566
+      },
+      "scaled": [
+        0.611080527305603,
+        0.5733275413513184,
+        0.39948570728302
+      ],
+      "fp32_mse": 8.380575309274718e-05,
+      "int8_mse": 5.467131268233061e-05,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 54.02132034301758,
+        "vibration_g": 0.6412217020988464,
+        "voltage_v": 14.768423080444336
+      },
+      "scaled": [
+        0.8346275091171265,
+        0.8582868576049805,
+        0.0855446457862854
+      ],
+      "fp32_mse": 0.0011277016019448638,
+      "int8_mse": 0.0013445554068312049,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 37.613128662109375,
+        "vibration_g": 0.12466443330049515,
+        "voltage_v": 16.144691467285156
+      },
+      "scaled": [
+        0.3027287721633911,
+        0.12128462642431259,
+        0.7647033929824829
+      ],
+      "fp32_mse": 0.004974833689630032,
+      "int8_mse": 0.004900019615888596,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 55.66864776611328,
+        "vibration_g": 0.6182111501693726,
+        "voltage_v": 14.827601432800293
+      },
+      "scaled": [
+        0.8880283236503601,
+        0.8254563212394714,
+        0.11474788933992386
+      ],
+      "fp32_mse": 5.035986760049127e-05,
+      "int8_mse": 4.1224819142371416e-05,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 40.72978210449219,
+        "vibration_g": 0.3235419690608978,
+        "voltage_v": 16.03188133239746
+      },
+      "scaled": [
+        0.40376028418540955,
+        0.40503472089767456,
+        0.7090340256690979
+      ],
+      "fp32_mse": 0.0038166765589267015,
+      "int8_mse": 0.003888716222718358,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 38.477115631103516,
+        "vibration_g": 0.17769357562065125,
+        "voltage_v": 16.024477005004883
+      },
+      "scaled": [
+        0.330736368894577,
+        0.19694437086582184,
+        0.7053801417350769
+      ],
+      "fp32_mse": 0.002510190475732088,
+      "int8_mse": 0.0024976639542728662,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 50.98515319824219,
+        "vibration_g": 0.5341280102729797,
+        "voltage_v": 15.193554878234863
+      },
+      "scaled": [
+        0.7362051010131836,
+        0.7054900527000427,
+        0.2953380048274994
+      ],
+      "fp32_mse": 0.0005642116884700954,
+      "int8_mse": 0.0005862366524524987,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 47.046607971191406,
+        "vibration_g": 0.4037908911705017,
+        "voltage_v": 15.160301208496094
+      },
+      "scaled": [
+        0.6085306406021118,
+        0.5195305347442627,
+        0.2789280414581299
+      ],
+      "fp32_mse": 0.0041456506587564945,
+      "int8_mse": 0.0039668008685112,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 51.98113250732422,
+        "vibration_g": 0.6008086800575256,
+        "voltage_v": 14.677322387695312
+      },
+      "scaled": [
+        0.7684914469718933,
+        0.8006272315979004,
+        0.04058842360973358
+      ],
+      "fp32_mse": 0.005219355225563049,
+      "int8_mse": 0.00494428863748908,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 53.760643005371094,
+        "vibration_g": 0.6209862232208252,
+        "voltage_v": 14.962368965148926
+      },
+      "scaled": [
+        0.826177179813385,
+        0.8294156789779663,
+        0.18125276267528534
+      ],
+      "fp32_mse": 0.000962042948231101,
+      "int8_mse": 0.0011821524240076542,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 56.36640548706055,
+        "vibration_g": 0.6212623119354248,
+        "voltage_v": 15.012325286865234
+      },
+      "scaled": [
+        0.9106473326683044,
+        0.8298096060752869,
+        0.20590512454509735
+      ],
+      "fp32_mse": 0.0031197250355035067,
+      "int8_mse": 0.0034512861166149378,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 48.307945251464844,
+        "vibration_g": 0.4436495900154114,
+        "voltage_v": 15.405538558959961
+      },
+      "scaled": [
+        0.6494189500808716,
+        0.5763992667198181,
+        0.3999473750591278
+      ],
+      "fp32_mse": 0.0006132175331003964,
+      "int8_mse": 0.0005550888017751276,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 41.916465759277344,
+        "vibration_g": 0.38486137986183167,
+        "voltage_v": 15.897361755371094
+      },
+      "scaled": [
+        0.4422285854816437,
+        0.4925226867198944,
+        0.6426514983177185
+      ],
+      "fp32_mse": 0.00462949788197875,
+      "int8_mse": 0.0047002010978758335,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 35.29423522949219,
+        "vibration_g": 0.2186732292175293,
+        "voltage_v": 16.235687255859375
+      },
+      "scaled": [
+        0.22755801677703857,
+        0.25541242957115173,
+        0.8096078634262085
+      ],
+      "fp32_mse": 0.001053750398568809,
+      "int8_mse": 0.0009869029745459557,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 38.992191314697266,
+        "vibration_g": 0.3186541795730591,
+        "voltage_v": 15.742944717407227
+      },
+      "scaled": [
+        0.3474333882331848,
+        0.39806103706359863,
+        0.5664500594139099
+      ],
+      "fp32_mse": 0.0012629254488274455,
+      "int8_mse": 0.0013950509019196033,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 40.38459396362305,
+        "vibration_g": 0.30219289660453796,
+        "voltage_v": 16.013513565063477
+      },
+      "scaled": [
+        0.392570436000824,
+        0.37457478046417236,
+        0.6999699473381042
+      ],
+      "fp32_mse": 0.0021990013774484396,
+      "int8_mse": 0.0022451041731983423,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 44.791412353515625,
+        "vibration_g": 0.3816746175289154,
+        "voltage_v": 15.205669403076172
+      },
+      "scaled": [
+        0.5354247689247131,
+        0.48797595500946045,
+        0.3013162612915039
+      ],
+      "fp32_mse": 0.005760586354881525,
+      "int8_mse": 0.005930715706199408,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 42.72779846191406,
+        "vibration_g": 0.40453147888183594,
+        "voltage_v": 15.405993461608887
+      },
+      "scaled": [
+        0.46852928400039673,
+        0.520587146282196,
+        0.4001718759536743
+      ],
+      "fp32_mse": 0.0025749921333044767,
+      "int8_mse": 0.0026662375312298536,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 34.29723358154297,
+        "vibration_g": 0.14346368610858917,
+        "voltage_v": 16.25260353088379
+      },
+      "scaled": [
+        0.19523856043815613,
+        0.14810660481452942,
+        0.8179556727409363
+      ],
+      "fp32_mse": 0.0002788771816994995,
+      "int8_mse": 0.0002725601370912045,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 41.72884750366211,
+        "vibration_g": 0.4347440004348755,
+        "voltage_v": 15.411405563354492
+      },
+      "scaled": [
+        0.43614661693573,
+        0.563693106174469,
+        0.40284261107444763
+      ],
+      "fp32_mse": 0.005315067246556282,
+      "int8_mse": 0.0055342079140245914,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 49.8000373840332,
+        "vibration_g": 0.5490017533302307,
+        "voltage_v": 15.0551118850708
+      },
+      "scaled": [
+        0.6977876424789429,
+        0.7267112731933594,
+        0.22701938450336456
+      ],
+      "fp32_mse": 0.001026350655592978,
+      "int8_mse": 0.0010771923698484898,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 47.63486862182617,
+        "vibration_g": 0.49631166458129883,
+        "voltage_v": 15.371343612670898
+      },
+      "scaled": [
+        0.6276000738143921,
+        0.6515352725982666,
+        0.3830729126930237
+      ],
+      "fp32_mse": 0.001207462977617979,
+      "int8_mse": 0.0013155430788174272,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 33.63703918457031,
+        "vibration_g": 0.11296650767326355,
+        "voltage_v": 16.320173263549805
+      },
+      "scaled": [
+        0.17383725941181183,
+        0.10459450632333755,
+        0.8512998819351196
+      ],
+      "fp32_mse": 0.000661587284412235,
+      "int8_mse": 0.0005787818809039891,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 32.532981872558594,
+        "vibration_g": 0.07914531975984573,
+        "voltage_v": 16.289125442504883
+      },
+      "scaled": [
+        0.13804741203784943,
+        0.05633985996246338,
+        0.8359784483909607
+      ],
+      "fp32_mse": 0.0013000997714698315,
+      "int8_mse": 0.001394779421389103,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 33.342628479003906,
+        "vibration_g": 0.2177041918039322,
+        "voltage_v": 16.083633422851562
+      },
+      "scaled": [
+        0.16429345309734344,
+        0.2540298402309418,
+        0.7345725893974304
+      ],
+      "fp32_mse": 0.002134185517206788,
+      "int8_mse": 0.0020802461076527834,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 52.30366897583008,
+        "vibration_g": 0.5800428986549377,
+        "voltage_v": 15.007185935974121
+      },
+      "scaled": [
+        0.7789469957351685,
+        0.7709994912147522,
+        0.20336896181106567
+      ],
+      "fp32_mse": 0.0002966065949294716,
+      "int8_mse": 0.0003898011345881969,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 59.2347526550293,
+        "vibration_g": 0.6304346919059753,
+        "voltage_v": 14.671947479248047
+      },
+      "scaled": [
+        1.0036295652389526,
+        0.8428964018821716,
+        0.037936020642519
+      ],
+      "fp32_mse": 0.001808027271181345,
+      "int8_mse": 0.005729819182306528,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 39.866119384765625,
+        "vibration_g": 0.19868625700473785,
+        "voltage_v": 15.80314826965332
+      },
+      "scaled": [
+        0.3757632076740265,
+        0.22689583897590637,
+        0.5961592197418213
+      ],
+      "fp32_mse": 0.004595410544425249,
+      "int8_mse": 0.004436397925019264,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 57.41061019897461,
+        "vibration_g": 0.5946077704429626,
+        "voltage_v": 14.69980239868164
+      },
+      "scaled": [
+        0.9444969296455383,
+        0.7917800545692444,
+        0.051681824028491974
+      ],
+      "fp32_mse": 0.001949272002093494,
+      "int8_mse": 0.002316947327926755,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 51.584190368652344,
+        "vibration_g": 0.634888231754303,
+        "voltage_v": 15.043586730957031
+      },
+      "scaled": [
+        0.7556238770484924,
+        0.8492504954338074,
+        0.22133196890354156
+      ],
+      "fp32_mse": 0.00412918021902442,
+      "int8_mse": 0.004388174973428249,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 34.3817138671875,
+        "vibration_g": 0.22615307569503784,
+        "voltage_v": 15.909276008605957
+      },
+      "scaled": [
+        0.19797712564468384,
+        0.26608434319496155,
+        0.6485309600830078
+      ],
+      "fp32_mse": 0.003660375950857997,
+      "int8_mse": 0.0035563763231039047,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 51.651039123535156,
+        "vibration_g": 0.547819197177887,
+        "voltage_v": 15.018757820129395
+      },
+      "scaled": [
+        0.7577909231185913,
+        0.7250240445137024,
+        0.20907944440841675
+      ],
+      "fp32_mse": 6.999480683589354e-05,
+      "int8_mse": 0.00011390796134946868,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 45.940895080566406,
+        "vibration_g": 0.4625622034072876,
+        "voltage_v": 15.37618350982666
+      },
+      "scaled": [
+        0.5726871490478516,
+        0.60338294506073,
+        0.38546130061149597
+      ],
+      "fp32_mse": 0.0007037620525807142,
+      "int8_mse": 0.0008074760553427041,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 46.046775817871094,
+        "vibration_g": 0.4091373085975647,
+        "voltage_v": 15.785301208496094
+      },
+      "scaled": [
+        0.5761194229125977,
+        0.5271585583686829,
+        0.5873520374298096
+      ],
+      "fp32_mse": 0.005910826381295919,
+      "int8_mse": 0.006065226625651121,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 48.04108810424805,
+        "vibration_g": 0.4729353189468384,
+        "voltage_v": 15.15949821472168
+      },
+      "scaled": [
+        0.6407683491706848,
+        0.618182897567749,
+        0.2785317897796631
+      ],
+      "fp32_mse": 0.0008803946548141539,
+      "int8_mse": 0.0008465686696581542,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 56.56919860839844,
+        "vibration_g": 0.7042807936668396,
+        "voltage_v": 14.948136329650879
+      },
+      "scaled": [
+        0.917221188545227,
+        0.9482569098472595,
+        0.17422926425933838
+      ],
+      "fp32_mse": 0.006131277885288,
+      "int8_mse": 0.006794851738959551,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 37.09088897705078,
+        "vibration_g": 0.1568508893251419,
+        "voltage_v": 16.161561965942383
+      },
+      "scaled": [
+        0.2857995331287384,
+        0.16720689833164215,
+        0.7730286121368408
+      ],
+      "fp32_mse": 0.0019906540401279926,
+      "int8_mse": 0.001992392586544156,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 58.61279296875,
+        "vibration_g": 0.6842062473297119,
+        "voltage_v": 14.930678367614746
+      },
+      "scaled": [
+        0.983467698097229,
+        0.9196153879165649,
+        0.16561412811279297
+      ],
+      "fp32_mse": 0.00568868825212121,
+      "int8_mse": 0.007208254188299179,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 37.03938674926758,
+        "vibration_g": 0.31466037034988403,
+        "voltage_v": 15.801549911499023
+      },
+      "scaled": [
+        0.2841300070285797,
+        0.3923628330230713,
+        0.5953704118728638
+      ],
+      "fp32_mse": 0.0032432142179459333,
+      "int8_mse": 0.003290608525276184,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 49.3054313659668,
+        "vibration_g": 0.47171664237976074,
+        "voltage_v": 15.143818855285645
+      },
+      "scaled": [
+        0.6817541718482971,
+        0.6164441108703613,
+        0.2707943618297577
+      ],
+      "fp32_mse": 0.000639463250990957,
+      "int8_mse": 0.0006736763170920312,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 38.912967681884766,
+        "vibration_g": 0.26471227407455444,
+        "voltage_v": 15.970199584960938
+      },
+      "scaled": [
+        0.34486523270606995,
+        0.3210989832878113,
+        0.6785954236984253
+      ],
+      "fp32_mse": 0.00016211408365052193,
+      "int8_mse": 0.00012586241064127535,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 43.552066802978516,
+        "vibration_g": 0.26173916459083557,
+        "voltage_v": 15.963118553161621
+      },
+      "scaled": [
+        0.49524930119514465,
+        0.31685709953308105,
+        0.675101101398468
+      ],
+      "fp32_mse": 0.006331407930701971,
+      "int8_mse": 0.006094435695558786,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 33.87354278564453,
+        "vibration_g": 0.13082045316696167,
+        "voltage_v": 16.299306869506836
+      },
+      "scaled": [
+        0.18150392174720764,
+        0.13006776571273804,
+        0.8410027623176575
+      ],
+      "fp32_mse": 0.0003589024709071964,
+      "int8_mse": 0.0003348733007442206,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 52.21038055419922,
+        "vibration_g": 0.4406454861164093,
+        "voltage_v": 15.265348434448242
+      },
+      "scaled": [
+        0.7759228944778442,
+        0.5721130967140198,
+        0.33076658844947815
+      ],
+      "fp32_mse": 0.004797279369086027,
+      "int8_mse": 0.004329517018049955,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 37.65388870239258,
+        "vibration_g": 0.2347211390733719,
+        "voltage_v": 15.863171577453613
+      },
+      "scaled": [
+        0.304050087928772,
+        0.2783088982105255,
+        0.625779390335083
+      ],
+      "fp32_mse": 0.001069698017090559,
+      "int8_mse": 0.000984895508736372,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 41.720821380615234,
+        "vibration_g": 0.28345707058906555,
+        "voltage_v": 15.742630004882812
+      },
+      "scaled": [
+        0.4358864426612854,
+        0.3478432893753052,
+        0.5662947297096252
+      ],
+      "fp32_mse": 0.0008566165925003588,
+      "int8_mse": 0.000816416519228369,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 60.41658020019531,
+        "vibration_g": 0.6255139112472534,
+        "voltage_v": 14.62765121459961
+      },
+      "scaled": [
+        1.041940450668335,
+        0.8358756303787231,
+        0.016076771542429924
+      ],
+      "fp32_mse": 0.003657165914773941,
+      "int8_mse": 0.010179349221289158,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "ANOMALY"
+    },
+    {
+      "features": {
+        "temperature_c": 42.45954895019531,
+        "vibration_g": 0.22900407016277313,
+        "voltage_v": 15.935771942138672
+      },
+      "scaled": [
+        0.4598335325717926,
+        0.2701520323753357,
+        0.6616061329841614
+      ],
+      "fp32_mse": 0.005292349029332399,
+      "int8_mse": 0.005369227845221758,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 52.57539749145508,
+        "vibration_g": 0.6075205206871033,
+        "voltage_v": 14.99661922454834
+      },
+      "scaled": [
+        0.7877554893493652,
+        0.8102034330368042,
+        0.1981545239686966
+      ],
+      "fp32_mse": 0.001082559465430677,
+      "int8_mse": 0.0012074654223397374,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 45.85637664794922,
+        "vibration_g": 0.4128376841545105,
+        "voltage_v": 15.307632446289062
+      },
+      "scaled": [
+        0.5699473023414612,
+        0.5324380993843079,
+        0.35163283348083496
+      ],
+      "fp32_mse": 0.001100099296309054,
+      "int8_mse": 0.0011443638941273093,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 34.8565673828125,
+        "vibration_g": 0.08654166013002396,
+        "voltage_v": 16.37614631652832
+      },
+      "scaled": [
+        0.21337029337882996,
+        0.06689264625310898,
+        0.878921389579773
+      ],
+      "fp32_mse": 0.0033445602748543024,
+      "int8_mse": 0.003489202819764614,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    },
+    {
+      "features": {
+        "temperature_c": 39.510536193847656,
+        "vibration_g": 0.2611408829689026,
+        "voltage_v": 16.055238723754883
+      },
+      "scaled": [
+        0.36423638463020325,
+        0.3160034716129303,
+        0.7205603718757629
+      ],
+      "fp32_mse": 0.0014206101186573505,
+      "int8_mse": 0.0015060851583257318,
+      "fp32_decision": "NORMAL",
+      "int8_decision": "NORMAL"
+    }
+  ]
+}

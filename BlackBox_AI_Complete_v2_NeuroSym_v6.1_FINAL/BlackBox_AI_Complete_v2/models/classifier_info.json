@@ -1,0 +1,26 @@
+{
+  "architecture": "10->32->20->8",
+  "classes": [
+    "normal",
+    "engine_overheat",
+    "wheel_vibration",
+    "battery_low",
+    "electrical_overcurrent",
+    "suspension_shock",
+    "multiple_simultaneous",
+    "gradual_thermal_drift"
+  ],
+  "epochs_trained": 54,
+  "val_accuracy": 0.9904,
+  "per_class_val_accuracy": {
+    "normal": 0.9992,
+    "engine_overheat": 0.9657,
+    "wheel_vibration": 0.98,
+    "battery_low": 1.0,
+    "electrical_overcurrent": 1.0,
+    "suspension_shock": 0.9943,
+    "multiple_simultaneous": 1.0,
+    "gradual_thermal_drift": 0.9629
+  },
+  "keras_path": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\BlackBox_AI_Complete_v2\\models\\classifier.keras"
+}

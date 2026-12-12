@@ -1,0 +1,114 @@
+{
+  "experiment": "Experiment 5C - Stable Real Temperature Baseline Extraction",
+  "data_type": "REAL_AMBIENT_TEMPERATURE_DATA",
+  "source_csv": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\data\\real_temperature_data_20261208_204737.csv",
+  "invalid_log_csv": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\data\\real_temperature_invalid_20261208_204737.csv",
+  "exported_baseline_csv": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\data\\real_temperature_stable_baseline.csv",
+  "plot_png": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\outputs\\experiment5c_baseline_graph.png",
+  "disconnection_periods": [
+    {
+      "last_valid_before": "2026-12-08T20:48:40.600",
+      "first_valid_after": "2026-12-08T20:48:51.592",
+      "gap_seconds": 10.992,
+      "invalid_events_logged": 10,
+      "invalid_reason_counts": {
+        "unparseable_serial_line": 9,
+        "out_of_valid_range": 1
+      }
+    }
+  ],
+  "suspicious_jump_investigation": {
+    "flagged_rows_context": [
+      {
+        "row_index": 27,
+        "timestamp": "2026-12-08T20:48:07.568",
+        "temperature_c": 29.0,
+        "quality_flag": "OK"
+      },
+      {
+        "row_index": 28,
+        "timestamp": "2026-12-08T20:48:08.568",
+        "temperature_c": 29.25,
+        "quality_flag": "OK"
+      },
+      {
+        "row_index": 29,
+        "timestamp": "2026-12-08T20:48:09.569",
+        "temperature_c": 28.5,
+        "quality_flag": "OK"
+      },
+      {
+        "row_index": 30,
+        "timestamp": "2026-12-08T20:48:10.570",
+        "temperature_c": 28.5,
+        "quality_flag": "OK"
+      },
+      {
+        "row_index": 31,
+        "timestamp": "2026-12-08T20:48:11.570",
+        "temperature_c": 24.0,
+        "quality_flag": "SUSPICIOUS_JUMP_DELTA_-4.50C"
+      },
+      {
+        "row_index": 32,
+        "timestamp": "2026-12-08T20:48:12.571",
+        "temperature_c": 28.75,
+        "quality_flag": "SUSPICIOUS_JUMP_DELTA_+4.75C"
+      },
+      {
+        "row_index": 33,
+        "timestamp": "2026-12-08T20:48:13.571",
+        "temperature_c": 28.25,
+        "quality_flag": "OK"
+      },
+      {
+        "row_index": 34,
+        "timestamp": "2026-12-08T20:48:14.572",
+        "temperature_c": 28.75,
+        "quality_flag": "OK"
+      },
+      {
+        "row_index": 35,
+        "timestamp": "2026-12-08T20:48:15.573",
+        "temperature_c": 29.0,
+        "quality_flag": "OK"
+      },
+      {
+        "row_index": 36,
+        "timestamp": "2026-12-08T20:48:16.573",
+        "temperature_c": 28.5,
+        "quality_flag": "OK"
+      }
+    ],
+    "interpretation": "The single-sample drop from 28.50 \u00b0C to 24.00 \u00b0C (-4.50 \u00b0C) and immediate return to 28.75 \u00b0C (+4.75 \u00b0C) in 2 seconds is physically inconsistent with thermal inertia in ambient air and indicates a momentary sensor/connection read glitch ~29 seconds before the 10.99-second full thermocouple disconnection. In contrast, the gradual cooling from ~34.75 \u00b0C down to ~29.0 \u00b0C after reconnection reflects real thermal settling."
+  },
+  "selected_stable_window": {
+    "row_start": 458,
+    "row_end": 633,
+    "sample_count": 176,
+    "start_timestamp": "2026-12-08T20:55:28.832",
+    "end_timestamp": "2026-12-08T20:58:23.937",
+    "duration_minutes": 2.92,
+    "mean_c": 28.9957,
+    "median_c": 29.0,
+    "min_c": 28.25,
+    "max_c": 29.5,
+    "std_c": 0.2809,
+    "variance_c2": 0.0789,
+    "range_c": 1.25,
+    "linear_drift_c_per_min": -0.17791
+  },
+  "rolling_10_statistics": {
+    "window_size": 10,
+    "rolling_mean_min_c": 28.7,
+    "rolling_mean_max_c": 29.5,
+    "rolling_std_mean_c": 0.2193,
+    "rolling_std_max_c": 0.3496
+  },
+  "selection_justification": "The selected window is the longest contiguous gap-free segment (dt <= 2.5 s, all flags OK) after thermal settling, where 10-reading rolling std remains <= 0.35 \u00b0C and readings stay within \u00b10.75 \u00b0C of the stationary room-ambient median.",
+  "suitability_conclusion": {
+    "suitable_for_initial_ambient_reference_testing": true,
+    "validates_drone_motor_temperature_or_faults": false,
+    "note": "Suitable as an initial stationary room-ambient reference baseline (29.00 \u00b0C, std 0.28 \u00b0C over 176 samples). Does NOT represent drone motor temperature or flight fault conditions."
+  }
+}

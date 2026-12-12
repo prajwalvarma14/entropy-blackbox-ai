@@ -1,0 +1,51 @@
+{
+  "data_notice": "Evaluation performed on SIMULATED synthetic sensor data, not real measurements.",
+  "threshold_mse": 0.005502653773874044,
+  "overall_metrics": {
+    "accuracy": 0.9907,
+    "precision": 0.992,
+    "recall": 0.994,
+    "false_positive_rate": 0.016,
+    "tp": 994,
+    "tn": 492,
+    "fp": 8,
+    "fn": 6
+  },
+  "per_scenario_breakdown": {
+    "abnormal_vibration": {
+      "samples": 250,
+      "detection_rate_recall": 1.0,
+      "tp": 250,
+      "fn": 0,
+      "mean_mse": 1.314228
+    },
+    "multiple_simultaneous": {
+      "samples": 250,
+      "detection_rate_recall": 1.0,
+      "tp": 250,
+      "fn": 0,
+      "mean_mse": 0.963611
+    },
+    "normal": {
+      "samples": 500,
+      "false_positive_rate": 0.016,
+      "tn": 492,
+      "fp": 8,
+      "mean_mse": 0.000909
+    },
+    "sudden_temp_increase": {
+      "samples": 250,
+      "detection_rate_recall": 0.976,
+      "tp": 244,
+      "fn": 6,
+      "mean_mse": 0.047833
+    },
+    "sudden_voltage_drop": {
+      "samples": 250,
+      "detection_rate_recall": 1.0,
+      "tp": 250,
+      "fn": 0,
+      "mean_mse": 1.775099
+    }
+  }
+}

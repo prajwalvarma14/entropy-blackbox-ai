@@ -1,0 +1,12 @@
+{
+  "threshold_mse": 0.005502653773874044,
+  "calibration_method": "99.0th_percentile_normal_validation_mse",
+  "val_mse_mean": 0.000857560196891427,
+  "val_mse_std": 0.0012462433660402894,
+  "val_mse_max": 0.009959639050066471,
+  "epochs_trained": 42,
+  "final_train_loss": 0.0010014811996370554,
+  "final_val_loss": 0.0008599882130511105,
+  "keras_model_path": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\models\\autoencoder.keras",
+  "scaler_path": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\models\\scaler.json"
+}

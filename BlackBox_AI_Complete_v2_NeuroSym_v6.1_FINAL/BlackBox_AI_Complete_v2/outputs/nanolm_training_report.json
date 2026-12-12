@@ -1,0 +1,13 @@
+{
+  "rag_flash_bytes": 193140,
+  "gpt": {
+    "params": 501888,
+    "flash_bytes": 518944,
+    "kv_cache_bytes": 18432,
+    "final_loss": 0.31110293169816333
+  },
+  "rag_recall_at_1": 0.9146586345381527,
+  "rag_unseen_acc": 0.5,
+  "gpt_exported_flash_bytes": 309443,
+  "total_nanolm_flash_bytes": 502583
+}

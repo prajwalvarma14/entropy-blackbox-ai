@@ -1,0 +1,11 @@
+timestamp,raw_line,parsed_value,reason
+2026-12-08T20:48:41.607,Thermocouple disconnected!,,unparseable_serial_line
+2026-12-08T20:48:42.595,Thermocouple disconnected!,,unparseable_serial_line
+2026-12-08T20:48:43.595,Thermocouple disconnected!,,unparseable_serial_line
+2026-12-08T20:48:44.596,Thermocouple disconnected!,,unparseable_serial_line
+2026-12-08T20:48:45.596,Thermocouple disconnected!,,unparseable_serial_line
+2026-12-08T20:48:46.596,Thermocouple disconnected!,,unparseable_serial_line
+2026-12-08T20:48:47.589,Temperature: 0.00 C,0.0,out_of_valid_range
+2026-12-08T20:48:48.597,Thermocouple disconnected!,,unparseable_serial_line
+2026-12-08T20:48:49.598,Thermocouple disconnected!,,unparseable_serial_line
+2026-12-08T20:48:50.598,Thermocouple disconnected!,,unparseable_serial_line

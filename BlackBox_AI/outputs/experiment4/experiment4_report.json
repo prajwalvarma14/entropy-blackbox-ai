@@ -1,0 +1,233 @@
+{
+  "experiment": "Experiment 4 - Independent Generalization Test for v2",
+  "data_notice": "All data is SYNTHETIC / SIMULATED. Synthetic results are NOT real-world validation.",
+  "seed": 4040,
+  "frozen_model": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\models\\v2\\v2_wider_12_2_12.keras",
+  "frozen_scaler": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\models\\v2\\scaler_v2.json",
+  "frozen_threshold_mse": 0.008533,
+  "overall_metrics": {
+    "confusion_matrix": {
+      "tp": 1703,
+      "fp": 39,
+      "tn": 461,
+      "fn": 47
+    },
+    "accuracy": 0.9618,
+    "precision": 0.9776,
+    "recall": 0.9731,
+    "f1_score": 0.9754,
+    "false_positive_rate": 0.078
+  },
+  "per_scenario_results": {
+    "1_unseen_normal_multi_noise": {
+      "confusion_matrix": {
+        "tp": 0,
+        "fp": 1,
+        "tn": 249,
+        "fn": 0
+      },
+      "accuracy": 0.996,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "false_positive_rate": 0.004,
+      "samples": 250,
+      "mean_mse": 0.001759
+    },
+    "2_difficult_normal_edge": {
+      "confusion_matrix": {
+        "tp": 0,
+        "fp": 38,
+        "tn": 212,
+        "fn": 0
+      },
+      "accuracy": 0.848,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "false_positive_rate": 0.152,
+      "samples": 250,
+      "mean_mse": 0.004017
+    },
+    "3_gradual_temp_increase": {
+      "confusion_matrix": {
+        "tp": 217,
+        "fp": 0,
+        "tn": 0,
+        "fn": 33
+      },
+      "accuracy": 0.868,
+      "precision": 1.0,
+      "recall": 0.868,
+      "f1_score": 0.9293,
+      "false_positive_rate": 0.0,
+      "samples": 250,
+      "mean_mse": 0.085874
+    },
+    "4_sudden_temp_changes": {
+      "confusion_matrix": {
+        "tp": 250,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0
+      },
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "false_positive_rate": 0.0,
+      "samples": 250,
+      "mean_mse": 0.155067
+    },
+    "5_short_vibration_spikes": {
+      "confusion_matrix": {
+        "tp": 250,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0
+      },
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "false_positive_rate": 0.0,
+      "samples": 250,
+      "mean_mse": 0.457869
+    },
+    "6_sustained_vibration": {
+      "confusion_matrix": {
+        "tp": 250,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0
+      },
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "false_positive_rate": 0.0,
+      "samples": 250,
+      "mean_mse": 0.939257
+    },
+    "7_gradual_voltage_decline": {
+      "confusion_matrix": {
+        "tp": 240,
+        "fp": 0,
+        "tn": 0,
+        "fn": 10
+      },
+      "accuracy": 0.96,
+      "precision": 1.0,
+      "recall": 0.96,
+      "f1_score": 0.9796,
+      "false_positive_rate": 0.0,
+      "samples": 250,
+      "mean_mse": 0.338619
+    },
+    "8_sudden_voltage_drops": {
+      "confusion_matrix": {
+        "tp": 250,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0
+      },
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "false_positive_rate": 0.0,
+      "samples": 250,
+      "mean_mse": 0.819083
+    },
+    "9_combined_anomalies": {
+      "confusion_matrix": {
+        "tp": 246,
+        "fp": 0,
+        "tn": 0,
+        "fn": 4
+      },
+      "accuracy": 0.984,
+      "precision": 1.0,
+      "recall": 0.984,
+      "f1_score": 0.9919,
+      "false_positive_rate": 0.0,
+      "samples": 250,
+      "mean_mse": 0.474884
+    }
+  },
+  "error_analysis": {
+    "missed_anomalies_false_negatives": {
+      "count": 47,
+      "scenarios": {
+        "3_gradual_temp_increase": 33,
+        "7_gradual_voltage_decline": 10,
+        "9_combined_anomalies": 4
+      },
+      "mse_min": 2e-05,
+      "mse_max": 0.008525,
+      "temperature_c_range": [
+        34.3,
+        78.83
+      ],
+      "vibration_g_range": [
+        0.177,
+        1.071
+      ],
+      "voltage_v_range": [
+        13.33,
+        16.21
+      ]
+    },
+    "false_alarms_false_positives": {
+      "count": 39,
+      "scenarios": {
+        "2_difficult_normal_edge": 38,
+        "1_unseen_normal_multi_noise": 1
+      },
+      "mse_min": 0.008535,
+      "mse_max": 0.026986,
+      "temperature_c_range": [
+        45.97,
+        61.07
+      ],
+      "vibration_g_range": [
+        0.434,
+        0.777
+      ],
+      "voltage_v_range": [
+        14.41,
+        15.47
+      ]
+    }
+  },
+  "comparison_vs_previous": {
+    "v1_baseline_exp2_unseen": {
+      "precision": 0.98,
+      "recall": 0.9167,
+      "f1_score": 0.9473,
+      "false_positive_rate": 0.056,
+      "int8_tflite_kb": 3.633,
+      "parameter_count": 101
+    },
+    "v2_exp3_unseen": {
+      "precision": 0.9952,
+      "recall": 0.9647,
+      "f1_score": 0.9797,
+      "false_positive_rate": 0.014,
+      "int8_tflite_kb": 3.742,
+      "parameter_count": 149
+    },
+    "v2_exp4_independent": {
+      "accuracy": 0.9618,
+      "precision": 0.9776,
+      "recall": 0.9731,
+      "f1_score": 0.9754,
+      "false_positive_rate": 0.078
+    }
+  },
+  "artifacts": {
+    "dataset_csv": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\outputs\\experiment4\\simulated_exp4_test.csv",
+    "mse_plot_png": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\outputs\\experiment4\\experiment4_mse_by_scenario.png",
+    "comparison_plot_png": "C:\\Users\\Asus\\Desktop\\BlackBox_AI\\outputs\\experiment4\\experiment4_comparison.png"
+  }
+}
