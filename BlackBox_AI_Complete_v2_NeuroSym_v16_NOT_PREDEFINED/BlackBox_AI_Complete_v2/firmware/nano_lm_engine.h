@@ -11,7 +11,7 @@
 // Two complementary open-source neural models trained from scratch (zero
 // external downloads, zero heap allocation, Flash-resident INT8 weights):
 //   1. NanoEmbed-RAG : 512 -> 128 -> 64 INT8 Contrastive Bi-Encoder +
-//                      1-Byte Lossless Phrase-Dictionary Knowledge Vault (99 cards)
+//                      BPE-128 + Canonical Huffman Knowledge Vault (1,300+ cards, 24-bit CSR postings)
 //   2. NanoGPT-MQA   : 4-Layer Pre-RMSNorm Multi-Query Causal Transformer
 //                      (V=512 Byte-Level BPE, d_model=128, H=4, KV=1, d_ff=256)
 //                      with per-row INT8 weights and quantized INT8 KV-cache

@@ -737,9 +737,29 @@ AssistantCommand assistantParseCommand(const char* raw_question) {
     if (strlen(norm) <= 2) return CMD_UNKNOWN;
     expandChatShorthand(norm, sizeof(norm));
 
+    // v10.0 Self-Explanatory Structured Menus & Demo Guide
+    if (strcmp(norm, "menu") == 0 || strcmp(norm, "commands") == 0 ||
+        strcmp(norm, "features") == 0 || strcmp(norm, "guide") == 0) {
+        return CMD_HELP;
+    }
+    if (hasSub(norm, "menu sensors") || hasSub(norm, "sensor commands") ||
+        hasSub(norm, "menu games") || strcmp(norm, "games") == 0 || hasSub(norm, "play a game") ||
+        hasSub(norm, "menu tools") || strcmp(norm, "tools") == 0 || strcmp(norm, "utilities") == 0 ||
+        hasSub(norm, "menu chat") || hasSub(norm, "chat commands") ||
+        hasSub(norm, "menu topics") || hasSub(norm, "menu knowledge") || strcmp(norm, "topics") == 0 ||
+        strcmp(norm, "demo") == 0 || hasSub(norm, "judge demo") || hasSub(norm, "demo script")) {
+        return CMD_NANOLM_GENERAL;
+    }
+
+    // v9.0 Explicit Offline Brain Tools bypass telemetry keyword scoring
+    if (stripPrefixCI(raw_question, "morse ") || stripPrefixCI(raw_question, "reverse ") ||
+        (stripPrefixCI(raw_question, "compound ") && isdigit(static_cast<unsigned char>(stripPrefixCI(raw_question, "compound ")[0])))) {
+        return CMD_NANOLM_GENERAL;
+    }
+
     // Explicit NanoGPT-MQA / NanoEmbed-RAG prefixes bypass telemetry keyword scoring
     if (stripPrefixCI(raw_question, "gpt ") || stripPrefixCI(raw_question, "nanogpt ") ||
-        stripPrefixCI(raw_question, "ask gpt ") || stripPrefixCI(raw_question, "generate ")) {
+        stripPrefixCI(raw_question, "ask gpt ") || (stripPrefixCI(raw_question, "generate ") && !hasSub(norm, "password") && !hasSub(norm, "pin"))) {
         return CMD_NANOGPT_CHAT;
     }
     if (stripPrefixCI(raw_question, "rag ") || stripPrefixCI(raw_question, "knowledge ")) {
@@ -935,7 +955,82 @@ AssistantCommand assistantParseCommand(const char* raw_question) {
             hasSub(norm, "turbocharger cooldown") || hasSub(norm, "bad odor") ||
             hasSub(norm, "driver question") || hasSub(norm, "car guide") ||
             hasSub(norm, "what to know about") || hasSub(norm, "driver alert") ||
-            hasSub(norm, "highway issue") || hasSub(norm, "car problem");
+            hasSub(norm, "highway issue") || hasSub(norm, "car problem") ||
+            hasSub(norm, "flip a coin") || hasSub(norm, "toss a coin") ||
+            hasSub(norm, "coin flip") || hasSub(norm, "roll a dice") ||
+            hasSub(norm, "roll dice") || hasSub(norm, "roll a die") ||
+            hasSub(norm, "rock paper") || hasSub(norm, "play rps") ||
+            hasSub(norm, "pick a number") || hasSub(norm, "random number") ||
+            hasSub(norm, "riddle") || hasSub(norm, "haiku") || hasSub(norm, "write a poem") ||
+            hasSub(norm, "roast me") || hasSub(norm, "compliment me") ||
+            hasSub(norm, "surprise me") || hasSub(norm, "sing a song") ||
+            hasSub(norm, "tell me a story") || hasSub(norm, "give me a quote") ||
+            hasSub(norm, "inspire me") || hasSub(norm, "quote of the day") ||
+            hasSub(norm, "meaning of life") || hasSub(norm, "i am bored") ||
+            hasSub(norm, "im bored") || hasSub(norm, "i am tired") ||
+            hasSub(norm, "im tired") || hasSub(norm, "i am stressed") ||
+            hasSub(norm, "im stressed") || hasSub(norm, "i am happy") ||
+            hasSub(norm, "im happy") || hasSub(norm, "i am sad") ||
+            hasSub(norm, "im sad") || hasSub(norm, "wish me luck") ||
+            hasSub(norm, "nice to meet") || hasSub(norm, "do you sleep") ||
+            hasSub(norm, "do you eat") || hasSub(norm, "do you have feelings") ||
+            hasSub(norm, "can you think") || hasSub(norm, "are you real") ||
+            hasSub(norm, "where do you live") || hasSub(norm, "you are smart") ||
+            hasSub(norm, "you are awesome") || hasSub(norm, "good job") ||
+            hasSub(norm, "good afternoon") || hasSub(norm, "hackathon") ||
+            hasSub(norm, "another joke") || hasSub(norm, "funny joke") ||
+            hasSub(norm, "crack a joke") || hasSub(norm, "teach me something") ||
+            hasSub(norm, "say something cool") || hasSub(norm, "what are you doing") ||
+            hasSub(norm, "how is your day") || hasSub(norm, "my bad") ||
+            strcmp(norm, "haha") == 0 || strcmp(norm, "lol") == 0 || strcmp(norm, "lmao") == 0 ||
+            strcmp(norm, "hehe") == 0 || strcmp(norm, "sorry") == 0 || strcmp(norm, "bro") == 0 ||
+            strcmp(norm, "yo") == 0 || strcmp(norm, "sup") == 0 || strcmp(norm, "wassup") == 0 ||
+            hasSub(norm, "my name is ") || hasSub(norm, "call me ") ||
+            hasSub(norm, "what is my name") || hasSub(norm, "who am i") ||
+            hasSub(norm, "what did we just talk") || hasSub(norm, "last topic") ||
+            strcmp(norm, "another one") == 0 || strcmp(norm, "one more") == 0 ||
+            strcmp(norm, "rematch") == 0 || strcmp(norm, "repeat that") == 0 ||
+            hasSub(norm, " in binary") || hasSub(norm, " to binary") ||
+            hasSub(norm, " in hex") || hasSub(norm, " to hex") ||
+            hasSub(norm, "generate a password") || hasSub(norm, "random password") ||
+            hasSub(norm, "random pin") || hasSub(norm, "generate pin") ||
+            hasSub(norm, "should i ") ||
+            (strncmp(norm, "bmi ", 4) == 0) || (strncmp(norm, "split ", 6) == 0) ||
+            (strncmp(norm, "morse ", 6) == 0) || (strncmp(norm, "reverse ", 8) == 0) ||
+            (strncmp(norm, "compound ", 9) == 0) || hasSub(norm, "palindrome") ||
+            hasSub(norm, "what do you know about me") || hasSub(norm, "i live in ") ||
+            hasSub(norm, "i am from ") || hasSub(norm, "i like ") || hasSub(norm, "my goal is ") ||
+            hasSub(norm, "quiz me") || hasSub(norm, "trivia") ||
+            hasSub(norm, "guess the number") || hasSub(norm, "guessing game") ||
+            hasSub(norm, "word scramble") || hasSub(norm, "unscramble") ||
+            hasSub(norm, "quit game") || hasSub(norm, "stop game") ||
+            hasSub(norm, "flex on me") || hasSub(norm, "show off") || hasSub(norm, "impress me") ||
+            hasSub(norm, "do something cool") || hasSub(norm, "running on an esp32") ||
+            hasSub(norm, "work offline") || hasSub(norm, "chatgpt") || hasSub(norm, "gemini") ||
+            hasSub(norm, "debate me") || hasSub(norm, "hot take") ||
+            hasSub(norm, "would you rather") || hasSub(norm, "truth or dare") ||
+            hasSub(norm, "are we alone") || hasSub(norm, "will ai take over") ||
+            hasSub(norm, "will ai replace") || hasSub(norm, "is time travel") ||
+            hasSub(norm, "what is consciousness") || hasSub(norm, "what is happiness") ||
+            hasSub(norm, "what is love") || hasSub(norm, "free will") ||
+            hasSub(norm, "why do we dream") || hasSub(norm, "stop procrastinating") ||
+            hasSub(norm, "stop overthinking") || hasSub(norm, "stay motivated") ||
+            hasSub(norm, "build confidence") || hasSub(norm, "deal with failure") ||
+            hasSub(norm, "failed my exam") || hasSub(norm, "cant focus") ||
+            hasSub(norm, "feel anxious") || hasSub(norm, "feel lonely") ||
+            hasSub(norm, "hype me up") || hasSub(norm, "pep talk") ||
+            hasSub(norm, "calm me down") || hasSub(norm, "interview tomorrow") ||
+            hasSub(norm, "hackathon tomorrow") || hasSub(norm, "i love you") ||
+            hasSub(norm, "marry me") || hasSub(norm, "explain like im 5") ||
+            hasSub(norm, "tell me more") || hasSub(norm, "what else") ||
+            strcmp(norm, "wow") == 0 || strcmp(norm, "no way") == 0 ||
+            strcmp(norm, "mind blown") == 0 || strcmp(norm, "really") == 0 ||
+            strcmp(norm, "crazy") == 0 || strcmp(norm, "interesting") == 0 ||
+            strcmp(norm, "cool") == 0 || strcmp(norm, "nice") == 0 ||
+            strcmp(norm, "facts") == 0 || strcmp(norm, "true") == 0 ||
+            strcmp(norm, "agree") == 0 || strcmp(norm, "next") == 0 ||
+            strcmp(norm, "eli5") == 0 || strcmp(norm, "a") == 0 ||
+            strcmp(norm, "b") == 0 || strcmp(norm, "c") == 0 || (strncmp(norm, "guess ", 6) == 0);
         if (is_knowledge_lead && !is_live_ecu_metric) {
             return CMD_NANOLM_GENERAL;
         }
@@ -1257,10 +1352,14 @@ AssistantCommand assistantParseCommand(const char* raw_question) {
     }
 
     // "Battery" / "12v" / "dead battery" / "battery low" / "won't start"
-    if (hasSub(norm, "battery") || hasSub(norm, "12v") || hasSub(norm, "12 v") ||
+    const bool is_eng_calc = hasSub(norm, "ohms") || hasSub(norm, "ohm") ||
+                             hasSub(norm, "led resistor") || hasSub(norm, "battery life") ||
+                             hasSub(norm, "battery runtime") || hasSub(norm, "mah") || hasSub(norm, "hex ") || hasSub(norm, "quad ") || hasSub(norm, "subnet ") || hasSub(norm, "matrix ") || hasSub(norm, "20q") || hasSub(norm, "math blitz") || hasSub(norm, "roast me") || hasSub(norm, "shower thought") || hasSub(norm, "mode hacker") || hasSub(norm, "mode mentor") || hasSub(norm, "mode funny");
+    if (is_eng_calc) { scores[CMD_GET_VOLTAGE] = 0; scores[CMD_CAR_BATTERY] = 0; scores[CMD_GET_CURRENT] = 0; scores[CMD_GREETING] = 0; }
+    if (!is_eng_calc && (hasSub(norm, "battery") || hasSub(norm, "12v") || hasSub(norm, "12 v") ||
         hasSub(norm, "batt") || hasSub(norm, "won t start") || hasSub(norm, "wont start") ||
         hasSub(norm, "dead battery") || hasSub(norm, "battery low") ||
-        (hasWord(norm, "car") && hasSub(norm, "volt"))) {
+        (hasWord(norm, "car") && hasSub(norm, "volt")))) {
         scores[CMD_CAR_BATTERY] += 22;
     }
 
@@ -1322,7 +1421,7 @@ AssistantCommand assistantParseCommand(const char* raw_question) {
     }
 
     // "Sensor fusion" / "compound fault" / "combined fault" / "multiple sensors"
-    if (hasSub(norm, "fusion") || hasSub(norm, "compound") || hasSub(norm, "combined fault") ||
+    if (hasSub(norm, "fusion") || (hasSub(norm, "compound") && !hasSub(norm, "interest")) || hasSub(norm, "combined fault") ||
         hasSub(norm, "multiple sensor") || hasSub(norm, "coupling") ||
         (hasSub(norm, "temp") && hasSub(norm, "vibrat") && hasSub(norm, "togeth")) ||
         (hasSub(norm, "battery") && hasSub(norm, "current") && hasSub(norm, "togeth"))) {
@@ -1439,11 +1538,21 @@ AssistantCommand assistantParseCommand(const char* raw_question) {
             scores[CMD_CAR_HOW_TO_FIX] += 18;
         } else if (hasWord(norm, "more") || hasWord(norm, "detail") || hasWord(norm, "details") ||
                    hasWord(norm, "elaborate") || hasSub(norm, "tell me more")) {
-            if (prev.topic == TOPIC_AI) scores[CMD_GET_FEATURE_ERRORS] += 22;
-            else                        scores[CMD_CAR_FULL_REPORT]    += 22;
+            if (prev.topic == TOPIC_AI)        scores[CMD_GET_FEATURE_ERRORS] += 22;
+            else if (prev.topic != TOPIC_NONE) scores[CMD_CAR_FULL_REPORT]    += 22;
         } else if (hasWord(norm, "serious") || hasWord(norm, "bad") || hasWord(norm, "dangerous")) {
             scores[CMD_CAR_URGENCY] += 20;
         }
+    }
+
+    // v15.0 Conversational Lead-In Guard:
+    // Prevent "hey bro tbh will ai replace programmers?" from being hijacked by CMD_GREETING!
+    if (hasSub(norm, "tell me")) {
+        scores[CMD_THANKS] = 0;
+    }
+    if (n_toks >= 4U && !hasSub(norm, "good morning") && !hasSub(norm, "good afternoon") &&
+        !hasSub(norm, "good evening") && !hasSub(norm, "anyone there")) {
+        scores[CMD_GREETING] = 0;
     }
 
     AssistantCommand best_cmd = CMD_UNKNOWN;
@@ -2639,9 +2748,10 @@ void assistantHandleQuestion(const char* raw_question,
             formatFloatOrNA(snap.temperature_c, (snap.valid_flags & SENSOR_FLAG_TEMP_VALID) != 0, 1, t_str, sizeof(t_str));
             formatFloatOrNA(snap.voltage_v, (snap.valid_flags & SENSOR_FLAG_VOLT_VALID) != 0, 2, v_str, sizeof(v_str));
             snprintf(ans, cap,
-                     "Hello! BlackBox ECU AI is online. Vehicle is %s%s "
-                     "(Engine %sC, Battery %sV, MSE %.4f). "
-                     "Ask 'is it safe to drive?', 'what is wrong?', or any sensor question!",
+                     "Hello! BlackBox Edge AI v15.0 is online (Vehicle: %s%s, "
+                     "Engine %sC, Batt %sV, MSE %.4f). "
+                     "I run live sensors, 1,300-card offline AI (with typo-fix & natural chat), memory & tools. "
+                     "Chat naturally or type 'menu'!",
                      blackboxSystemStatusToString(st.operating_status),
                      mode_tag,
                      t_str,
@@ -2820,11 +2930,12 @@ void assistantHandleQuestion(const char* raw_question,
 
         case CMD_AI_CAPABILITIES: {
             snprintf(ans, cap,
-                     "BlackBox Neuro-Symbolic AI v5 (100%% offline on ESP32): "
-                     "1) Live 5-sensor ECU AI (AE MSE, 8D Mahalanobis, 8-class fault, CUSUM, Kalman TTF), "
-                     "2) Causal Diagnostic Expert System (Component x Symptom reasoning: 'exhaust making sound'), "
-                     "3) %u-card Huffman-compressed CSR BM25+ & 128-bit SimHash knowledge vault, "
-                     "4) Exact math & 16 unit conversions ('384*29', '10 kg to lbs').",
+                     "BlackBox Neuro-Symbolic AI v15.0 (100%% offline ESP32, 0 B heap): "
+                     "[1] 5-Sensor ECU AI (AE MSE, 8D Mahalanobis, 8-class fault, Kalman TTF) | "
+                     "[2] 28-Rule Causal Car Expert | "
+                     "[3] %u-Card Huffman Vault + 8,025-word Phonetic+Typo Brain | "
+                     "[4] Deep Natural Chat, 4 AI Modes, NVS Memory, Tools & Math. "
+                     "Type 'menu' or 'demo' for exact commands!",
                      static_cast<unsigned int>(nanoLmGetRagCardCount()));
             break;
         }
@@ -2854,10 +2965,10 @@ void assistantHandleQuestion(const char* raw_question,
             if (!sub) sub = stripPrefixCI(raw_question, "knowledge ");
             if (!sub) sub = raw_question;
 
-            char rag_buf[340];
+            char rag_buf[396];
             const NanoRagResult r = nanoRagQuery(sub, rag_buf, sizeof(rag_buf));
             if (rag_buf[0] != '\0') {
-                snprintf(ans, cap, "[NanoRAG|%s|%.0f%%] %s",
+                snprintf(ans, cap, "[NanoRAG|%.16s|%.0f%%] %.380s",
                          r.domain, r.similarity * 100.0f, rag_buf);
             } else {
                 out_response->valid = false;
@@ -2876,10 +2987,13 @@ void assistantHandleQuestion(const char* raw_question,
 
         case CMD_HELP: {
             snprintf(ans, cap,
-                     "LIVE CAR AI: 'how is my car', 'which fault', 'will it overheat', 'full report', "
-                     "'calibrate start', 'ai benchmark', 'memory'. "
-                     "OFFLINE CHATGPT (NanoLM): ask any AI/science/math/auto/embedded question, "
-                     "'what can you do', 'tell me a joke', 'gpt <prompt>', or 'rag <topic>'!");
+                     "BLACKBOX AI v15.0 HUB: "
+                     "[1] CAR & SENSORS: Live ECU & OBD ('menu sensors') | "
+                     "[2] OFFLINE AI: 1300+ Cards & Typos ('menu topics') | "
+                     "[3] GENERAL CHAT: Modes, Advice & Talk ('menu chat') | "
+                     "[4] ENG TOOLS: Ohms, Subnet, Quad ('menu tools') | "
+                     "[5] LEARN & MEM: Permanent NVS ('my profile') | "
+                     "[6] EXTRAS: Flashcards & Games ('menu games')");
             break;
         }
 

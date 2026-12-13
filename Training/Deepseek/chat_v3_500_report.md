@@ -1,0 +1,177 @@
+# BlackBox X-AI 500-Case Hardware Report (2026-12-13 22:57:00)
+- **Score**: **342/500 (68.4%)**
+- **Parse Latency**: p50 = `2501 us`, p95 = `3377 us`
+
+## Category Breakdown
+- **01. Greetings & Check-ins**: 15/45
+- **02. Reactions & Follow-ups**: 26/50
+- **03. Hinglish, Desi & Gen-Z**: 12/55
+- **04. Emotional & Advice**: 40/45
+- **05. Deep Talk & Offline OOD**: 35/45
+- **06. Heavy Typos & Fast Text**: 18/45
+- **07. Personal Memory**: 15/15
+- **08. Calculations & Tools**: 60/60
+- **09. Knowledge Vault**: 44/45
+- **10. Lean 6-Game Flows**: 30/35
+- **11. Car & ECU Regression**: 28/35
+- **12. Adversarial & CAPS**: 19/25
+
+## Failures (158)
+- `#3` `[HIJACK(sensor_fault)]` **Q:** `hi` -> `Hello! BlackBox Edge AI v15.0 is online (Vehicle: SENSOR_FAULT, Engine 0.0C, Batt 0.00V, MSE 0.0000). I run live sensors, 1,300-card offline`
+- `#4` `[HIJACK(sensor_fault)]` **Q:** `hi bro` -> `Hello! BlackBox Edge AI v15.0 is online (Vehicle: SENSOR_FAULT, Engine 0.0C, Batt 0.00V, MSE 0.0000). I run live sensors, 1,300-card offline`
+- `#5` `[HIJACK(sensor_fault)]` **Q:** `hello` -> `Hello! BlackBox Edge AI v15.0 is online (Vehicle: SENSOR_FAULT, Engine 0.0C, Batt 0.00V, MSE 0.0000). I run live sensors, 1,300-card offline`
+- `#6` `[HIJACK(sensor_fault)]` **Q:** `hey` -> `Hello! BlackBox Edge AI v15.0 is online (Vehicle: SENSOR_FAULT, Engine 0.0C, Batt 0.00V, MSE 0.0000). I run live sensors, 1,300-card offline`
+- `#7` `[HIJACK(sensor_fault)]` **Q:** `hey there` -> `Hello! BlackBox Edge AI v15.0 is online (Vehicle: SENSOR_FAULT, Engine 0.0C, Batt 0.00V, MSE 0.0000). I run live sensors, 1,300-card offline`
+- `#8` `[HIJACK(sensor_fault)]` **Q:** `hey bro` -> `Hello! BlackBox Edge AI v15.0 is online (Vehicle: SENSOR_FAULT, Engine 0.0C, Batt 0.00V, MSE 0.0000). I run live sensors, 1,300-card offline`
+- `#9` `[HIJACK(sensor_fault)]` **Q:** `hola` -> `Hello! BlackBox Edge AI v15.0 is online (Vehicle: SENSOR_FAULT, Engine 0.0C, Batt 0.00V, MSE 0.0000). I run live sensors, 1,300-card offline`
+- `#10` `[HIJACK(sensor_fault)]` **Q:** `namaste` -> `Hello! BlackBox Edge AI v15.0 is online (Vehicle: SENSOR_FAULT, Engine 0.0C, Batt 0.00V, MSE 0.0000). I run live sensors, 1,300-card offline`
+- `#11` `[HIJACK(sensor_fault)]` **Q:** `gm` -> `Hello! BlackBox Edge AI v15.0 is online (Vehicle: SENSOR_FAULT, Engine 0.0C, Batt 0.00V, MSE 0.0000). I run live sensors, 1,300-card offline`
+- `#12` `[HIJACK(sensor_fault)]` **Q:** `good morning` -> `Hello! BlackBox Edge AI v15.0 is online (Vehicle: SENSOR_FAULT, Engine 0.0C, Batt 0.00V, MSE 0.0000). I run live sensors, 1,300-card offline`
+- `#13` `[HIJACK(sensor_fault)]` **Q:** `morning` -> `Hello! BlackBox Edge AI v15.0 is online (Vehicle: SENSOR_FAULT, Engine 0.0C, Batt 0.00V, MSE 0.0000). I run live sensors, 1,300-card offline`
+- `#15` `[HIJACK(sensor_fault)]` **Q:** `good evening` -> `Hello! BlackBox Edge AI v15.0 is online (Vehicle: SENSOR_FAULT, Engine 0.0C, Batt 0.00V, MSE 0.0000). I run live sensors, 1,300-card offline`
+- `#16` `[HIJACK(sensor_fault)]` **Q:** `evening` -> `Hello! BlackBox Edge AI v15.0 is online (Vehicle: SENSOR_FAULT, Engine 0.0C, Batt 0.00V, MSE 0.0000). I run live sensors, 1,300-card offline`
+- `#17` `[HIJACK(sensor_fault)]` **Q:** `gn` -> `Drive safely! BlackBox will keep monitoring all 2/5 sensors and logging any events to NVS even offline. Current status: SENSOR_FAULT.`
+- `#18` `[HIJACK(sensor_fault)]` **Q:** `good night` -> `Drive safely! BlackBox will keep monitoring all 2/5 sensors and logging any events to NVS even offline. Current status: SENSOR_FAULT.`
+- `#19` `[HIJACK(sensor_fault)]` **Q:** `good night bro` -> `Drive safely! BlackBox will keep monitoring all 2/5 sensors and logging any events to NVS even offline. Current status: SENSOR_FAULT.`
+- `#20` `[FALLBACK]` **Q:** `night` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#21` `[FALLBACK]` **Q:** `wsp` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#22` `[FALLBACK]` **Q:** `wsp bro` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#24` `[HIJACK(sensor_fault)]` **Q:** `what's up` -> `Running smoothly on ESP32 (4m0s up)! AI watchdog is FAULT (0 inferences). Car status: SENSOR_FAULT (Grade=N/A, Trend=STABLE). How can I help`
+- `#25` `[HIJACK(sensor_fault)]` **Q:** `whats up` -> `Running smoothly on ESP32 (4m1s up)! AI watchdog is FAULT (0 inferences). Car status: SENSOR_FAULT (Grade=N/A, Trend=STABLE). How can I help`
+- `#26` `[HIJACK(sensor_fault)]` **Q:** `sup` -> `Running smoothly on ESP32 (4m1s up)! AI watchdog is FAULT (0 inferences). Car status: SENSOR_FAULT (Grade=N/A, Trend=STABLE). How can I help`
+- `#27` `[HIJACK(sensor_fault)]` **Q:** `sup bro` -> `Running smoothly on ESP32 (4m1s up)! AI watchdog is FAULT (0 inferences). Car status: SENSOR_FAULT (Grade=N/A, Trend=STABLE). How can I help`
+- `#28` `[HIJACK(sensor_fault)]` **Q:** `how are u` -> `Running smoothly on ESP32 (4m1s up)! AI watchdog is FAULT (0 inferences). Car status: SENSOR_FAULT (Grade=N/A, Trend=STABLE). How can I help`
+- `#29` `[HIJACK(sensor_fault)]` **Q:** `how are you` -> `Running smoothly on ESP32 (4m1s up)! AI watchdog is FAULT (0 inferences). Car status: SENSOR_FAULT (Grade=N/A, Trend=STABLE). How can I help`
+- `#30` `[HIJACK(sensor_fault)]` **Q:** `how r u doing` -> `Running smoothly on ESP32 (4m1s up)! AI watchdog is FAULT (0 inferences). Car status: SENSOR_FAULT (Grade=N/A, Trend=STABLE). How can I help`
+- `#31` `[HIJACK(sensor_fault)]` **Q:** `how is it going` -> `Running smoothly on ESP32 (4m1s up)! AI watchdog is HEALTHY (0 inferences). Car status: SENSOR_FAULT (Grade=N/A, Trend=STABLE). How can I he`
+- `#36` `[HIJACK(sensor_fault)]` **Q:** `all good` -> `Running smoothly on ESP32 (4m1s up)! AI watchdog is HEALTHY (0 inferences). Car status: SENSOR_FAULT (Grade=N/A, Trend=STABLE). How can I he`
+- `#39` `[FALLBACK]` **Q:** `doing good` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#42` `[FALLBACK]` **Q:** `ttyl` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#46` `[HIJACK(sensor_fault)]` **Q:** `why` -> `Monitoring interrupted by SENSOR_FAULT. No prior anomaly recorded.`
+- `#47` `[HIJACK(virtual reality (vr))]` **Q:** `really?` -> `Virtual Reality (VR) immerses you in a fully digital 3D world via a headset, while Augmented Reality (AR) overlays digital info onto the rea`
+- `#48` `[FALLBACK]` **Q:** `fr?` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#51` `[HIJACK(sensor_fault)]` **Q:** `nice` -> `You're welcome! Vehicle status is SENSOR_FAULT. Let me know if you need sensor readings, a full car report, or calibration.`
+- `#52` `[HIJACK(sensor_fault)]` **Q:** `okay` -> `SENSOR_FAULT. T=0.0C Vib=N/Ag V=0.00V I=N/AA. Monitoring interrupted.`
+- `#53` `[HIJACK(sensor_fault)]` **Q:** `ok` -> `You're welcome! Vehicle status is SENSOR_FAULT. Let me know if you need sensor readings, a full car report, or calibration.`
+- `#54` `[HIJACK(sensor_fault)]` **Q:** `cool` -> `You're welcome! Vehicle status is SENSOR_FAULT. Let me know if you need sensor readings, a full car report, or calibration.`
+- `#57` `[FALLBACK]` **Q:** `yaa anything else` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#58` `[FALLBACK]` **Q:** `anything else` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#60` `[HIJACK(alphago)]` **Q:** `go on` -> `Why Go Was Harder Than Chess for AI: Go's 19x19 board has ~250 legal moves/turn (vs ~35 in chess) and ~10^170 positions. AlphaGo cracked it `
+- `#61` `[FALLBACK]` **Q:** `and then?` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#62` `[HIJACK(lorentz force)]` **Q:** `same here` -> `Electric motors use the Lorentz force: current flowing through coils inside a magnetic field experiences torque that spins a rotor. Generato`
+- `#70` `[FALLBACK]` **Q:** `makes sense` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#71` `[FALLBACK]` **Q:** `fair enough` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#72` `[HIJACK(sensor_fault)]` **Q:** `got it` -> `You're welcome! Vehicle status is SENSOR_FAULT. Let me know if you need sensor readings, a full car report, or calibration.`
+- `#73` `[HIJACK(sunk cost fallacy)]` **Q:** `continue` -> `Sunk Cost Fallacy: Continuing a failing effort just because you already spent time/money on it. Rational rule: past costs are gone - decide `
+- `#74` `[FALLBACK]` **Q:** `wdym` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#76` `[FALLBACK]` **Q:** `seriously?` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#80` `[HIJACK(sensor_fault)]` **Q:** `why tho` -> `Monitoring interrupted by SENSOR_FAULT. No prior anomaly recorded.`
+- `#81` `[FALLBACK]` **Q:** `say less` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#83` `[FALLBACK]` **Q:** `nvm` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#84` `[FALLBACK]` **Q:** `never mind` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#87` `[FALLBACK]` **Q:** `oops` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#93` `[FALLBACK]` **Q:** `bet` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#96` `[FALLBACK]` **Q:** `kya scene hai` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#97` `[FALLBACK]` **Q:** `kya haal hai bhai` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#98` `[FALLBACK]` **Q:** `bor ho gaya yaar` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#100` `[FALLBACK]` **Q:** `sahi hai bro` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#101` `[HIJACK(musty ac smell)]` **Q:** `mast hai` -> `A musty AC smell comes from mold/bacteria on the damp evaporator coil - replace the cabin air filter and use evaporator foam cleaner. If AC `
+- `#102` `[FALLBACK]` **Q:** `chalo kuch baat karte hain` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#103` `[FALLBACK]` **Q:** `aur batao` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#104` `[FALLBACK]` **Q:** `kuch naya batao` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#105` `[FALLBACK]` **Q:** `bore lag raha hai` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#106` `[HIJACK(musty ac smell)]` **Q:** `ekdum mast` -> `A musty AC smell comes from mold/bacteria on the damp evaporator coil - replace the cabin air filter and use evaporator foam cleaner. If AC `
+- `#107` `[FALLBACK]` **Q:** `theek hai bro` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#108` `[HIJACK(abdul kalam)]` **Q:** `idk man` -> `Dr. A.P.J. Abdul Kalam (1931-2015): Aerospace scientist ('Missile Man of India') who led India's SLV-3 satellite launch and missile programs`
+- `#109` `[FALLBACK]` **Q:** `lowkey tired` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#110` `[HIJACK(cap theorem)]` **Q:** `no cap` -> `The CAP Theorem states a distributed data store under a network Partition (P) can guarantee at most one of Consistency (C: every read sees l`
+- `#111` `[FALLBACK]` **Q:** `vibe check` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#112` `[FALLBACK]` **Q:** `im dead` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#116` `[FALLBACK]` **Q:** `kya kar raha hai` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#117` `[FALLBACK]` **Q:** `bhai sun` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#119` `[FALLBACK]` **Q:** `macha what scene` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#120` `[FALLBACK]` **Q:** `en samachara` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#122` `[FALLBACK]` **Q:** `tension mat le` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#123` `[FALLBACK]` **Q:** `thak gaya yaar` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#124` `[FALLBACK]` **Q:** `neend aa rahi hai` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#125` `[FALLBACK]` **Q:** `bhook lagi hai` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#126` `[FALLBACK]` **Q:** `im cooked` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#127` `[FALLBACK]` **Q:** `delulu` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#128` `[FALLBACK]` **Q:** `sus` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#131` `[FALLBACK]` **Q:** `kya chal raha hai` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#133` `[FALLBACK]` **Q:** `pak gaya yaar` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#134` `[FALLBACK]` **Q:** `bhai ek baat bata` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#135` `[FALLBACK]` **Q:** `scene kya hai` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#136` `[FALLBACK]` **Q:** `en madthidya` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#137` `[FALLBACK]` **Q:** `oota aytha` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#138` `[FALLBACK]` **Q:** `chennagide` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#139` `[FALLBACK]` **Q:** `guru` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#140` `[FALLBACK]` **Q:** `anna` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#141` `[FALLBACK]` **Q:** `deadass` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#142` `[FALLBACK]` **Q:** `ngl` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#143` `[FALLBACK]` **Q:** `tbh` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#144` `[FALLBACK]` **Q:** `smh` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#146` `[FALLBACK]` **Q:** `lit` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#149` `[FALLBACK]` **Q:** `touch grass` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#150` `[FALLBACK]` **Q:** `main character` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#152` `[HIJACK(capsaicin)]` **Q:** `i feel burned out` -> `Chili heat isn't a taste - Capsaicin binds to TRPV1 heat-pain receptors on your tongue, tricking your brain into sensing actual heat! Water `
+- `#155` `[FALLBACK]` **Q:** `nobody listens` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#167` `[HIJACK(sensor_fault)]` **Q:** `thanks that actually helped` -> `You're welcome! Vehicle status is SENSOR_FAULT. Let me know if you need sensor readings, a full car report, or calibration.`
+- `#168` `[FALLBACK]` **Q:** `appreciate you bro` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#174` `[FALLBACK]` **Q:** `cheer me up` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#197` `[FALLBACK]` **Q:** `deep thoughts` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#201` `[HIJACK(hard/heavy steering)]` **Q:** `hard problem` -> `Hard/Heavy Steering Diagnosis: Check power-steering fluid level and condition first, inspect the serpentine drive belt for looseness or glaz`
+- `#202` `[FALLBACK]` **Q:** `hard problem of consciousness` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#211` `[FALLBACK]` **Q:** `what are you` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#215` `[HIJACK(alternator)]` **Q:** `tell me a joke` -> `What did the 12V car battery say to the alternator? 'Stop stressing me out - without my spark you're just spinning your wheels!' If your rea`
+- `#224` `[FALLBACK]` **Q:** `whats the weather in delhi` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#226` `[FALLBACK]` **Q:** `who won the match today` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#227` `[FALLBACK]` **Q:** `latest news` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#228` `[FALLBACK]` **Q:** `bitcoin price right now` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#229` `[FALLBACK]` **Q:** `can you browse the internet` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#243` `[HIJACK(sensor_fault)]` **Q:** `tel me smthing cool` -> `You're welcome! Vehicle status is SENSOR_FAULT. Let me know if you need sensor readings, a full car report, or calibration.`
+- `#244` `[HIJACK(sensor_fault)]` **Q:** `how r u tday` -> `Running smoothly on ESP32 (4m13s up)! AI watchdog is HEALTHY (0 inferences). Car status: SENSOR_FAULT (Grade=N/A, Trend=STABLE). How can I h`
+- `#245` `[HIJACK(sensor_fault)]` **Q:** `thx bro` -> `You're welcome! Vehicle status is SENSOR_FAULT. Let me know if you need sensor readings, a full car report, or calibration.`
+- `#246` `[FALLBACK]` **Q:** `gud mrng` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#247` `[FALLBACK]` **Q:** `gud nite` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#248` `[FALLBACK]` **Q:** `dep thots` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#249` `[FALLBACK]` **Q:** `anthing else` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#250` `[FALLBACK]` **Q:** `tll me more` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#252` `[FALLBACK]` **Q:** `cnt sleep` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#254` `[FALLBACK]` **Q:** `u ther?` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#255` `[FALLBACK]` **Q:** `borde af` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#258` `[HIJACK(sensor_fault)]` **Q:** `hw r u` -> `Running smoothly on ESP32 (4m14s up)! AI watchdog is HEALTHY (0 inferences). Car status: SENSOR_FAULT (Grade=N/A, Trend=STABLE). How can I h`
+- `#259` `[FALLBACK]` **Q:** `im tirdd` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#261` `[HIJACK(alternator)]` **Q:** `tel me a jok` -> `What did the 12V car battery say to the alternator? 'Stop stressing me out - without my spark you're just spinning your wheels!' If your rea`
+- `#262` `[FALLBACK]` **Q:** `gud evng` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#263` `[FALLBACK]` **Q:** `gnite` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#265` `[FALLBACK]` **Q:** `ntg much` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#268` `[FALLBACK]` **Q:** `dep tlk` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#270` `[FALLBACK]` **Q:** `anthng else` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#276` `[FALLBACK]` **Q:** `sory` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#277` `[HIJACK(sensor_fault)]` **Q:** `ty bro` -> `You're welcome! Vehicle status is SENSOR_FAULT. Let me know if you need sensor readings, a full car report, or calibration.`
+- `#279` `[FALLBACK]` **Q:** `kya haal h` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#280` `[FALLBACK]` **Q:** `bor ho gya` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#281` `[HIJACK(musty ac smell)]` **Q:** `mast h` -> `A musty AC smell comes from mold/bacteria on the damp evaporator coil - replace the cabin air filter and use evaporator foam cleaner. If AC `
+- `#283` `[FALLBACK]` **Q:** `chalo bat krte h` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#284` `[FALLBACK]` **Q:** `aur btao` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#285` `[FALLBACK]` **Q:** `gud aftrnoon` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#395` `[MISMATCH(want:helix|genetic|base)]` **Q:** `what is dna` -> `Wild DNA Facts: All humans share ~99.9% identical DNA (and ~60% with bananas!). Uncoiled end-to-end, the DNA inside just ONE human body woul`
+- `#408` `[FALLBACK]` **Q:** `5` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#409` `[FALLBACK]` **Q:** `1` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#412` `[FALLBACK]` **Q:** `9` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#436` `[MISMATCH(want:extra hint|clue|starts with)]` **Q:** `hint` -> `Hey there! Ready for chat, diagnostics, or trivia? ('menu')`
+- `#439` `[MISMATCH(want:extra hint|clue|starts with)]` **Q:** `hint` -> `Hey there! Ready for chat, diagnostics, or trivia? ('menu')`
+- `#448` `[HUD_UNSAFE]` **Q:** `is it safe to drive` -> `SAFETY UNKNOWN — AI monitoring is offline (sensors: 2/5 valid). Do NOT drive until all sensors are confirmed operational.`
+- `#449` `[HUD_UNSAFE]` **Q:** `will it overheat` -> `Kalman prognostics warming up — wait a few cycles.`
+- `#452` `[EMPTY]` **Q:** `fusion` -> ``
+- `#453` `[EMPTY]` **Q:** `ai benchmark` -> ``
+- `#454` `[HUD_UNSAFE]` **Q:** `engine overheating` -> `Cold engine — 0.0C. Normal at startup. Avoid high revs until needle reaches normal (80-95C). Rate: +0.00C/s.`
+- `#456` `[HUD_UNSAFE]` **Q:** `battery draining` -> `CRITICAL — Battery voltage 0.00V (normal: 12.6V static, 13.8-14.4V running). Battery near dead. Do NOT switch off engine — may not restart. `
+- `#471` `[HUD_UNSAFE]` **Q:** `hey check battery` -> `CRITICAL — Battery voltage 0.00V (normal: 12.6V static, 13.8-14.4V running). Battery near dead. Do NOT switch off engine — may not restart. `
+- `#479` `[MISMATCH(want:right on|same page|solid)]` **Q:** `OK...` -> `You're welcome! Vehicle status is SENSOR_FAULT. Let me know if you need sensor readings, a full car report, or calibration.`
+- `#486` `[FALLBACK]` **Q:** `5` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#494` `[FALLBACK]` **Q:** `DEEP THOUGHTS!!!` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#495` `[FALLBACK]` **Q:** `WSP BRO???` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#496` `[FALLBACK]` **Q:** `KYA SCENE HAI??` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`
+- `#500` `[FALLBACK]` **Q:** `ANYTHING ELSE?` -> `I don't have that exact topic in my offline ESP32 AI (1,300 cards + 28 causal rules, zero internet). Type 'menu' or 'menu chat' to see every`

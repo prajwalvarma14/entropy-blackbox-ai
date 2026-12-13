@@ -1,4 +1,4 @@
-[+#include <Arduino.h>
+#include <Arduino.h>
 #include <ctype.h>
 #include <math.h>
 #include <string.h>
@@ -13,6 +13,7 @@
 #include "blackbox_manager.h"
 #include "assistant_engine.h"
 #include "nano_lm_engine.h"
+#include "ai_engines.h"
 #include "ble_manager.h"
 
 // ============================================================================
@@ -618,6 +619,12 @@ void updateStatusLed(uint32_t now_ms, SystemOperatingStatus status) {
 void setup() {
     pinMode(PIN_STATUS_LED, OUTPUT);
     digitalWrite(PIN_STATUS_LED, LOW);
+
+#ifdef ESP32
+    rng_seed(esp_random(), micros());
+#else
+    rng_seed(0x9E3779B9u, micros());
+#endif
 
     // 1. Serial
     Serial.begin(SERIAL_BAUD_RATE);
